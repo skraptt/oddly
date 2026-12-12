@@ -58,7 +58,7 @@ factors and each trade involved.
 | Rule | Flags | Status |
 |---|---|---|
 | `fresh_wallet_single_market` | a wallet's first trade was days before a large position, it trades only one or two markets, and the position is many times the market's median trade | done |
-| `pre_resolution_concentration` | large buys of a low-priced outcome shortly before the outcome was decided, where that outcome won | done |
+| `pre_resolution_concentration` | large buys of a low-priced outcome shortly before the outcome became known, where that outcome won. "Became known" is read from the price (the start of the winner's final unbroken run at >= 0.90), because formal resolution often comes days later; it can be overridden per market | done |
 | improbable accuracy | repeated long-shot wins across markets | milestone 3 |
 | coordinated wallets | shared funding or near-simultaneous entries | milestone 3 |
 

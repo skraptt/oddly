@@ -84,3 +84,90 @@ def test_matches_winning_token_when_outcome_index_missing(con):
 def test_window_filters_on_deciding_time(scenario):
     assert rule().run(scenario, RunWindow(end=R)) == []
     assert len(rule().run(scenario, RunWindow(start=R - timedelta(days=1), end=R + timedelta(days=1)))) == 1
+
+
+# --- price-implied deciding time ---------------------------------------------
+#
+# Market P: "Yes" wins. The outcome is announced at J (price jumps to ~0.97 and
+# stays), but the market only resolves formally 72h later. One wallet buys
+# 1,500 USDC of Yes at 0.06 five hours before the announcement.
+
+P = "0x" + "ee" * 32
+J = datetime(2025, 9, 1, 12)
+RES = J + timedelta(hours=72)
+
+
+@pytest.fixture
+def announced(con):
+    market(con, P, winner=0, resolved_at=RES)
+    for i in range(10):  # long-shot price path before the announcement
+        trade(con, P, wallet(f"p{i}"), J - timedelta(days=5, hours=-i), usdc=50, price=0.08)
+    trade(con, P, wallet("early"), J - timedelta(hours=5), usdc=1500, price=0.06)
+    for i in range(10):  # after the announcement: Yes ~0.97, No ~0.03
+        trade(con, P, wallet(f"q{i}"), J + timedelta(hours=i * 6), usdc=200, price=0.97)
+        trade(con, P, wallet(f"n{i}"), J + timedelta(hours=i * 6, minutes=30), usdc=20, price=0.03, token=NO)
+    return con
+
+
+def test_resolved_at_method_misses_buys_before_the_announcement(announced):
+    # 77h before formal resolution: outside a 48h window counted from resolved_at.
+    assert rule(deciding_time_method="resolved_at").run(announced, RunWindow()) == []
+
+
+def test_price_method_anchors_on_the_announcement(announced):
+    alerts = rule(deciding_time_method="price").run(announced, RunWindow())
+    assert [a.wallets for a in alerts] == [[wallet("early")]]
+    m = alerts[0].evidence["measured"]
+    assert m["deciding_time"] == J
+    assert m["deciding_time_source"].startswith("price: winner traded >= 0.9")
+    assert m["resolved_at"] == RES
+    assert m["hours_before_last_buy"] == 5
+    assert "price: winner traded" in alerts[0].evidence["summary"]
+
+
+def test_a_dip_below_the_threshold_moves_the_deciding_time_later(announced):
+    # Doubt returns once (Yes trades at 0.60 on day 1): the final unbroken run
+    # starts after it, so the buy is now 29.5h before the deciding time.
+    trade(announced, P, wallet("dip"), J + timedelta(hours=24, minutes=10), usdc=100, price=0.60)
+    alerts = rule(deciding_time_method="price").run(announced, RunWindow())
+    m = alerts[0].evidence["measured"]
+    assert m["deciding_time"] == J + timedelta(hours=24, minutes=30)  # next >= 0.9 trade (No @ 0.03)
+    assert m["hours_before_last_buy"] == pytest.approx(29.5)
+
+
+def test_dust_trades_do_not_move_the_deciding_time(announced):
+    trade(announced, P, wallet("dust"), J + timedelta(hours=24, minutes=10), usdc=2, price=0.60)
+    alerts = rule(deciding_time_method="price").run(announced, RunWindow())
+    assert alerts[0].evidence["measured"]["deciding_time"] == J
+
+
+def test_trades_after_resolution_are_ignored_for_the_price_path(announced):
+    trade(announced, P, wallet("late"), RES + timedelta(hours=1), usdc=500, price=0.5)
+    alerts = rule(deciding_time_method="price").run(announced, RunWindow())
+    assert alerts[0].evidence["measured"]["deciding_time"] == J
+
+
+def test_never_doubted_winner_cannot_be_flagged(con):
+    market(con, P, winner=0, resolved_at=RES)
+    trade(con, P, wallet("fav"), J, usdc=5000, price=0.95)
+    trade(con, P, wallet("x"), J + timedelta(hours=1), usdc=1000, price=0.05, token=NO)
+    assert rule(deciding_time_method="price").run(con, RunWindow()) == []
+
+
+def test_override_beats_price(announced):
+    alerts = rule(deciding_time_overrides={P: J - timedelta(hours=1)}).run(announced, RunWindow())
+    m = alerts[0].evidence["measured"]
+    assert m["deciding_time_source"] == "config override" and m["hours_before_last_buy"] == 4
+
+
+def test_report_baseline_uses_the_same_deciding_time(announced):
+    from pmad.backtest import build_report, run_rules
+    from pmad.rules import LoadedRules
+
+    r = rule(deciding_time_method="price")
+    loaded = LoadedRules([r], "test")
+    result = run_rules(announced, loaded, RunWindow())
+    cal = build_report(announced, loaded, result)["calibration"]["pre_resolution_concentration"]
+    assert cal["flagged"]["positions"] == 1
+    assert cal["baseline"]["positions"] == 1 and cal["baseline"]["wins"] == 1
+    assert "same deciding time (price)" in cal["baseline_label"]

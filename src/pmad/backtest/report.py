@@ -74,7 +74,7 @@ _POSITIONS = """
            sum(t.size * t.price) / sum(t.size) AS avg_price,
            sum(t.size * t.price) AS usdc,
            min(t.timestamp) AS first_buy
-    FROM trades t JOIN markets m USING (condition_id)
+    FROM trades t JOIN markets m USING (condition_id) {join}
     WHERE t.side = 'BUY' AND m.winning_outcome_index IS NOT NULL {extra}
     GROUP BY 1, 2, 3, 4
 """
@@ -89,11 +89,11 @@ def calibration_for_rule(con, loaded: LoadedRules, rule_id: str, result: RunResu
 
     if rule_id == "fresh_wallet_single_market":
         where, params = window_sql(result.window, "first_buy", "condition_id")
-        baseline_sql = f"SELECT * FROM ({_POSITIONS.format(extra='')}) WHERE usdc >= ? {where}"
+        baseline_sql = f"SELECT * FROM ({_POSITIONS.format(extra='', join='')}) WHERE usdc >= ? {where}"
         baseline = _calibration(con, baseline_sql, [c.min_position_usdc, *params])
         keys = [(a.wallets[0], a.market_id, a.evidence["measured"]["token_id"]) for a in alerts]
         flagged_sql = (
-            f"SELECT p.* FROM ({_POSITIONS.format(extra='')}) p "
+            f"SELECT p.* FROM ({_POSITIONS.format(extra='', join='')}) p "
             "JOIN (SELECT unnest(?::STRUCT(w VARCHAR, c VARCHAR, t VARCHAR)[], recursive := true)) k "
             "ON p.wallet = k.w AND p.condition_id = k.c AND p.token_id = k.t"
         )
@@ -102,13 +102,17 @@ def calibration_for_rule(con, loaded: LoadedRules, rule_id: str, result: RunResu
             if keys else Calibration(0, 0, 0.0, 0.0)
         )
         baseline_label = f"all resolved-market positions >= {c.min_position_usdc:,.0f} USDC"
-    else:  # pre_resolution_concentration: same window and price filter, either outcome
-        where, params = window_sql(result.window, "m.resolved_at", "m.condition_id")
+    else:  # pre_resolution_concentration: same deciding times, window and price filter, either outcome
+        table = rule.build_deciding_times(con)
+        where, params = window_sql(result.window, "d.deciding_time", "m.condition_id")
         extra = (
-            "AND m.resolved_at IS NOT NULL AND t.price < ? AND t.timestamp < m.resolved_at "
-            f"AND t.timestamp >= m.resolved_at - to_seconds(CAST(? * 3600 AS BIGINT)) {where}"
+            f"AND d.deciding_time IS NOT NULL AND t.price < ? AND t.timestamp < d.deciding_time "
+            f"AND t.timestamp >= d.deciding_time - to_seconds(CAST(? * 3600 AS BIGINT)) {where}"
         )
-        baseline_sql = f"SELECT * FROM ({_POSITIONS.format(extra=extra)}) WHERE usdc >= ?"
+        baseline_sql = (
+            f"SELECT * FROM ({_POSITIONS.format(extra=extra, join=f'JOIN {table} d USING (condition_id)')}) "
+            "WHERE usdc >= ?"
+        )
         baseline = _calibration(
             con, baseline_sql, [c.max_entry_price, c.window_hours, *params, c.min_position_usdc]
         )
@@ -119,8 +123,8 @@ def calibration_for_rule(con, loaded: LoadedRules, rule_id: str, result: RunResu
             sum(a.evidence["measured"]["position_usdc"] for a in alerts),
         )  # fmt: skip
         baseline_label = (
-            f"all buys < {c.max_entry_price} within {c.window_hours:g}h of resolved_at, "
-            f">= {c.min_position_usdc:,.0f} USDC, either outcome (deciding-time overrides not applied)"
+            f"all buys < {c.max_entry_price} within {c.window_hours:g}h before the same deciding "
+            f"time ({c.deciding_time_method}), >= {c.min_position_usdc:,.0f} USDC, either outcome"
         )
     return {"flagged": flagged.as_dict(), "baseline": baseline.as_dict(), "baseline_label": baseline_label}
 

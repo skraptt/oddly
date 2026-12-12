@@ -19,11 +19,11 @@ from typing import Any
 
 from pmad.ingest.http import CachedJsonClient
 
-MAX_IDS_PER_REQUEST = 20
+MAX_IDS_PER_REQUEST = 20  # `condition` / `event_id` accept at most 20 comma-separated values
 
 
 class Truncated(Exception):
-    """A paginated walk hit its page limit before the end of the data."""  # `condition` / `event_id` accept at most 20 comma-separated values
+    """A paginated walk hit its page limit before the end of the data."""
 
 
 class DataApiClient:

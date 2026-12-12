@@ -33,7 +33,7 @@ rules:
 
   pre_resolution_concentration:
     enabled: true
-    version: "1.0"
+    version: "1.1"
     # Buys priced below this (USDC per share, i.e. the implied probability).
     max_entry_price: 0.20
     # ... made within this many hours before the deciding time ...
@@ -42,9 +42,19 @@ rules:
     min_position_usdc: 500
     # ... and the size factor saturates (= 1) at this amount.
     saturate_position_usdc: 25000
-    # The deciding time is the market's resolved_at. When it is unknown, use the
-    # market's scheduled end_date instead (recorded in the evidence) or skip it.
+    # When did the outcome become known? Formal resolution usually lags the
+    # announcement by hours or days.
+    #   price:       start of the final unbroken run in which the winning outcome
+    #                trades at or above price_decided_threshold until resolution
+    #                (falls back to resolved_at if it never got there)
+    #   resolved_at: the formal resolution time
+    deciding_time_method: price
+    price_decided_threshold: 0.90
+    # Trades smaller than this (USDC) are ignored when reading the price path.
+    price_min_trade_usdc: 10
+    # With no deciding time at all, use the scheduled end_date (recorded in the
+    # evidence) instead of skipping the market.
     use_end_date_if_unresolved: false
-    # Per-market deciding time when the outcome became known before resolution
-    # (e.g. an announcement). Condition id -> ISO-8601 UTC time.
+    # Per-market deciding time, overriding everything above. Use it when the
+    # announcement time is known. Condition id -> ISO-8601 UTC time.
     deciding_time_overrides: {}
