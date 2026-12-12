@@ -111,3 +111,18 @@ def test_backfill_history_counts_as_complete(con):
     alerts = rule().run(con, RunWindow())
     assert len(alerts) == 1
     assert alerts[0].evidence["measured"]["history_basis"] == "backfill months from 2022-11"
+
+
+def test_history_candidates_are_a_superset_of_what_the_rule_flags(scenario):
+    # Before any coverage: everyone that still looks new and focused.
+    scenario.execute("DELETE FROM ingest_coverage")
+    r = rule()
+    cands = r.history_candidates(scenario, M)
+    assert set(cands) == {wallet("fresh"), wallet("unknown")}  # old, busy and small can never qualify
+    # Load "full history": unknown turns out to have traded long before.
+    trade(scenario, OTHER, wallet("unknown"), T0 - timedelta(days=90), usdc=20, price=0.5)
+    full_history(scenario, "fresh", "unknown")
+    flagged = {a.wallets[0] for a in r.run(scenario, RunWindow())}
+    assert flagged == {wallet("fresh")} and flagged <= set(cands)
+    # Wallets whose history is already complete are not asked for again.
+    assert r.history_candidates(scenario, M) == []

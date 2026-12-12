@@ -139,6 +139,44 @@ class FreshWalletSingleMarket(Rule):
             alerts.append(self._alert(con, r))
         return alerts
 
+    def history_candidates(self, con: duckdb.DuckDBPyConnection, condition_id: str) -> list[str]:
+        """Wallets in a market whose full history is worth loading for this rule.
+
+        Uses only what is stored, which can make a wallet look newer and more
+        focused than it is, never older or busier: stored first_seen is no
+        earlier than the true one and stored markets_traded no higher. So every
+        wallet this rule could flag once its history is loaded is in this list;
+        the rest can be skipped. Wallets whose history is already complete are left out.
+        """
+        c = self.config
+        rows = con.execute(
+            """
+            WITH ms AS (
+                SELECT median(size * price) AS med, count(*) AS n FROM trades
+                WHERE condition_id = ? AND coalesce(role, 'taker') = 'taker'
+            ),
+            pos AS (
+                SELECT wallet, token_id, min(timestamp) AS first_buy, sum(size * price) AS usd
+                FROM trades WHERE condition_id = ? AND side = 'BUY' GROUP BY 1, 2
+            ),
+            ws AS (
+                SELECT wallet, min(timestamp) AS first_seen, count(DISTINCT condition_id) AS mk
+                FROM trades WHERE wallet IN (SELECT wallet FROM pos) GROUP BY 1
+            )
+            SELECT DISTINCT p.wallet
+            FROM pos p CROSS JOIN ms JOIN ws USING (wallet)
+            WHERE ms.n >= ? AND ms.med > 0
+              AND p.usd >= ? AND p.usd >= ? * ms.med
+              AND date_diff('second', ws.first_seen, p.first_buy) <= ? * 86400
+              AND ws.mk <= ?
+              AND p.wallet NOT IN (SELECT key FROM ingest_coverage WHERE scope = 'wallet')
+            ORDER BY 1
+            """,
+            [condition_id.lower(), condition_id.lower(), c.min_market_trades, c.min_position_usdc,
+             c.min_size_vs_median, c.max_wallet_age_days, c.max_markets_traded],
+        ).fetchall()  # fmt: skip
+        return [r[0] for r in rows]
+
     def _alert(self, con: duckdb.DuckDBPyConnection, r: dict) -> Alert:
         c = self.config
         age_days = (r["first_buy"] - r["first_seen"]).total_seconds() / 86400

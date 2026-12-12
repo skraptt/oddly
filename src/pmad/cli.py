@@ -43,6 +43,11 @@ def main(argv: list[str] | None = None) -> None:
         help="also load the full history of every wallet that bought at least this much in the market",
     )  # fmt: skip
     m.add_argument(
+        "--wallet-histories-for-rule1", action="store_true",
+        help="load full histories only for wallets rule 1 could flag (thresholds from rules.yaml); "
+             "rule 2 needs none",
+    )  # fmt: skip
+    m.add_argument(
         "--max-wallet-pages", type=int, default=20,
         help="page limit (1,000 trades each) per wallet history; longer ones stay marked incomplete",
     )  # fmt: skip
@@ -120,13 +125,22 @@ def main(argv: list[str] | None = None) -> None:
                 min_interval_seconds=cfg.gamma_api.min_interval_seconds, max_retries=cfg.gamma_api.max_retries,
             ))  # fmt: skip
             gamma = GammaClient(gamma_http, cfg.gamma_api.page_size, cfg.gamma_api.condition_ids_per_request)
+            rule1 = None
+            if args.wallet_histories_for_rule1:
+                from pmad.rules import load_rules
+
+                rule1 = next(iter(load_rules(only=["fresh_wallet_single_market"]).rules))
             n = ingest_markets(con, gamma, data_api, args.condition_ids, refresh=args.refresh)
             print(f"{n} markets stored")
             for cid in args.condition_ids:
                 offered, inserted = ingest_market_trades(con, data_api, cid, refresh=args.refresh)
                 print(f"{cid}: {inserted} new trades ({offered} fetched)")
-                if args.wallet_histories_min_usdc is not None:
+                wallets = None
+                if args.wallet_histories_for_rule1:
+                    wallets = rule1.history_candidates(con, cid)
+                elif args.wallet_histories_min_usdc is not None:
                     wallets = wallets_with_large_positions(con, cid, args.wallet_histories_min_usdc)
+                if wallets is not None:
                     complete = sum(
                         ingest_wallet_trades(con, data_api, w, refresh=args.refresh,
                                              max_pages=args.max_wallet_pages)[2]
