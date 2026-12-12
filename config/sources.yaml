@@ -1,0 +1,35 @@
+# Ingestion settings. Detection thresholds live in config/rules.yaml, not here.
+
+data_api:
+  base_url: https://data-api.polymarket.com
+  # The API publishes no fixed quota; it answers 429 with Retry-After when we are
+  # too fast. Stay polite by spacing requests, and honour Retry-After on 429/503.
+  min_interval_seconds: 0.25
+  page_size: 1000          # spec maximum for /v2/trades
+  max_retries: 5
+
+gamma_api:
+  base_url: https://gamma-api.polymarket.com
+  min_interval_seconds: 0.25
+  page_size: 500
+  max_retries: 5
+  condition_ids_per_request: 50
+
+cache:
+  # Every raw response is stored here and never re-fetched unless refresh is asked for.
+  raw_dir: data/raw
+
+database:
+  path: data/pmad.duckdb
+
+backfill:
+  # Envio "Polymarket On-Chain: Complete v1 Dataset" (CC-BY-4.0).
+  # Either an hf:// URL (DuckDB reads byte ranges remotely) or a local mirror
+  # with the same layout (order_filled/year=YYYY/month=MM.parquet, market_data.parquet, condition.parquet).
+  source: hf://datasets/moose-code/polymarket-onchain-v1
+  # OrderFilled events whose `taker` is an exchange contract are the aggregate
+  # event for the taker order; their `maker` field is the taker's wallet.
+  exchange_addresses:
+    - "0x4bfb41d5b3570defd03c39a9a4d8de6bd8b8982e"   # CTF Exchange (v1)
+    - "0xc5d563a36ae78145c45a50134d48a1215220f80a"   # Neg Risk CTF Exchange (v1)
+  usdc_decimals: 6
