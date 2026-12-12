@@ -85,9 +85,25 @@ def main(argv: list[str] | None = None) -> None:
     bt.add_argument("--out", default=None, help="report directory (default data/reports/<run_id>)")
     bt.add_argument("--top", type=int, default=20, help="rows in the top markets/wallets tables")
 
+    cs = sub.add_parser(
+        "compare-strata",
+        help="weight backtests over several market samples to the population; rule 2 winners vs losers",
+    )
+    cs.add_argument(
+        "--stratum", nargs=3, action="append", required=True, metavar=("NAME", "DB", "SHARE"),
+        help="a sample: name, DuckDB path, share of the scanned population it stands for (e.g. 91/3000)",
+    )  # fmt: skip
+    cs.add_argument("--rules", default=None, help="rules.yaml (default config/rules.yaml)")
+    cs.add_argument("--out", required=True, help="report directory")
+    cs.add_argument("--reps", type=int, default=1000, help="bootstrap repetitions")
+    cs.add_argument("--seed", type=int, default=0, help="bootstrap seed")
+
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING)
     cfg = load_sources(args.config) if args.config else load_sources()
+    if args.cmd == "compare-strata":
+        _compare_strata(args, p)
+        return
     con = db.connect(args.db or _resolve(cfg.database.path))
 
     if args.cmd == "backfill":
@@ -216,6 +232,28 @@ def _backtest(con, args) -> None:
     for rule_id, n in result.per_rule.items():
         print(f"{rule_id}: {n} alerts")
     print(f"run {result.run_id} (rules config {result.config_hash}); report: {path}")
+
+
+def _compare_strata(args, parser) -> None:
+    from pmad.backtest.strata import Stratum, build_strata_report, parse_share, write_strata_report
+    from pmad.rules import load_rules
+
+    shares = []
+    for name, _path, share in args.stratum:
+        try:
+            shares.append(parse_share(share))
+        except (ValueError, ZeroDivisionError) as e:
+            parser.error(f"stratum {name}: {e}")
+    if abs(sum(shares) - 1) > 0.01:
+        print(f"note: stratum shares add up to {sum(shares):.3f}, not 1")
+    strata = [Stratum(name, db.connect(path), share) for (name, path, _), share in zip(args.stratum, shares, strict=True)]
+    loaded = load_rules(args.rules) if args.rules else load_rules()
+    report = build_strata_report(strata, loaded, args.reps, args.seed)
+    path = write_strata_report(Path(args.out), report)
+    for s in report["strata"]:
+        print(f"{s['name']}: {s['resolved_markets']} markets, run {s['run_id']}, "
+              f"{s['late_longshot_positions']} late long-shot positions")
+    print(f"report: {path}")
 
 
 if __name__ == "__main__":

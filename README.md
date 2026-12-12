@@ -49,6 +49,17 @@ uv run pmad ingest-market --from-file data/surprises.txt --wallet-histories-min-
 # Run the enabled rules over stored data and write data/reports/<run_id>/report.md
 uv run pmad backtest
 uv run pmad backtest --from 2025-01-01 --to 2025-07-01 --only pre_resolution_concentration
+
+# A surprise set alone flatters every late long shot. Add a seeded random sample
+# of the scanned non-surprise markets as a control, load each set into its own
+# database, then weight both to the scanned population. The report also
+# compares winning with losing late long-shot positions (size, timing, share of
+# the window's long-shot flow, wallet history).
+uv run pmad find-surprises ... --save data/surprises.txt --save-controls data/controls.txt --seed 1
+uv run pmad --db data/surprise.duckdb ingest-market --from-file data/surprises.txt --wallet-histories-for-rule1
+uv run pmad --db data/control.duckdb ingest-market --from-file data/controls.txt --wallet-histories-for-rule1
+uv run pmad compare-strata --stratum surprise data/surprise.duckdb 91/3000 \
+    --stratum control data/control.duckdb 2909/3000 --out data/reports/strata
 ```
 
 Data goes to `data/` (gitignored): `data/raw/` holds every raw API response,
