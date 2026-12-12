@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from collections import Counter
+from datetime import UTC, datetime
 
 import duckdb
 
 from pmad import db
-from pmad.ingest.data_api import DataApiClient
+from pmad.ingest.data_api import DataApiClient, Truncated
 from pmad.ingest.gamma import GammaClient
 from pmad.ingest.normalize import (
     data_api_fill_key,
@@ -53,9 +54,40 @@ def ingest_wallet_trades(
     wallet: str,
     *,
     refresh: bool = False,
-) -> tuple[int, int]:
-    """A wallet's full taker-side trade history (`start=1`), for first_seen and breadth."""
-    return _insert(con, data_api.iter_trades(user=wallet, start=1, refresh=refresh))
+    max_pages: int | None = None,
+) -> tuple[int, int, bool]:
+    """A wallet's full taker-side trade history (`start=1`), for first_seen and breadth.
+
+    Returns (offered, inserted, complete). Only a complete walk is recorded in
+    `ingest_coverage`; a walk cut off by `max_pages` stores what it fetched but
+    leaves the wallet's history marked incomplete.
+    """
+    rows: list[dict] = []
+    complete = True
+    try:
+        for row in data_api.iter_trades(user=wallet, start=1, refresh=refresh, max_pages=max_pages):
+            rows.append(row)
+    except Truncated:
+        complete = False
+    offered, inserted = _insert(con, rows)
+    if complete:
+        db.record_coverage(
+            con, "wallet", wallet.lower(), "data_api", datetime(1970, 1, 1),
+            datetime.now(UTC).replace(tzinfo=None),
+        )  # fmt: skip
+    return offered, inserted, complete
+
+
+def wallets_with_large_positions(
+    con: duckdb.DuckDBPyConnection, condition_id: str, min_usdc: float
+) -> list[str]:
+    """Wallets whose buys in a market add up to at least `min_usdc`."""
+    rows = con.execute(
+        """SELECT wallet FROM trades WHERE condition_id = ? AND side = 'BUY'
+           GROUP BY wallet HAVING sum(size * price) >= ? ORDER BY wallet""",
+        [condition_id.lower(), min_usdc],
+    ).fetchall()
+    return [r[0] for r in rows]
 
 
 def _insert(con: duckdb.DuckDBPyConnection, rows) -> tuple[int, int]:

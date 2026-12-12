@@ -91,3 +91,14 @@ def test_identical_fills_in_one_tx_keep_distinct_ids(con):
     assert _insert(con, [row, dict(row)]) == (2, 2)
     # The same two rows seen again (e.g. from the wallet feed) add nothing.
     assert _insert(con, [dict(row), dict(row)]) == (2, 0)
+
+
+def test_wallet_history_coverage_only_when_complete(con, clients):
+    from pmad.ingest.pipeline import ingest_wallet_trades
+
+    data_api, _ = clients
+    assert ingest_wallet_trades(con, data_api, "0xAbC", max_pages=1)[2] is False
+    assert con.execute("SELECT count(*) FROM ingest_coverage").fetchone()[0] == 0
+    offered, _, complete = ingest_wallet_trades(con, data_api, "0xAbC")
+    assert complete and offered == 6
+    assert con.execute("SELECT key FROM ingest_coverage WHERE scope = 'wallet'").fetchall() == [("0xabc",)]
