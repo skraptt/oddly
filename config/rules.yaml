@@ -1,0 +1,50 @@
+# Detection thresholds. Every number a rule uses lives here, and a copy of this
+# file is stored with every rule run, so each alert can be re-derived.
+#
+# Each rule scores a match between 0 and 1 as the mean of a few factors, each in
+# [0, 1]. The factors are named in each alert's evidence. Milestone 3 multiplies
+# this by the market's outcome-risk score; until then the alert score is the
+# anomaly score alone.
+
+rules:
+  fresh_wallet_single_market:
+    enabled: true
+    version: "1.0"
+    # The wallet's first trade (anywhere) was at most this many days before its
+    # first buy in the flagged position.
+    max_wallet_age_days: 7
+    # The wallet has traded at most this many distinct markets in total.
+    max_markets_traded: 2
+    # Total bought in the position (one outcome of one market), USDC.
+    min_position_usdc: 1000
+    # Position notional is at least this multiple of the market's median
+    # taker trade notional ...
+    min_size_vs_median: 10
+    # ... and the factor saturates (= 1) at this multiple.
+    saturate_size_vs_median: 100
+    # Skip markets with fewer taker trades than this: the median is not meaningful.
+    min_market_trades: 20
+    # Only flag wallets whose complete trade history is loaded (see
+    # ingest_coverage). Without it every wallet looks new.
+    require_complete_history: true
+    # Backfill months count as complete history only if they run without a gap
+    # from this month (the first Polymarket CLOB fill was 2022-11-21).
+    history_start_month: "2022-11"
+
+  pre_resolution_concentration:
+    enabled: true
+    version: "1.0"
+    # Buys priced below this (USDC per share, i.e. the implied probability).
+    max_entry_price: 0.20
+    # ... made within this many hours before the deciding time ...
+    window_hours: 48
+    # ... adding up to at least this much per wallet and market, USDC ...
+    min_position_usdc: 500
+    # ... and the size factor saturates (= 1) at this amount.
+    saturate_position_usdc: 25000
+    # The deciding time is the market's resolved_at. When it is unknown, use the
+    # market's scheduled end_date instead (recorded in the evidence) or skip it.
+    use_end_date_if_unresolved: false
+    # Per-market deciding time when the outcome became known before resolution
+    # (e.g. an announcement). Condition id -> ISO-8601 UTC time.
+    deciding_time_overrides: {}

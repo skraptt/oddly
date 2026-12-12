@@ -1,1 +1,47 @@
-"""Placeholder: milestone 2."""
+"""Detection rules: one file per rule, all behind the `Rule` interface."""
+
+from __future__ import annotations
+
+import hashlib
+from pathlib import Path
+
+import yaml
+
+from pmad.config import PROJECT_ROOT
+from pmad.rules.base import Rule, RuleConfig, RunWindow
+from pmad.rules.fresh_wallet import FreshWalletSingleMarket
+from pmad.rules.pre_resolution import PreResolutionConcentration
+
+DEFAULT_RULES = PROJECT_ROOT / "config" / "rules.yaml"
+
+REGISTRY: dict[str, type[Rule]] = {
+    r.rule_id: r for r in (FreshWalletSingleMarket, PreResolutionConcentration)
+}
+
+
+class LoadedRules:
+    def __init__(self, rules: list[Rule], yaml_text: str):
+        self.rules = rules
+        self.yaml_text = yaml_text
+        self.config_hash = hashlib.sha256(yaml_text.encode()).hexdigest()[:16]
+
+
+def load_rules(path: Path | str = DEFAULT_RULES, only: list[str] | None = None) -> LoadedRules:
+    """Build enabled rules from rules.yaml. Unknown rule ids or keys are errors."""
+    text = Path(path).read_text()
+    spec = yaml.safe_load(text).get("rules", {})
+    unknown = set(spec) - set(REGISTRY)
+    if unknown:
+        raise ValueError(f"unknown rule ids in {path}: {sorted(unknown)}")
+    rules = []
+    for rule_id, raw in spec.items():
+        if only and rule_id not in only:
+            continue
+        cls = REGISTRY[rule_id]
+        cfg = cls.config_model.model_validate(raw)
+        if cfg.enabled:
+            rules.append(cls(cfg))
+    return LoadedRules(rules, text)
+
+
+__all__ = ["REGISTRY", "LoadedRules", "Rule", "RuleConfig", "RunWindow", "load_rules"]
