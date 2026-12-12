@@ -9,7 +9,8 @@ A flag is not a finding of wrongdoing. Plenty of flagged activity has an innocen
 explanation (luck, public information read quickly, hedging elsewhere). Wallets
 stay pseudonymous addresses: the tool does not try to link them to people.
 
-**Status:** milestone 1 of 5 (ingestion). The detection rules, backtests and
+**Status:** milestone 2 of 5. Ingestion, rules 1 and 2, and the backtest
+runner are in place. Rules 3 and 4, the market outcome-risk score and the
 dashboard are not built yet.
 
 ## Quick start
@@ -33,9 +34,40 @@ uv run pmad backfill --from 2024-10-01 --to 2024-11-30
 uv run pmad backfill --from 2024-10-01 --to 2024-11-30 --source /path/to/local/mirror
 ```
 
+```bash
+# Load a market plus the full history of every wallet that bought >= 1,000 USDC in it
+# (rule 1 needs complete wallet histories; longer than --max-wallet-pages stays "incomplete")
+uv run pmad ingest-market 0x<condition_id> --wallet-histories-min-usdc 1000
+
+# Run the enabled rules over stored data and write data/reports/<run_id>/report.md
+uv run pmad backtest
+uv run pmad backtest --from 2025-01-01 --to 2025-07-01 --only pre_resolution_concentration
+```
+
 Data goes to `data/` (gitignored): `data/raw/` holds every raw API response,
 gzipped with the request that produced it; `data/pmad.duckdb` holds the
 normalized tables. Settings live in `config/sources.yaml`.
+
+## Rules
+
+All thresholds live in [`config/rules.yaml`](config/rules.yaml); a copy of the
+file is stored with every run (`rule_runs` table), and every alert's evidence
+names the rule, its version, the thresholds, the measured values, the score
+factors and each trade involved.
+
+| Rule | Flags | Status |
+|---|---|---|
+| `fresh_wallet_single_market` | a wallet's first trade was days before a large position, it trades only one or two markets, and the position is many times the market's median trade | done |
+| `pre_resolution_concentration` | large buys of a low-priced outcome shortly before the outcome was decided, where that outcome won | done |
+| improbable accuracy | repeated long-shot wins across markets | milestone 3 |
+| coordinated wallets | shared funding or near-simultaneous entries | milestone 3 |
+
+Each rule scores 0 to 1 as the mean of named factors (see each rule's module
+docstring in `src/pmad/rules/`). The report compares flagged positions with a
+baseline: positions bought at price *p* should win about *p* of the time, so a
+rule whose flagged positions win far more often than their prices imply is
+surfacing activity that requires review. There is no ground truth, so the report
+makes no claim of precision.
 
 ## Data sources
 
