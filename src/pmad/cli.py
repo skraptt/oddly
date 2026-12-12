@@ -35,7 +35,8 @@ def main(argv: list[str] | None = None) -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
 
     m = sub.add_parser("ingest-market", help="market metadata + taker trades from the APIs")
-    m.add_argument("condition_ids", nargs="+")
+    m.add_argument("condition_ids", nargs="*")
+    m.add_argument("--from-file", default=None, help="file with one condition id per line (e.g. from find-surprises)")
     m.add_argument("--refresh", action="store_true", help="re-fetch even if cached")
     m.add_argument(
         "--wallet-histories-min-usdc", type=float, default=None, metavar="USDC",
@@ -56,6 +57,16 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--to", dest="end", required=True, type=date.fromisoformat, help="YYYY-MM-DD")
     b.add_argument("--source", default=None, help="hf:// URL or local mirror directory")
     b.add_argument("--condition", action="append", dest="conditions", help="limit to these markets")
+
+    fs = sub.add_parser("find-surprises", help="list resolved markets whose winner was a long shot just before the outcome became known")
+    fs.add_argument("--end-from", required=True, help="market end date from, YYYY-MM-DD")
+    fs.add_argument("--end-to", required=True, help="market end date to, YYYY-MM-DD")
+    fs.add_argument("--min-volume-shares", type=float, default=None, help="Gamma volume is in shares, not USDC")
+    fs.add_argument("--max-scan", type=int, default=200, help="at most this many price-series requests")
+    fs.add_argument("--max-price", type=float, default=None, help="default: rule 2 max_entry_price")
+    fs.add_argument("--lookback-hours", type=float, default=None, help="default: rule 2 window_hours")
+    fs.add_argument("--threshold", type=float, default=None, help="default: rule 2 price_decided_threshold")
+    fs.add_argument("--save", default=None, help="write condition ids here (one per line) plus a .json sidecar")
 
     bt = sub.add_parser("backtest", help="run the rules over stored data and write a report")
     bt.add_argument("--rules", default=None, help="rules.yaml (default config/rules.yaml)")
@@ -94,7 +105,16 @@ def main(argv: list[str] | None = None) -> None:
             min_interval_seconds=cfg.data_api.min_interval_seconds, max_retries=cfg.data_api.max_retries,
         ))  # fmt: skip
         data_api = DataApiClient(data_http, cfg.data_api.page_size)
+        if args.cmd == "find-surprises":
+            _find_surprises(args, cfg, cache, data_api, stack)
+            return
         if args.cmd == "ingest-market":
+            if args.from_file:
+                args.condition_ids += [
+                    ln.strip() for ln in Path(args.from_file).read_text().splitlines() if ln.strip()
+                ]
+            if not args.condition_ids:
+                p.error("ingest-market needs condition ids or --from-file")
             gamma_http = stack.enter_context(CachedJsonClient(
                 cfg.gamma_api.base_url, cache,
                 min_interval_seconds=cfg.gamma_api.min_interval_seconds, max_retries=cfg.gamma_api.max_retries,
@@ -121,6 +141,37 @@ def main(argv: list[str] | None = None) -> None:
                 note = "" if complete else f" (stopped at {args.max_pages} pages; history marked incomplete)"
                 print(f"{wallet}: {inserted} new trades ({offered} fetched){note}")
         print(f"HTTP requests sent: {data_http.requests_sent} (data api)")
+
+
+def _find_surprises(args, cfg, cache, data_api, stack) -> None:
+    from pmad.backtest.surprises import find_surprises, save_surprises
+    from pmad.rules import load_rules
+
+    r2 = next(r for r in load_rules(only=["pre_resolution_concentration"]).rules)
+    max_price = args.max_price if args.max_price is not None else r2.config.max_entry_price
+    lookback = args.lookback_hours if args.lookback_hours is not None else r2.config.window_hours
+    threshold = args.threshold if args.threshold is not None else r2.config.price_decided_threshold
+    gamma_http = stack.enter_context(CachedJsonClient(
+        cfg.gamma_api.base_url, cache,
+        min_interval_seconds=cfg.gamma_api.min_interval_seconds, max_retries=cfg.gamma_api.max_retries,
+    ))  # fmt: skip
+    gamma = GammaClient(gamma_http, cfg.gamma_api.page_size, cfg.gamma_api.condition_ids_per_request)
+    print(f"winner < {max_price} within {lookback:g}h before it first held >= {threshold} until resolution")
+    scanned, found = 0, []
+    for _row, s in find_surprises(
+        gamma, data_api, end_date_min=args.end_from, end_date_max=args.end_to,
+        max_price=max_price, lookback_hours=lookback, threshold=threshold,
+        min_volume_shares=args.min_volume_shares, max_scan=args.max_scan,
+    ):  # fmt: skip
+        scanned += 1
+        if s:
+            found.append(s)
+            print(f"{s.condition_id}  min {s.min_price_before:.3f}  decided {s.deciding_time:%Y-%m-%d %H:%M}  "
+                  f"{s.winning_outcome!r}  {(s.question or '')[:70]}")
+    print(f"{len(found)} surprise markets out of {scanned} scanned")
+    if args.save:
+        save_surprises(args.save, found)
+        print(f"saved to {args.save} (+ .json)")
 
 
 def _backtest(con, args) -> None:

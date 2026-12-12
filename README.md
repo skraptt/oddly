@@ -39,6 +39,13 @@ uv run pmad backfill --from 2024-10-01 --to 2024-11-30 --source /path/to/local/m
 # (rule 1 needs complete wallet histories; longer than --max-wallet-pages stays "incomplete")
 uv run pmad ingest-market 0x<condition_id> --wallet-histories-min-usdc 1000
 
+# Build a backtest set of "surprise" markets: resolved markets whose winner was
+# still a long shot (< rule 2's max_entry_price) shortly before the outcome
+# became known. One price-series request per market scanned.
+uv run pmad find-surprises --end-from 2025-01-01 --end-to 2025-10-31 \
+    --min-volume-shares 20000 --max-scan 1000 --save data/surprises.txt
+uv run pmad ingest-market --from-file data/surprises.txt --wallet-histories-min-usdc 1000
+
 # Run the enabled rules over stored data and write data/reports/<run_id>/report.md
 uv run pmad backtest
 uv run pmad backtest --from 2025-01-01 --to 2025-07-01 --only pre_resolution_concentration

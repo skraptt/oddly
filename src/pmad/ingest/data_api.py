@@ -83,6 +83,22 @@ class DataApiClient:
             raise ValueError("start/end are only honoured with user=")
         yield from self._paginate("/v2/trades", params, refresh=refresh, max_pages=max_pages)
 
+    def prices_history(
+        self, token_id: str, *, bucket_seconds: int = 10800, refresh: bool = False
+    ) -> list[dict[str, Any]]:
+        """Whole-life price series of one outcome token (`/v2/prices-history`).
+
+        `interval=max` with a 3-hour (10800) or 12-hour (43200) bucket is the
+        permanent, unbounded series; older data may be sparser than the bucket.
+        A resolved market's series ends with one settlement point (the on-chain
+        payout, `resolution_seconds` 0); callers decide whether to keep it.
+        """
+        return list(self._paginate(
+            "/v2/prices-history",
+            {"token_id": token_id, "interval": "max", "bucket_seconds": bucket_seconds},
+            refresh=refresh,
+        ))  # fmt: skip
+
     def resolutions(self, conditions: list[str], *, refresh: bool = False) -> list[dict[str, Any]]:
         """Resolution state for up to 20 conditions per request (`/v2/resolutions`)."""
         out: list[dict[str, Any]] = []
