@@ -1,0 +1,58 @@
+{
+ "data": [
+  {
+   "proxy_wallet": "0x4bb2547d10d4af0c3366ab96988fb06102b26c95",
+   "side": "BUY",
+   "token_id": "44456867451755163450436049698458430402689200886599494102773080206974957045744",
+   "condition_id": "0x61f44322c848bbf8738c9ad980a53b52457363662c49e5a73a86c2287a8627a7",
+   "size": 1141.64,
+   "price": 0.998,
+   "timestamp": 1731631228,
+   "title": "Will Trump nominate another person for Homeland Security Secretary?",
+   "slug": "will-trump-nominate-another-person-for-homeland-security-secretary",
+   "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/who-will-trump-nominate-for-secretary-homeland-security-q38lcoDiuDva.png",
+   "event_slug": "who-will-trump-nominate-for-homeland-security-secretary",
+   "outcome": "Yes",
+   "outcome_index": 0,
+   "transaction_hash": "0x1833802c06339ca94265c19322ff645ca292f489944c3ccbc93eeb6ba92e5f08"
+  },
+  {
+   "proxy_wallet": "0x4bb2547d10d4af0c3366ab96988fb06102b26c95",
+   "side": "BUY",
+   "token_id": "44456867451755163450436049698458430402689200886599494102773080206974957045744",
+   "condition_id": "0x61f44322c848bbf8738c9ad980a53b52457363662c49e5a73a86c2287a8627a7",
+   "size": 276.83,
+   "price": 0.998,
+   "timestamp": 1731631216,
+   "title": "Will Trump nominate another person for Homeland Security Secretary?",
+   "slug": "will-trump-nominate-another-person-for-homeland-security-secretary",
+   "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/who-will-trump-nominate-for-secretary-homeland-security-q38lcoDiuDva.png",
+   "event_slug": "who-will-trump-nominate-for-homeland-security-secretary",
+   "outcome": "Yes",
+   "outcome_index": 0,
+   "transaction_hash": "0xce6ab7d81b1ce70bf5f8886289ebe5f486fbaa69de33e79c020275d05aabaa00"
+  },
+  {
+   "proxy_wallet": "0x4bb2547d10d4af0c3366ab96988fb06102b26c95",
+   "side": "BUY",
+   "token_id": "44456867451755163450436049698458430402689200886599494102773080206974957045744",
+   "condition_id": "0x61f44322c848bbf8738c9ad980a53b52457363662c49e5a73a86c2287a8627a7",
+   "size": 110.0,
+   "price": 0.997,
+   "timestamp": 1731630920,
+   "title": "Will Trump nominate another person for Homeland Security Secretary?",
+   "slug": "will-trump-nominate-another-person-for-homeland-security-secretary",
+   "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/who-will-trump-nominate-for-secretary-homeland-security-q38lcoDiuDva.png",
+   "event_slug": "who-will-trump-nominate-for-homeland-security-secretary",
+   "outcome": "Yes",
+   "outcome_index": 0,
+   "transaction_hash": "0x51a2a9910bc1f5a0208eab147daf140a27a29e00cb7b6780d6fb7e442db600aa"
+  }
+ ],
+ "pagination": {
+  "limit": 3,
+  "offset": 3,
+  "has_more": false,
+  "next_cursor": null
+ }
+}

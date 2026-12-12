@@ -1,0 +1,18 @@
+{
+ "data": [
+  {
+   "question_id": "0x4636098df4f8b23d4203c6f281ec72ab0cb6a137da6302a888abb064da8bc63e",
+   "condition_id": "0x61f44322c848bbf8738c9ad980a53b52457363662c49e5a73a86c2287a8627a7",
+   "status": "resolved",
+   "extended_review": false,
+   "was_disputed": false,
+   "new_version_q": true,
+   "proposed_price": "1000000000000000000",
+   "reproposed_price": "69",
+   "price": "1000000000000000000",
+   "transaction_hash": "0xb50784438010c2373d2097bde76b535adb7ffc8e50412f7df20b5d1bea6bbe9a",
+   "log_index": "513",
+   "last_update_timestamp": "1731637921"
+  }
+ ]
+}

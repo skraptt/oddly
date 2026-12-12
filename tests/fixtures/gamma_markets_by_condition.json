@@ -1,0 +1,24 @@
+[
+ {
+  "id": "512409",
+  "question": "Will Trump nominate another person for Homeland Security Secretary?",
+  "conditionId": "0x61f44322c848bbf8738c9ad980a53b52457363662c49e5a73a86c2287a8627a7",
+  "slug": "will-trump-nominate-another-person-for-homeland-security-secretary",
+  "endDate": "2025-06-30T12:00:00Z",
+  "outcomes": "[\"Yes\", \"No\"]",
+  "outcomePrices": "[\"1\", \"0\"]",
+  "closed": true,
+  "active": true,
+  "createdAt": "2024-11-08T19:32:15.694045Z",
+  "closedTime": "2024-11-15 03:38:45+00",
+  "clobTokenIds": "[\"44456867451755163450436049698458430402689200886599494102773080206974957045744\", \"108341568748512091378003947461219224839861314065181933764980462703241974404414\"]",
+  "events": [
+   {
+    "id": "14214",
+    "slug": "who-will-trump-nominate-for-homeland-security-secretary",
+    "title": "Who will Trump pick for Homeland Security Secretary?",
+    "category": null
+   }
+  ]
+ }
+]
