@@ -140,3 +140,18 @@ def test_max_scan_limits_requests(fake):
         max_price=0.2, lookback_hours=48, threshold=0.9, max_scan=1,
     ))  # fmt: skip
     assert seen.count("/v2/prices-history") == 1
+
+
+def test_control_sample_is_reproducible_and_order_free(tmp_path):
+    from pmad.backtest.surprises import sample_controls, save_controls
+
+    ids = [f"0x{i:064x}" for i in range(50)]
+    a = sample_controls(ids, 10, seed=7)
+    assert a == sample_controls(list(reversed(ids)), 10, seed=7)
+    assert len(a) == 10 and set(a) <= set(ids)
+    assert a != sample_controls(ids, 10, seed=8)
+    assert sample_controls(ids[:3], 10, seed=7) == sorted(ids[:3])
+    out = tmp_path / "controls.txt"
+    save_controls(out, a, seed=7, scanned=60, surprises=10)
+    assert out.read_text().split() == a
+    assert json.loads((tmp_path / "controls.txt.json").read_text())["non_surprises"] == 50

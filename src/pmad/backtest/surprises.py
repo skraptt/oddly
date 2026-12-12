@@ -16,6 +16,7 @@ actual trades, so the screen can be approximate without affecting any alert.
 from __future__ import annotations
 
 import json
+import random
 from collections.abc import Iterator
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta
@@ -153,3 +154,26 @@ def save_surprises(path, surprises: list[Surprise]) -> None:
     path.with_suffix(path.suffix + ".json").write_text(
         json.dumps([s.as_dict() for s in surprises], indent=1, default=str)
     )
+
+
+def sample_controls(condition_ids: list[str], n: int, seed: int) -> list[str]:
+    """A seeded random sample of scanned markets that were not surprises.
+
+    Loaded next to the surprise set, it gives the rule baselines an unselected
+    stratum: the surprise set alone makes every late long shot look informed.
+    Sorting first makes the sample depend only on the ids and the seed.
+    """
+    ids = sorted(set(condition_ids))
+    return sorted(random.Random(seed).sample(ids, min(n, len(ids))))
+
+
+def save_controls(path, condition_ids: list[str], *, seed: int, scanned: int, surprises: int) -> None:
+    """Control ids, one per line, plus a JSON sidecar with how they were drawn."""
+    from pathlib import Path
+
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(f"{c}\n" for c in condition_ids))
+    meta = {"seed": seed, "scanned": scanned, "surprises": surprises,
+            "non_surprises": scanned - surprises, "sampled": len(condition_ids)}  # fmt: skip
+    path.with_suffix(path.suffix + ".json").write_text(json.dumps(meta, indent=1))

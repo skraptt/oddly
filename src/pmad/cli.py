@@ -72,6 +72,9 @@ def main(argv: list[str] | None = None) -> None:
     fs.add_argument("--lookback-hours", type=float, default=None, help="default: rule 2 window_hours")
     fs.add_argument("--threshold", type=float, default=None, help="default: rule 2 price_decided_threshold")
     fs.add_argument("--save", default=None, help="write condition ids here (one per line) plus a .json sidecar")
+    fs.add_argument("--save-controls", default=None, help="also write a random sample of scanned non-surprise markets here")
+    fs.add_argument("--controls", type=int, default=100, help="size of the control sample")
+    fs.add_argument("--seed", type=int, default=0, help="seed for the control sample")
 
     bt = sub.add_parser("backtest", help="run the rules over stored data and write a report")
     bt.add_argument("--rules", default=None, help="rules.yaml (default config/rules.yaml)")
@@ -158,7 +161,7 @@ def main(argv: list[str] | None = None) -> None:
 
 
 def _find_surprises(args, cfg, cache, data_api, stack) -> None:
-    from pmad.backtest.surprises import find_surprises, save_surprises
+    from pmad.backtest.surprises import find_surprises, sample_controls, save_controls, save_surprises
     from pmad.rules import load_rules
 
     r2 = next(r for r in load_rules(only=["pre_resolution_concentration"]).rules)
@@ -171,13 +174,15 @@ def _find_surprises(args, cfg, cache, data_api, stack) -> None:
     ))  # fmt: skip
     gamma = GammaClient(gamma_http, cfg.gamma_api.page_size, cfg.gamma_api.condition_ids_per_request)
     print(f"winner < {max_price} within {lookback:g}h before it first held >= {threshold} until resolution")
-    scanned, found = 0, []
-    for _row, s in find_surprises(
+    scanned, found, others = 0, [], []
+    for row, s in find_surprises(
         gamma, data_api, end_date_min=args.end_from, end_date_max=args.end_to,
         max_price=max_price, lookback_hours=lookback, threshold=threshold,
         min_volume_shares=args.min_volume_shares, max_scan=args.max_scan,
     ):  # fmt: skip
         scanned += 1
+        if s is None:
+            others.append(row["conditionId"].lower())
         if s:
             found.append(s)
             print(f"{s.condition_id}  min {s.min_price_before:.3f}  decided {s.deciding_time:%Y-%m-%d %H:%M}  "
@@ -186,6 +191,10 @@ def _find_surprises(args, cfg, cache, data_api, stack) -> None:
     if args.save:
         save_surprises(args.save, found)
         print(f"saved to {args.save} (+ .json)")
+    if args.save_controls:
+        controls = sample_controls(others, args.controls, args.seed)
+        save_controls(args.save_controls, controls, seed=args.seed, scanned=scanned, surprises=len(found))
+        print(f"{len(controls)} control markets (seed {args.seed}) saved to {args.save_controls} (+ .json)")
 
 
 def _backtest(con, args) -> None:
