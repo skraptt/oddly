@@ -4,8 +4,8 @@
 This is how I built it, and the stratified backtest that took most of my first
 ideas apart.*
 
-**Code:** [github.com/skraptt/polymarket-anomaly-detector](https://github.com/skraptt/polymarket-anomaly-detector) ·
-**Demo:** [skraptt.github.io/polymarket-anomaly-detector](https://skraptt.github.io/polymarket-anomaly-detector/)
+**Code:** [github.com/skraptt/oddly](https://github.com/skraptt/oddly) ·
+**Demo:** [skraptt.github.io/oddly](https://skraptt.github.io/oddly/)
 (the 150 highest-scoring alerts, with wallets masked) ·
 **Methodology:** [docs/methodology.md](methodology.md)
 

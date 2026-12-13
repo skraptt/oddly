@@ -18,7 +18,7 @@ the backtests found, and how every threshold was chosen, is in
 [`docs/methodology.md`](docs/methodology.md); the short version is under
 [What the backtests found](#what-the-backtests-found).
 
-**[Live demo](https://skraptt.github.io/polymarket-anomaly-detector/)**: the
+**[Live demo](https://skraptt.github.io/oddly/)**: the
 150 highest-scoring alerts from the backtest sample, as static pages, with
 wallet addresses masked. **[Write-up](docs/writeup.md)**: what I built, how I
 tested it, and which signals did not survive the test.
@@ -29,8 +29,8 @@ Requires Python 3.12 and [uv](https://docs.astral.sh/uv/). No API keys: both
 Polymarket APIs are public.
 
 ```bash
-git clone https://github.com/skraptt/polymarket-anomaly-detector
-cd polymarket-anomaly-detector
+git clone https://github.com/skraptt/oddly
+cd oddly
 uv sync
 uv run pytest
 ```
