@@ -99,6 +99,12 @@ observed number of wins (the p-value) and flags wallets that clear
   database built from surprising markets would show a wallet's wins there and
   hide its losses elsewhere, so by default only wallets whose full trade
   history is loaded are tested.
+  On the 264 surprise markets, dropping this requirement gives 7 wallets
+  with p ≤ 0.001 (e.g. 5 wins in 5 long shots where 0.6 were expected).
+  With their full histories and every market they traded loaded (about
+  16,000 markets), all 7 look ordinary: 167–990 long-shot positions each,
+  lift 0.66–1.25, smallest p 0.05. The streaks were an artefact of loading
+  only surprising markets.
 - **Which market.** An alert covers many markets; it is attached to the
   market of the wallet's most recent winning long shot, and its evidence
   lists every position, won and lost.
