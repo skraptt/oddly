@@ -6,11 +6,12 @@
 <title>Alert 614001275bc8b0bd6e20 · Oddly</title>
 
 <style>
-  :root { --fg:#1d2330; --muted:#6b7385; --line:#e3e6ec; --bg:#fafbfc; --accent:#2f5bd3; --warn:#b4541a; }
+  :root { --fg:#1d2330; --muted:#6b7385; --line:#e3e6ec; --bg:#fafbfc; --accent:#2f5bd3; --warn:#b4541a; --brand:#fbf86f; --on-brand:#0f1012; }
   * { box-sizing: border-box; }
   body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
   header { padding:12px 24px; border-bottom:1px solid var(--line); background:#fff; display:flex; gap:24px; align-items:baseline; }
-  header a.brand { font-weight:600; color:var(--fg); text-decoration:none; }
+  header a.brand { font-weight:800; letter-spacing:-.02em; color:var(--on-brand); background:var(--brand); text-decoration:none;
+                   padding:2px 10px; border-radius:6px; }
   header a:not(.brand) { font-size:13px; }
   main { padding:16px 24px 48px; max-width:1280px; }
   a { color:var(--accent); }
