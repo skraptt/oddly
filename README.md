@@ -9,64 +9,89 @@ A flag is not a finding of wrongdoing. Plenty of flagged activity has an innocen
 explanation (luck, public information read quickly, hedging elsewhere). Wallets
 stay pseudonymous addresses: the tool does not try to link them to people.
 
-**Status:** milestone 3 of 5. Ingestion, all four rules, the market
-outcome-risk score and the backtest tools are in place. The dashboard is not
-built yet. How the thresholds were chosen, and what the backtests found, is in
-[`docs/methodology.md`](docs/methodology.md).
+**Status:** v0.1.0, the first public release. All four rules, the market
+outcome-risk score, the backtest tools and a read-only dashboard work. What
+the backtests found, and how every threshold was chosen, is in
+[`docs/methodology.md`](docs/methodology.md); the short version is under
+[What the backtests found](#what-the-backtests-found).
 
 ## Quick start
 
-Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.12 and [uv](https://docs.astral.sh/uv/). No API keys: both
+Polymarket APIs are public.
 
 ```bash
+git clone https://github.com/skraptt/polymarket-anomaly-detector
+cd polymarket-anomaly-detector
 uv sync
 uv run pytest
 ```
 
-```bash
-# Market metadata (Gamma) + resolution time + all taker-side trades (Data API)
-uv run pmad ingest-market 0x<condition_id>
+Load a market, run the rules, look at the alerts:
 
-# A wallet's full trade history (needed for "first seen" and breadth); with
-# --with-markets also the metadata of every market it traded (rule 3 needs it)
+```bash
+# Market metadata (Gamma), resolution time and all taker-side trades (Data API),
+# plus the full history of every wallet that bought >= 1,000 USDC in it
+uv run pmad ingest-market 0x<condition_id> --wallet-histories-min-usdc 1000
+
+# Run the enabled rules; writes data/reports/<run_id>/report.md
+uv run pmad backtest
+
+# Browse the alerts at http://127.0.0.1:8000
+uv run pmad serve
+```
+
+Data goes to `data/` (gitignored): `data/raw/` holds every raw API response,
+gzipped with the request that produced it, so nothing is fetched twice;
+`data/pmad.duckdb` holds the normalized tables. Settings live in
+`config/sources.yaml`, thresholds in `config/rules.yaml`.
+
+### More ways to load data
+
+```bash
+# Several markets at once
+uv run pmad ingest-market --from-file markets.txt
+
+# A wallet's full trade history (rules 1 and 3 need it), plus the metadata of
+# every market it traded (rule 3 needs that to see its losses)
 uv run pmad ingest-wallet 0x<wallet> --with-markets
 
 # Historical fills from the Envio dataset (whole months between the two dates)
 uv run pmad backfill --from 2024-10-01 --to 2024-11-30
 uv run pmad backfill --from 2024-10-01 --to 2024-11-30 --source /path/to/local/mirror
+
+# Run some rules over some period
+uv run pmad backtest --from 2025-01-01 --to 2025-07-01 --only pre_resolution_concentration
 ```
+
+### Reproducing the stratified backtest
+
+The numbers in `docs/methodology.md` come from these steps. A set of
+"surprise" markets alone flatters every late long shot, so a random control
+sample is loaded next to it and both are weighted back to the population.
 
 ```bash
-# Load a market plus the full history of every wallet that bought >= 1,000 USDC in it
-# (rule 1 needs complete wallet histories; longer than --max-wallet-pages stays "incomplete")
-uv run pmad ingest-market 0x<condition_id> --wallet-histories-min-usdc 1000
+# 1. The sampling frame (filters in config/frame.yaml) and a seeded sample
+uv run pmad build-frame --end-from 2023-12-15 --end-to 2026-08-31 \
+    --sample 6000 --seed 1 --save data/sample.txt
 
-# Build a backtest set of "surprise" markets: resolved markets whose winner was
-# still a long shot (< rule 2's max_entry_price) shortly before the outcome
-# became known. One price-series request per market scanned.
-uv run pmad find-surprises --end-from 2025-01-01 --end-to 2025-10-31 \
-    --min-volume-shares 20000 --max-scan 1000 --save data/surprises.txt
-uv run pmad ingest-market --from-file data/surprises.txt --wallet-histories-min-usdc 1000
+# 2. Which sampled markets were surprises (winner still a long shot shortly
+#    before the outcome became known), plus a seeded control sample of the rest
+uv run pmad find-surprises --from-file data/sample.txt --save data/surprises.txt \
+    --save-controls data/controls.txt --controls 1500 --seed 1
 
-# Run the enabled rules over stored data and write data/reports/<run_id>/report.md
-uv run pmad backtest
-uv run pmad backtest --from 2025-01-01 --to 2025-07-01 --only pre_resolution_concentration
+# 3. Load each set into its own database
+uv run pmad --db data/surprise.duckdb ingest-market --from-file data/surprises.txt
+uv run pmad --db data/control.duckdb ingest-market --from-file data/controls.txt
 
-# A surprise set alone flatters every late long shot. Add a seeded random sample
-# of the scanned non-surprise markets as a control, load each set into its own
-# database, then weight both to the scanned population. The report also
-# compares winning with losing late long-shot positions (size, timing, share of
-# the window's long-shot flow, wallet history).
-uv run pmad find-surprises ... --save data/surprises.txt --save-controls data/controls.txt --seed 1
-uv run pmad --db data/surprise.duckdb ingest-market --from-file data/surprises.txt --wallet-histories-for-rule1
-uv run pmad --db data/control.duckdb ingest-market --from-file data/controls.txt --wallet-histories-for-rule1
-uv run pmad compare-strata --stratum surprise data/surprise.duckdb 91/3000 \
-    --stratum control data/control.duckdb 2909/3000 --out data/reports/strata
+# 4. Weight both to the sample (264 of 6,000 were surprises in our run) and
+#    compare winning with losing late long-shot positions
+uv run pmad compare-strata --stratum surprise data/surprise.duckdb 264/6000 \
+    --stratum control data/control.duckdb 5736/6000 --out data/reports/strata
 ```
 
-Data goes to `data/` (gitignored): `data/raw/` holds every raw API response,
-gzipped with the request that produced it; `data/pmad.duckdb` holds the
-normalized tables. Settings live in `config/sources.yaml`.
+Loading 1,500 control markets takes about five hours at the default request
+rate.
 
 ## Dashboard
 
@@ -88,12 +113,12 @@ file is stored with every run (`rule_runs` table), and every alert's evidence
 names the rule, its version, the thresholds, the measured values, the score
 factors and each trade involved.
 
-| Rule | Flags | Status |
-|---|---|---|
-| `fresh_wallet_single_market` | a wallet's first trade was days before a large position, it trades only one or two markets, and the position is many times the market's median trade | done |
-| `pre_resolution_concentration` | large buys of a low-priced outcome shortly before the outcome became known, where that outcome won. "Became known" is read from the price (the start of the winner's final unbroken run at >= 0.90), because formal resolution often comes days later; it can be overridden per market. Wallets with late long-shot wins in other markets score higher | done |
-| `improbable_accuracy` | a wallet whose long-shot positions won far more often than their prices imply (exact Poisson-binomial p-value; only wallets whose full history and markets are loaded) | done |
-| `coordinated_wallets` | wallets that keep buying the same outcome within seconds of each other, in markets that are most of what they trade. Shared funding is not checked: it needs chain data the public APIs do not serve | done (entries only) |
+| Rule | Flags |
+|---|---|
+| `fresh_wallet_single_market` | a wallet's first trade was days before a large position, it trades only one or two markets, and the position is many times the market's median trade |
+| `pre_resolution_concentration` | large buys of a low-priced outcome shortly before the outcome became known, where that outcome won. "Became known" is read from the price (the start of the winner's final unbroken run at >= 0.90), because formal resolution often comes days later; it can be overridden per market. Wallets whose late long shots elsewhere won more often than priced score higher |
+| `improbable_accuracy` | a wallet whose long-shot positions won far more often than their prices imply (exact Poisson-binomial p-value; only wallets whose full history and markets are loaded) |
+| `coordinated_wallets` | wallets that keep buying the same outcome within seconds of each other, in markets that are most of what they trade. Shared funding is not checked: it needs chain data the public APIs do not serve |
 
 Each rule scores 0 to 1 as a weighted mean of named factors (see each rule's
 module docstring in `src/pmad/rules/`; weights in `rules.yaml`). The final
@@ -102,11 +127,50 @@ few people know or decide the outcome (what a speaker says, appointments,
 company announcements, awards), low where it is decided in public (games,
 weather, prices, published statistics). The risk score is a keyword
 heuristic in the `market_risk` section of `rules.yaml`; each alert records the
-category and the text that matched, and any market can be overridden. The report compares flagged positions with a
-baseline: positions bought at price *p* should win about *p* of the time, so a
-rule whose flagged positions win far more often than their prices imply is
-surfacing activity that requires review. There is no ground truth, so the report
-makes no claim of precision.
+category and the text that matched, and any market can be overridden.
+
+Rules 1 and 2 only use markets whose whole trade flow is loaded; rule 3 only
+tests wallets whose whole history is loaded. Each backtest report compares
+flagged positions with a baseline: positions bought at price *p* should win
+about *p* of the time. There is no ground truth, so the report makes no claim
+of precision.
+
+## What the backtests found
+
+From a stratified sample of 6,000 markets (264 surprise markets and 1,500
+controls, weighted to the 33,976 markets in the frame), detailed in
+[`docs/methodology.md`](docs/methodology.md):
+
+- **Late long shots are priced about right.** Buys below 0.20 in the 48 hours
+  before the outcome became known won 12.3% of the time against 12.1%
+  implied (lift 1.02).
+- **No single trade feature separates informed-looking positions from lucky
+  ones** at this sample size. Effects that looked large in smaller samples
+  (positions over 10,000 USDC, entry prices below 0.05) faded once enough
+  losing positions were loaded.
+- **Last-hour long shots lose:** lift 0.27, in every run. Timing therefore
+  carries no weight in rule 2's score.
+- **Wallets that looked improbably accurate were not.** Seven wallets that
+  rule 3 would have flagged on the surprise markets alone looked ordinary
+  once their full histories were loaded (lift 0.66–1.25).
+- **Coordinated groups exist, but win as priced.** Rule 4 finds wallets that
+  act together; on average they do not know more.
+
+So the tool is a way to find and explain activity worth a look, ranked
+mostly by how plausible it is that a few people knew the outcome early. It
+does not detect wrongdoing, and its alerts should be read that way.
+
+## Limitations
+
+- Rule 4 does not check shared funding (needs Polygon chain data).
+- Rule 3 needs each candidate wallet's full history and every market it
+  traded. Very active wallets take many requests; a history cut short with
+  `--max-wallet-pages` stays marked incomplete and the wallet is not tested.
+- The market outcome-risk score is a keyword heuristic and will misfire on
+  some questions; every alert shows what matched, and markets can be
+  overridden in the config.
+- The Data API serves about three years of trades; older activity needs the
+  backfill dataset.
 
 ## Data sources
 

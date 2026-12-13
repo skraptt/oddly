@@ -89,7 +89,7 @@ supported; the repeat weight rests on a weaker signal than first measured and
 is a candidate for a lower weight. The market outcome-risk score and human
 review carry most of the weight in ranking alerts.
 
-### Consequences for the score (rule versions 1.2 and 1.3)
+### Consequences for the score (rule versions 1.2 to 1.4)
 
 - **Timing gets no weight.** The old timing factor rewarded buys close to the
   deciding time, but last-hour long-shot buys were the worst-performing group.
@@ -99,7 +99,10 @@ review carry most of the weight in ranking alerts.
   prices imply (`repeat_saturate_wins` excess wins give 1). Version 1.2
   counted wins alone, which rewarded wallets that simply buy many long shots
   (one had 12 wins in 52 positions and scored the maximum); 1.3 does not.
-  Each alert lists the other positions it counted, won and lost.
+  Each alert lists the other positions it counted, won and lost. With 1,500
+  control markets the signal behind it shrank (lift 1.65 → 1.21, not
+  significant), so version 1.4 gives repeat half the weight of size and
+  price.
 
 ### Complete markets only
 

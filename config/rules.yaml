@@ -37,7 +37,7 @@ rules:
 
   pre_resolution_concentration:
     enabled: true
-    version: "1.3"
+    version: "1.4"
     # Buys priced below this (USDC per share, i.e. the implied probability).
     max_entry_price: 0.20
     # ... made within this many hours before the deciding time ...
@@ -66,12 +66,12 @@ rules:
     # time is read from the price path.
     require_complete_market: true
     # Score = weighted mean of the factors (each in [0, 1]); all four are
-    # reported in every alert. From the stratified backtest of 6,000 markets
-    # (docs/methodology.md): last-hour long-shot buys won far less often than
-    # their price implied, so timing gets no weight; wallets that had also won a
-    # late long shot in another market did better than the rest (not yet
-    # significant), so repeat counts as much as size and price.
-    score_weights: {size: 1, price: 1, timing: 0, repeat: 1}
+    # reported in every alert. From the stratified backtest (264 surprise +
+    # 1,500 control markets, docs/methodology.md): last-hour long-shot buys won
+    # far less often than their price implied in every run, so timing gets no
+    # weight; wallets that had also won a late long shot elsewhere did a little
+    # better than the rest (lift 1.21, not significant), so repeat counts half.
+    score_weights: {size: 1, price: 1, timing: 0, repeat: 0.5}
     # The repeat factor is 1 once the wallet's late long-shot wins in other
     # loaded markets exceed the wins their prices imply by this many.
     repeat_saturate_wins: 2
