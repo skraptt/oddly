@@ -27,7 +27,10 @@ not corrected for that. A small p-value means "unusual enough to look at", not
 Wins only count if the losses are loaded too. A database built around
 surprising markets holds a wallet's wins there and few of its losses, so with
 `require_complete_history` only wallets whose whole trade history is loaded
-(as in rule 1) are tested.
+(as in rule 1) are tested, and only if none of their long-shot positions is in
+a market whose metadata is missing (its outcome, win or loss, would be
+unknown; `pmad ingest-wallet --with-markets` loads them). Positions in markets
+that have not resolved yet are left out without penalty.
 
 The alert is attached to the market of the wallet's most recent winning
 long-shot position; the evidence lists every position, won and lost.
@@ -151,8 +154,30 @@ class ImprobableAccuracy(Rule):
             out.append(d)
         return out
 
+    def unknown_market_positions(self, con: duckdb.DuckDBPyConnection) -> dict[str, int]:
+        """Per wallet: long-shot-priced, held buy positions in markets with no metadata."""
+        c = self.config
+        rows = con.execute(
+            """
+            SELECT wallet, count(*) FROM (
+                SELECT wallet, condition_id, token_id
+                FROM trades
+                WHERE condition_id IS NOT NULL AND condition_id NOT IN (SELECT condition_id FROM markets)
+                GROUP BY ALL
+                HAVING sum(size) FILTER (WHERE side = 'BUY') > 0
+                   AND sum(size * price) FILTER (WHERE side = 'BUY') >= ?
+                   AND sum(size * price) FILTER (WHERE side = 'BUY') / sum(size) FILTER (WHERE side = 'BUY') < ?
+                   AND 1 - coalesce(sum(size) FILTER (WHERE side = 'SELL'), 0)
+                         / sum(size) FILTER (WHERE side = 'BUY') >= ?
+            ) GROUP BY 1
+            """,
+            [c.min_position_usdc, c.max_entry_price, c.min_held_fraction],
+        )
+        return dict(rows.fetchall())
+
     def run(self, con: duckdb.DuckDBPyConnection, window: RunWindow) -> list[Alert]:
         c = self.config
+        unknown = self.unknown_market_positions(con)
         # A wallet is considered if one of its winning long shots was bought in the window.
         where, params = window_sql(window, "timestamp", "condition_id")
         in_window = set(
@@ -164,7 +189,9 @@ class ImprobableAccuracy(Rule):
 
         tested = []
         for wallet, ps in sorted(by_wallet.items()):
-            if c.require_complete_history and not all(p["history_complete"] for p in ps):
+            if c.require_complete_history and (
+                not all(p["history_complete"] for p in ps) or unknown.get(wallet, 0) > 0
+            ):
                 continue
             if len(ps) < c.min_positions:
                 continue
@@ -182,10 +209,10 @@ class ImprobableAccuracy(Rule):
             pval = tail_probability([p["avg_price"] for p in ps], len(wins))
             if pval > c.max_p_value:
                 continue
-            alerts.append(self._alert(wallet, ps, wins, expected, lift, pval, len(tested)))
+            alerts.append(self._alert(wallet, ps, wins, expected, lift, pval, len(tested), unknown.get(wallet, 0)))
         return alerts
 
-    def _alert(self, wallet, ps, wins, expected, lift, pval, n_tested) -> Alert:
+    def _alert(self, wallet, ps, wins, expected, lift, pval, n_tested, n_unknown) -> Alert:
         c = self.config
         won_usdc = sum(p["usdc"] for p in wins)
         neglog = -math.log10(max(pval, 1e-300))
@@ -230,6 +257,7 @@ class ImprobableAccuracy(Rule):
                     "p_value": pval,
                     "wallets_tested": n_tested,
                     "won_usdc": round(won_usdc, 2),
+                    "positions_in_markets_without_metadata": n_unknown,
                     "attached_market": "most recent winning long-shot position",
                 },
                 "positions": positions,

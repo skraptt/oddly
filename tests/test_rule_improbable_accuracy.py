@@ -112,3 +112,19 @@ def test_unresolved_markets_do_not_count(scenario):
     scenario.execute("UPDATE markets SET winning_outcome_index = NULL WHERE condition_id = ?", [MKTS[0]])
     a = rule().run(scenario, RunWindow())[0]
     assert a.evidence["measured"]["positions"] == 5
+
+
+def test_positions_in_unknown_markets_block_the_test(scenario):
+    # A long shot in a market with no metadata: its outcome (maybe a loss) is unknown.
+    trade(scenario, "0x" + "f0" * 32, wallet("sharp"), T0, usdc=200, price=0.1)
+    assert rule().run(scenario, RunWindow()) == []
+    a = rule(require_complete_history=False).run(scenario, RunWindow())
+    sharp = next(x for x in a if x.wallets == [wallet("sharp")])
+    assert sharp.evidence["measured"]["positions_in_markets_without_metadata"] == 1
+
+
+def test_markets_missing_for_wallets(scenario):
+    from pmad.ingest.pipeline import markets_missing_for_wallets
+
+    trade(scenario, "0x" + "f0" * 32, wallet("sharp"), T0, usdc=200, price=0.1)
+    assert markets_missing_for_wallets(scenario, [wallet("sharp"), wallet("fav")]) == ["0x" + "f0" * 32]

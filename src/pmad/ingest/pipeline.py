@@ -78,6 +78,18 @@ def ingest_wallet_trades(
     return offered, inserted, complete
 
 
+def markets_missing_for_wallets(con: duckdb.DuckDBPyConnection, wallets: list[str]) -> list[str]:
+    """Markets these wallets traded whose metadata is not stored."""
+    rows = con.execute(
+        """SELECT DISTINCT t.condition_id FROM trades t
+           WHERE t.wallet IN (SELECT unnest(?)) AND t.condition_id IS NOT NULL
+             AND t.condition_id NOT IN (SELECT condition_id FROM markets)
+           ORDER BY 1""",
+        [[w.lower() for w in wallets]],
+    ).fetchall()
+    return [r[0] for r in rows]
+
+
 def wallets_with_large_positions(
     con: duckdb.DuckDBPyConnection, condition_id: str, min_usdc: float
 ) -> list[str]:

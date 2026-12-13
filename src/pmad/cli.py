@@ -19,6 +19,7 @@ from pmad.ingest.pipeline import (
     ingest_market_trades,
     ingest_markets,
     ingest_wallet_trades,
+    markets_missing_for_wallets,
     wallets_with_large_positions,
 )
 
@@ -53,9 +54,15 @@ def main(argv: list[str] | None = None) -> None:
     )  # fmt: skip
 
     w = sub.add_parser("ingest-wallet", help="a wallet's full trade history from the Data API")
-    w.add_argument("wallets", nargs="+")
+    w.add_argument("wallets", nargs="*")
+    w.add_argument("--from-file", help="file with one wallet address per line")
     w.add_argument("--refresh", action="store_true")
     w.add_argument("--max-pages", type=int, default=None, help="stop a wallet after this many pages")
+    w.add_argument(
+        "--with-markets", action="store_true",
+        help="also fetch metadata of every market these wallets traded that is not stored yet "
+        "(rule 3 needs it to know which positions won)",
+    )  # fmt: skip
 
     b = sub.add_parser("backfill", help="load historical fills from the Envio dataset")
     b.add_argument("--from", dest="start", required=True, type=date.fromisoformat, help="YYYY-MM-DD")
@@ -185,12 +192,25 @@ def main(argv: list[str] | None = None) -> None:
                     )  # fmt: skip
                     print(f"{cid}: {len(wallets)} wallet histories loaded, {complete} complete")
         elif args.cmd == "ingest-wallet":
+            if args.from_file:
+                args.wallets += [ln.strip() for ln in Path(args.from_file).read_text().splitlines() if ln.strip()]
+            if not args.wallets:
+                p.error("ingest-wallet needs wallets or --from-file")
             for wallet in args.wallets:
                 offered, inserted, complete = ingest_wallet_trades(
                     con, data_api, wallet, refresh=args.refresh, max_pages=args.max_pages
                 )
                 note = "" if complete else f" (stopped at {args.max_pages} pages; history marked incomplete)"
                 print(f"{wallet}: {inserted} new trades ({offered} fetched){note}")
+            if args.with_markets:
+                missing = markets_missing_for_wallets(con, args.wallets)
+                gamma_http = stack.enter_context(CachedJsonClient(
+                    cfg.gamma_api.base_url, cache,
+                    min_interval_seconds=cfg.gamma_api.min_interval_seconds, max_retries=cfg.gamma_api.max_retries,
+                ))  # fmt: skip
+                gamma = GammaClient(gamma_http, cfg.gamma_api.page_size, cfg.gamma_api.condition_ids_per_request)
+                n = ingest_markets(con, gamma, data_api, missing, refresh=args.refresh) if missing else 0
+                print(f"{len(missing)} markets missing, {n} stored")
         print(f"HTTP requests sent: {data_http.requests_sent} (data api)")
 
 
