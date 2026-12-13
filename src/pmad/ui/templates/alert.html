@@ -1,14 +1,15 @@
 {% extends "base.html" %}
 {% block title %}Alert {{ a.alert_id }}{% endblock %}
 {% block content %}
-<p><a href="/alerts?run_id={{ ev.run_id or '' }}">← all alerts</a></p>
+{% from "_macros.html" import mlink with context %}
+<p><a href="{{ url_home() }}">← all alerts</a></p>
 <div class="notice">{{ DISCLAIMER }}</div>
 <div class="card">
   <div style="display:flex; gap:32px; align-items:baseline; flex-wrap:wrap">
     <div><div class="muted">Score</div><div class="score">{{ "%.3f"|format(a.score) }}</div>
       {% if ev.anomaly_score is defined %}<div class="muted">rule {{ "%.3f"|format(ev.anomaly_score) }} × market risk {{ "%.2f"|format(ev.market_risk.score) }}</div>{% endif %}</div>
     <div><div class="muted">Rule</div><div><span class="pill">{{ a.rule_id }}</span> v{{ a.rule_version }}</div></div>
-    <div><div class="muted">Market</div><div><a href="/markets/{{ a.market_id }}">{{ (market.question if market else a.market_id) }}</a></div>
+    <div><div class="muted">Market</div><div>{{ mlink(a.market_id, (market.question if market else a.market_id)) }}</div>
       {% if market and market.winning_outcome %}<div class="muted">resolved: {{ market.winning_outcome }} {{ market.resolved_at | dt }}</div>{% endif %}</div>
   </div>
   <p>{{ ev.summary }}</p>
@@ -55,7 +56,7 @@
 {% set exp = hs | sum(attribute="avg_entry_price") %}
 <details class="card"><summary><b>This wallet's late long shots in other loaded markets:</b> {{ hs|length }} positions, {{ won }} won, {{ "%.1f"|format(exp) }} expected from their prices</summary>
   <table><thead><tr><th>Market</th><th>Result</th><th class="num">Avg entry</th><th class="num">USDC</th></tr></thead><tbody>
-  {% for h in hs %}<tr><td><a href="/markets/{{ h.condition_id }}">{{ h.condition_id | short }}</a></td>
+  {% for h in hs %}<tr><td>{{ mlink(h.condition_id, h.condition_id | short) }}</td>
     <td>{{ "won" if h.won else "lost" }}</td><td class="num">{{ "%.3f"|format(h.avg_entry_price) if h.avg_entry_price is defined else "" }}</td>
     <td class="num">{{ h.position_usdc | usd }}</td></tr>{% endfor %}
   </tbody></table></details>
@@ -64,7 +65,7 @@
 {% if ev.positions %}
 <div class="card"><h2>Long-shot positions ({{ ev.positions|length }})</h2>
   <table><thead><tr><th>Market</th><th>Outcome</th><th>Result</th><th class="num">Avg entry</th><th class="num">USDC</th><th class="num">Held</th><th>First buy</th></tr></thead><tbody>
-  {% for p in ev.positions %}<tr><td><a href="/markets/{{ p.condition_id }}">{{ (p.question or p.condition_id)[:80] }}</a></td>
+  {% for p in ev.positions %}<tr><td>{{ mlink(p.condition_id, (p.question or p.condition_id)[:80]) }}</td>
     <td>{{ p.outcome }}</td><td>{{ "won" if p.won else "lost" }}</td><td class="num">{{ "%.3f"|format(p.avg_entry_price) }}</td>
     <td class="num">{{ p.position_usdc | usd }}</td><td class="num">{{ p.held_fraction | pct }}</td><td>{{ p.first_buy | dt }}</td></tr>{% endfor %}
   </tbody></table></div>
@@ -74,7 +75,7 @@
 <div class="card"><h2>Wallet pairs ({{ ev.pairs|length }})</h2>
   <table><thead><tr><th>Wallets</th><th class="num">Overlap</th><th>Shared markets</th></tr></thead><tbody>
   {% for p in ev.pairs %}<tr><td class="mono">{{ p.wallets[0] | short }}<br>{{ p.wallets[1] | short }}</td><td class="num">{{ p.overlap_share | pct }}</td>
-    <td>{% for m in p.shared_markets %}<a href="/markets/{{ m.condition_id }}">{{ (m.question or m.condition_id)[:70] }}</a><br>{% endfor %}</td></tr>{% endfor %}
+    <td>{% for m in p.shared_markets %}{{ mlink(m.condition_id, (m.question or m.condition_id)[:70]) }}<br>{% endfor %}</td></tr>{% endfor %}
   </tbody></table>
   <p class="muted">Shared funding was not checked: it needs chain data the public APIs do not serve.</p></div>
 {% endif %}
@@ -83,7 +84,7 @@
   <table><thead><tr><th>Time (UTC)</th><th>Wallet</th><th>Side</th><th>Outcome</th><th class="num">Price</th><th class="num">USDC</th><th>Role</th><th>Market</th><th>Tx</th></tr></thead><tbody>
   {% for t in trades %}<tr><td>{{ t.timestamp | dt }}</td><td class="mono">{{ t.wallet | short }}</td><td>{{ t.side }}</td><td>{{ t.outcome }}</td>
     <td class="num">{{ "%.3f"|format(t.price) }}</td><td class="num">{{ t.usdc | usd }}</td><td>{{ t.role or "" }}</td>
-    <td>{% if t.condition_id != a.market_id %}<a href="/markets/{{ t.condition_id }}">{{ t.condition_id | short }}</a>{% endif %}</td>
+    <td>{% if t.condition_id != a.market_id %}{{ mlink(t.condition_id, t.condition_id | short) }}{% endif %}</td>
     <td class="mono">{{ t.tx_hash | short }}</td></tr>{% endfor %}
   </tbody></table></div>
 

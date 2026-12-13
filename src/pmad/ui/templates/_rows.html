@@ -4,13 +4,14 @@
     <th class="num">Score</th><th>Rule</th><th>Market</th><th>Wallets</th><th>Market risk</th><th>Summary</th>
   </tr></thead>
   <tbody>
+  {% from "_macros.html" import mlink with context %}
   {% for r in rows %}
     <tr>
-      <td class="num"><a href="/alerts/{{ r.alert_id }}"><b>{{ "%.3f"|format(r.score) }}</b></a>
+      <td class="num"><a href="{{ url_alert(r.alert_id) }}"><b>{{ "%.3f"|format(r.score) }}</b></a>
         {% if r.anomaly_score is not none %}<div class="muted">{{ "%.2f"|format(r.anomaly_score) }} × {{ "%.2f"|format(r.risk_score) }}</div>{% endif %}</td>
       <td><span class="pill">{{ r.rule_id }}</span><div class="muted">v{{ r.rule_version }}</div></td>
-      <td><a href="/markets/{{ r.market_id }}">{{ (r.question or r.market_id)[:90] }}</a></td>
-      <td class="mono">{% for w in r.wallets[:3] %}<a href="/alerts?wallet={{ w }}&run_id={{ f.run_id or '' }}">{{ w | short }}</a><br>{% endfor %}
+      <td>{{ mlink(r.market_id, (r.question or r.market_id)[:90]) }}</td>
+      <td class="mono">{% for w in r.wallets[:3] %}<a href="{{ url_wallet(w, f.run_id) }}">{{ w | short }}</a><br>{% endfor %}
         {% if r.wallets|length > 3 %}<span class="muted">+{{ r.wallets|length - 3 }} more</span>{% endif %}</td>
       <td>{{ r.risk_category or "" }}</td>
       <td class="muted">{{ (r.summary or "")[:220] }}</td>

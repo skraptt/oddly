@@ -1,3 +1,4 @@
+import re
 from datetime import datetime, timedelta
 
 import pytest
@@ -8,15 +9,14 @@ from pmad.backtest import run_rules
 from pmad.rules import RunWindow, load_rules
 from pmad.ui.app import create_app
 from pmad.ui.chart import Marker, VLine, downsample, price_chart
+from pmad.ui.site import Source, export_site
 from tests.rule_fixtures import NO, market, trade, wallet
 
 M = "0x" + "cc" * 32
 R = datetime(2025, 6, 10, 18)
 
 
-@pytest.fixture
-def client(tmp_path):
-    path = tmp_path / "ui.duckdb"
+def _build_db(path):
     con = db.connect(path)
     market(con, M, winner=0, resolved_at=R, question='Will Trump say "Tariff" at the rally?')
     for i in range(20):  # price path below the threshold, then the announcement
@@ -25,7 +25,12 @@ def client(tmp_path):
     trade(con, M, wallet("noside"), R - timedelta(hours=4), usdc=300, price=0.9, token=NO)
     run_rules(con, load_rules(), RunWindow())
     con.close()
-    return TestClient(create_app(path))
+    return path
+
+
+@pytest.fixture
+def client(tmp_path):
+    return TestClient(create_app(_build_db(tmp_path / "ui.duckdb")))
 
 
 def test_alert_list_defaults_to_latest_run_and_filters(client):
@@ -63,3 +68,23 @@ def test_chart_downsample_keeps_extremes_and_escapes_labels():
     assert len(small) <= 400 and max(p for _, p in small) == 0.99
     svg = price_chart(series[:10], markers=[Marker(t0, 0.5, "<b>")], vlines=[VLine(t0, "x&y")])
     assert "&lt;b&gt;" in svg and "x&amp;y" in svg and "<b>" not in svg
+
+
+def test_static_export_masks_wallets_and_links_relatively(tmp_path):
+    path = _build_db(tmp_path / "ui.duckdb")
+    out = tmp_path / "site"
+    res = export_site([Source("demo", path)], out, links={"GitHub": "https://example.org"})
+    assert res == {"alerts": 1, "markets": 1}
+    index = (out / "index.html").read_text()
+    alert = next((out / "alerts").glob("*.html")).read_text()
+    market = (out / "markets" / f"{M}.html").read_text()
+    for page in (index, alert, market):
+        assert wallet("late") not in page and "htmx.min.js" not in page and 'href="/' not in page
+        assert "w-" in page and "requires review" in page and "insider" not in page.lower()
+    assert f'href="markets/{M}.html"' in index and 'href="../markets/' in alert and 'href="../index.html?wallet=w-' in market
+    assert "https://example.org" in index and "<svg" in alert
+    # Same pseudonym on every page; unmasked export keeps the address.
+    late = re.search(r'wallet=(w-[0-9a-f]{8})', index).group(1)
+    assert late in alert and late in market
+    export_site([Source("demo", path)], out, mask=False)
+    assert wallet("late") in (out / "index.html").read_text()

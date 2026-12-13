@@ -1,0 +1,4 @@
+{% macro mlink(cid, text) -%}
+{%- set u = url_market(cid) -%}
+{%- if u %}<a href="{{ u }}">{{ text }}</a>{% else %}{{ text }}{% endif -%}
+{%- endmacro %}

@@ -123,11 +123,37 @@ def main(argv: list[str] | None = None) -> None:
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8000)
 
+    ex = sub.add_parser("export-site", help="static HTML demo of the top alerts (e.g. for GitHub Pages)")
+    ex.add_argument("--sample", action="append", required=True, metavar="NAME=DB",
+                    help="a database to take alerts from; repeat to merge several")  # fmt: skip
+    ex.add_argument("--out", required=True, help="output directory (replaced)")
+    ex.add_argument("--top", type=int, default=150, help="number of alerts to export")
+    ex.add_argument("--no-mask", action="store_true", help="keep real wallet addresses and tx / trade ids")
+    ex.add_argument("--salt", default="pmad-demo", help="salt for the wallet pseudonyms")
+    ex.add_argument("--rules", default=None, help="rules.yaml for the market risk score")
+    ex.add_argument("--link", action="append", default=[], metavar="TEXT=URL", help="header link; repeatable")
+    ex.add_argument("--intro", default="", help="intro paragraph on the index page")
+
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING)
     cfg = load_sources(args.config) if args.config else load_sources()
     if args.cmd == "compare-strata":
         _compare_strata(args, p)
+        return
+    if args.cmd == "export-site":
+        from pmad.ui.site import Source, export_site
+
+        def pair(v: str, what: str) -> tuple[str, str]:
+            if "=" not in v:
+                p.error(f"{what} must look like NAME=VALUE, got {v!r}")
+            return tuple(v.split("=", 1))  # type: ignore[return-value]
+
+        sources = [Source(n, Path(d)) for n, d in (pair(v, "--sample") for v in args.sample)]
+        res = export_site(
+            sources, Path(args.out), top=args.top, mask=not args.no_mask, salt=args.salt,
+            rules_path=args.rules, links=dict(pair(v, "--link") for v in args.link), intro=args.intro,
+        )  # fmt: skip
+        print(f"wrote {res['alerts']} alert pages and {res['markets']} market pages to {args.out}")
         return
     if args.cmd == "serve":  # read-only: opens the DB without the schema/write connection
         import uvicorn

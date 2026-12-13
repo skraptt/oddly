@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Flagged activity{% endblock %} · Polymarket Anomaly Detector</title>
-<script src="/static/htmx.min.js"></script>
+{% if not STATIC %}<script src="{{ url_static('htmx.min.js') }}"></script>{% endif %}
 <style>
   :root { --fg:#1d2330; --muted:#6b7385; --line:#e3e6ec; --bg:#fafbfc; --accent:#2f5bd3; --warn:#b4541a; }
   * { box-sizing: border-box; }
   body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
   header { padding:12px 24px; border-bottom:1px solid var(--line); background:#fff; display:flex; gap:24px; align-items:baseline; }
   header a.brand { font-weight:600; color:var(--fg); text-decoration:none; }
+  header a:not(.brand) { font-size:13px; }
   main { padding:16px 24px 48px; max-width:1280px; }
   a { color:var(--accent); }
   .notice { background:#fff7ec; border:1px solid #f1d7b6; color:#6b3f12; padding:8px 12px; border-radius:6px; margin-bottom:16px; }
@@ -44,8 +45,9 @@
 </head>
 <body>
 <header>
-  <a class="brand" href="/">Polymarket Anomaly Detector</a>
+  <a class="brand" href="{{ url_home() }}">Polymarket Anomaly Detector</a>
   <span class="muted">Flagged activity requires review. It is not a finding of wrongdoing.</span>
+  {% for name, href in (links or {}).items() %}<a href="{{ href }}">{{ name }}</a>{% endfor %}
 </header>
 <main>
 {% block content %}{% endblock %}
