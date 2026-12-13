@@ -19,7 +19,7 @@
 <div class="card"><h2>Alerts on this market ({{ total }})</h2>
   <table><thead><tr><th class="num">Score</th><th>Rule</th><th>Wallets</th><th>Summary</th></tr></thead><tbody>
   {% for r in rows %}<tr><td class="num"><a href="{{ url_alert(r.alert_id) }}">{{ "%.3f"|format(r.score) }}</a></td><td><span class="pill">{{ r.rule_id }}</span></td>
-    <td class="mono">{% for w in r.wallets[:3] %}{{ w | short }}<br>{% endfor %}</td><td class="muted">{{ (r.summary or "") | truncate(220, end="…") }}</td></tr>
+    <td class="mono">{% for w in r.wallets[:3] %}<span class="nw">{{ w | short }}</span><br>{% endfor %}</td><td class="muted">{{ (r.summary or "") | truncate(220, end="…") }}</td></tr>
   {% else %}<tr><td colspan="4" class="muted">No alerts.</td></tr>{% endfor %}
   </tbody></table></div>
 <div class="card"><h2>Largest buyers (stored trades)</h2>

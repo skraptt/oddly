@@ -15,6 +15,11 @@ the backtests found, and how every threshold was chosen, is in
 [`docs/methodology.md`](docs/methodology.md); the short version is under
 [What the backtests found](#what-the-backtests-found).
 
+**[Live demo](https://skraptt.github.io/polymarket-anomaly-detector/)**: the
+150 highest-scoring alerts from the backtest sample, as static pages, with
+wallet addresses masked. **[Write-up](docs/writeup.md)**: what I built, how I
+tested it, and which signals did not survive the test.
+
 ## Quick start
 
 Requires Python 3.12 and [uv](https://docs.astral.sh/uv/). No API keys: both
@@ -105,6 +110,15 @@ JavaScript build). It shows the alert list (filter by run, rule, score,
 market and wallet), each alert's detail (why it scored as it did, the market
 risk reason, thresholds, every trade, and a price chart around the trades)
 and a market view (price history, alerts, largest buyers).
+
+The same pages can be exported as a static site, for example for GitHub Pages.
+Wallet addresses and transaction / trade ids are replaced by stable, salted
+pseudonyms unless `--no-mask` is given:
+
+```bash
+uv run pmad export-site --sample surprise=data/surprise.duckdb \
+  --sample control=data/control.duckdb --out site --top 150
+```
 
 ## Rules
 
