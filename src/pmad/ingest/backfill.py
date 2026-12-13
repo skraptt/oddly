@@ -37,9 +37,11 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 
 import duckdb
+
+from pmad import db
 
 log = logging.getLogger(__name__)
 
@@ -253,6 +255,13 @@ def run_backfill(
         con, source, months, exchange_addresses,
         usdc_decimals=usdc_decimals, restrict_to_staged_tokens=bool(condition_ids),
     )  # fmt: skip
+    if not condition_ids:  # a market-filtered load does not cover the whole month
+        for y, m in months:
+            nxt = date(y + 1, 1, 1) if m == 12 else date(y, m + 1, 1)
+            db.record_coverage(
+                con, "month", f"{y}-{m:02d}", "envio_backfill",
+                datetime(y, m, 1), datetime.combine(nxt, datetime.min.time()),
+            )  # fmt: skip
     return BackfillResult(
         months=[f"{y}-{m:02d}" for y, m in months],
         trades_offered=offered,

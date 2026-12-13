@@ -59,6 +59,31 @@ CREATE TABLE IF NOT EXISTS alerts (
     created_at   TIMESTAMP NOT NULL
 );
 
+-- What is known to be loaded completely. Rules that need a wallet's full history
+-- (e.g. "first trade is recent") use this instead of trusting whatever is stored.
+--   scope 'wallet', key = address: full history from the Data API (start=1)
+--   scope 'month',  key = 'YYYY-MM': every fill of that month from the backfill
+CREATE TABLE IF NOT EXISTS ingest_coverage (
+    scope     VARCHAR NOT NULL,
+    key       VARCHAR NOT NULL,
+    source    VARCHAR NOT NULL,
+    start_ts  TIMESTAMP NOT NULL,
+    end_ts    TIMESTAMP NOT NULL,
+    loaded_at TIMESTAMP NOT NULL,
+    PRIMARY KEY (scope, key, source)
+);
+
+-- One row per rule run: the exact config used, so every alert can be re-derived.
+CREATE TABLE IF NOT EXISTS rule_runs (
+    run_id       VARCHAR PRIMARY KEY,
+    started_at   TIMESTAMP NOT NULL,
+    config_hash  VARCHAR NOT NULL,
+    config_yaml  VARCHAR NOT NULL,
+    params       JSON NOT NULL,
+    n_trades     BIGINT NOT NULL,
+    n_alerts     BIGINT NOT NULL
+);
+
 -- Derived. realized_pnl is left NULL in v1: it needs positions and redemptions,
 -- which are not ingested yet. first_seen is only as complete as the trades loaded
 -- for that wallet (load its full history with `pmad ingest-wallet`).
@@ -115,6 +140,15 @@ def insert_trades(con: duckdb.DuckDBPyConnection, trades: Iterable[Trade]) -> in
     marks = ", ".join("?" for _ in TRADE_COLUMNS)
     con.executemany(f"INSERT OR IGNORE INTO trades ({cols}) VALUES ({marks})", rows)
     return len(rows)
+
+
+def record_coverage(
+    con: duckdb.DuckDBPyConnection, scope: str, key: str, source: str, start_ts, end_ts
+) -> None:
+    con.execute(
+        "INSERT OR REPLACE INTO ingest_coverage VALUES (?, ?, ?, ?, ?, now()::TIMESTAMP)",
+        [scope, key, source, start_ts, end_ts],
+    )
 
 
 def insert_alerts(con: duckdb.DuckDBPyConnection, alerts: Iterable[Alert]) -> int:

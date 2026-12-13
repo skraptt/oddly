@@ -22,16 +22,26 @@ from pmad.ingest.http import CachedJsonClient
 MAX_IDS_PER_REQUEST = 20  # `condition` / `event_id` accept at most 20 comma-separated values
 
 
+class Truncated(Exception):
+    """A paginated walk hit its page limit before the end of the data."""
+
+
 class DataApiClient:
     def __init__(self, http: CachedJsonClient, page_size: int = 1000):
         self.http = http
         self.page_size = min(page_size, 1000)
 
     def _paginate(
-        self, path: str, params: dict[str, Any], *, refresh: bool = False
+        self, path: str, params: dict[str, Any], *, refresh: bool = False, max_pages: int | None = None
     ) -> Iterator[dict[str, Any]]:
+        """Yield rows page by page. With `max_pages`, stop early and raise
+        `Truncated` after the last allowed page if more pages exist."""
         cursor: str | None = None
+        pages = 0
         while True:
+            if max_pages is not None and pages >= max_pages:
+                raise Truncated(f"{path}: more than {max_pages} pages")
+            pages += 1
             page_params = dict(params, limit=self.page_size, cursor=cursor)
             body = self.http.get(path, page_params, refresh=refresh)
             yield from body.get("data") or []
@@ -51,6 +61,7 @@ class DataApiClient:
         start: int | None = None,
         end: int | None = None,
         refresh: bool = False,
+        max_pages: int | None = None,
     ) -> Iterator[dict[str, Any]]:
         """Trades for a market (condition), event, or wallet (user).
 
@@ -70,7 +81,23 @@ class DataApiClient:
             params.update(start=start, end=end)
         elif start is not None or end is not None:
             raise ValueError("start/end are only honoured with user=")
-        yield from self._paginate("/v2/trades", params, refresh=refresh)
+        yield from self._paginate("/v2/trades", params, refresh=refresh, max_pages=max_pages)
+
+    def prices_history(
+        self, token_id: str, *, bucket_seconds: int = 10800, refresh: bool = False
+    ) -> list[dict[str, Any]]:
+        """Whole-life price series of one outcome token (`/v2/prices-history`).
+
+        `interval=max` with a 3-hour (10800) or 12-hour (43200) bucket is the
+        permanent, unbounded series; older data may be sparser than the bucket.
+        A resolved market's series ends with one settlement point (the on-chain
+        payout, `resolution_seconds` 0); callers decide whether to keep it.
+        """
+        return list(self._paginate(
+            "/v2/prices-history",
+            {"token_id": token_id, "interval": "max", "bucket_seconds": bucket_seconds},
+            refresh=refresh,
+        ))  # fmt: skip
 
     def resolutions(self, conditions: list[str], *, refresh: bool = False) -> list[dict[str, Any]]:
         """Resolution state for up to 20 conditions per request (`/v2/resolutions`)."""

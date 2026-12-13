@@ -1,0 +1,182 @@
+# Methodology
+
+This document explains how the detector decides what to flag, and the
+evidence behind each threshold and weight. Every number below is set in
+`config/rules.yaml` (rules) or `config/frame.yaml` (backtest sampling frame);
+nothing is hard-coded.
+
+Flagged activity is a pattern that requires human review. It is not a finding
+of wrongdoing: luck, quick reading of public news and hedging elsewhere all
+produce the same patterns. Wallets stay pseudonymous addresses; the tool does
+not try to identify who controls them.
+
+## Backtest design
+
+### Sampling frame
+
+Markets whose scheduled end date falls between 2023-12-15 and 2026-08-31
+(the Data API's trade window), built by `pmad build-frame` from the Gamma
+listing:
+
+- volume at least 20,000 shares;
+- sports games excluded (any market with a game id, game start time or sports
+  market type);
+- auto-generated series excluded (crypto "up or down", price strikes,
+  brackets, daily weather and similar; patterns in `config/frame.yaml`);
+- resolved, binary.
+
+Of 2.8 million listed markets, 33,976 meet these conditions.
+
+### Stratified sample
+
+A random sample of 6,000 frame markets (seed 1) was scanned for *surprises*:
+markets whose eventual winner traded at a low price shortly before the end.
+264 were surprises (4.4%). All of them were loaded, together with a seeded
+random sample of the non-surprise markets (the control stratum).
+
+Each position is weighted by its stratum's share of the sample divided by the
+number of markets loaded from that stratum, so rates describe the whole frame
+rather than the surprise-heavy sample. Ninety-percent intervals come from a
+bootstrap that resamples markets within each stratum (`pmad compare-strata`).
+
+**Lift** = wins / wins implied by the entry prices. A lift of 1 means the
+group won exactly as often as the market priced it. Long shots usually have a
+lift below 1 (the favourite–longshot bias).
+
+## Rule 2: pre-resolution concentration
+
+### Results (264 surprise + 300 control markets)
+
+All late long-shot positions (buys below 0.20 within 48h before the deciding
+time, at least 500 USDC, either outcome): 518 positions, weighted win rate
+10.3% against 12.9% implied, **lift 0.80** (90%: 0.34–1.91). Rule 2 raises
+about 0.046 alerts per market.
+
+| Feature | Lift | 90% interval | Note |
+|---|---:|---|---|
+| Last buy < 1h before the deciding time | 0.24 | 0.06–0.60 | Clearly below the rest |
+| Last buy 1–6h before | 1.45 | 0.40–3.25 | |
+| Wallet also won a late long shot in another sampled market | 1.65 | 0.79–3.83 | Highest of the robust leads; not significant yet |
+| No late long shots elsewhere | 0.72 | 0.28–1.70 | |
+| Position ≥ 50% of the window's long-shot buying | 0.58 | 0.31–1.08 | An earlier small-sample lead that did not hold |
+| Position 10k+ USDC | 11.92 | — | 7 positions in 3 surprise markets; no control market had one, so the loss rate is unknown |
+| Entry price < 0.05 | 8.29 | 1.14–16.24 | 55 wins from only 7 markets |
+
+### Consequences for the score (rule versions 1.2 and 1.3)
+
+- **Timing gets no weight.** The old timing factor rewarded buys close to the
+  deciding time, but last-hour long-shot buys were the worst-performing group.
+  The factor is still reported in every alert.
+- **Repeat gets weight.** A new factor measures the wallet's *excess* late
+  long-shot wins in other loaded markets: wins minus the wins their entry
+  prices imply (`repeat_saturate_wins` excess wins give 1). Version 1.2
+  counted wins alone, which rewarded wallets that simply buy many long shots
+  (one had 12 wins in 52 positions and scored the maximum); 1.3 does not.
+  Each alert lists the other positions it counted, won and lost.
+
+### Complete markets only
+
+Rules 1 and 2 read a market's whole trade flow (its median trade, its price
+path). Loading a wallet's history with `--with-markets` stores the metadata
+of every market it traded, but only that wallet's trades in them. Those
+markets are left out: a market counts as complete when its trades were
+ingested from the Data API (recorded in `ingest_coverage`) or it opened and
+closed inside the backfilled months.
+- **Size and price keep their weight.** The 10k+ and < 0.05 effects are
+  striking but rest on a handful of markets; a larger control stratum
+  (in progress) is needed before they can carry more.
+
+### Limitations
+
+- Wallet histories were not loaded for this run, so Rule 1 and wallet-age
+  features could not be measured.
+- The repeat factor depends on which markets are loaded: the same position
+  can score differently in a small and a large database. The evidence lists
+  what was counted, so the score can always be re-derived.
+
+## Rule 3: improbable accuracy
+
+A wallet's *long-shot positions* are its held positions (at most half the
+shares sold back) in resolved markets, bought at an average price below
+`max_entry_price`. If every entry price were a fair estimate, the wallet's
+number of wins would follow a Poisson-binomial distribution with those
+prices as probabilities. The rule computes the exact chance of at least the
+observed number of wins (the p-value) and flags wallets that clear
+`min_positions`, `min_wins`, `min_lift` and `max_p_value`.
+
+- **Multiple testing.** Thousands of wallets are tested; at p ≤ 0.001 about
+  one in a thousand crosses the line by luck. The p-value is not corrected,
+  but every alert reports how many wallets were tested in the same run.
+- **Complete histories only.** Wins mean nothing without the losses. A
+  database built from surprising markets would show a wallet's wins there and
+  hide its losses elsewhere, so by default only wallets whose full trade
+  history is loaded are tested.
+  On the 264 surprise markets, dropping this requirement gives 7 wallets
+  with p ≤ 0.001 (e.g. 5 wins in 5 long shots where 0.6 were expected).
+  With their full histories and every market they traded loaded (about
+  16,000 markets), all 7 look ordinary: 167–990 long-shot positions each,
+  lift 0.66–1.25, smallest p 0.05. The streaks were an artefact of loading
+  only surprising markets.
+- **Which market.** An alert covers many markets; it is attached to the
+  market of the wallet's most recent winning long shot, and its evidence
+  lists every position, won and lost.
+- **Not independent.** Positions on related markets (the same event in
+  several markets) win or lose together, which makes streaks likelier than
+  the p-value assumes. Review the listed positions with that in mind.
+
+## Market outcome-risk score
+
+The same trade pattern means more in a market whose outcome a few people know
+or decide in advance (what a speaker will say, whom a president will meet,
+who gets appointed, what a company will announce, who wins an award) than in
+one decided in public (a game, the weather, a price, a scheduled statistic).
+Each alert's **final score = rule score × market outcome-risk score**; both
+are stored in the evidence, with the reason for the risk score.
+
+v1 is a keyword heuristic in the `market_risk` section of `config/rules.yaml`.
+Categories are tried in order against the question, slug and event slug, and
+the first match sets the score; unmatched markets get `default_score` (0.5).
+Gamma's category field is empty for most markets, so it is not used.
+
+| Category | Score | Examples |
+|---|---:|---|
+| speaker_mentions | 0.90 | "Will Trump say …", tweet counts |
+| awards | 0.85 | Oscars, Grammys, Eurovision |
+| appointments_and_departures | 0.90 | nominations, resignations, next pope |
+| personal_actions | 0.85 | meets with, endorses, sues |
+| government_decisions | 0.70 | pardons, executive orders, strikes, court rulings, Fed |
+| corporate_and_product | 0.85 | launches, listings, earnings beats |
+| elections_and_primaries | 0.40 | elections, primaries, turnout |
+| sports | 0.15 | games, races, tournaments, esports |
+| weather | 0.10 | temperature, storms, earthquakes, wildfires |
+| online_views_and_rankings | 0.30 | video views, app-store ranks |
+| prices_and_published_data | 0.15 | prices, CPI, polls, box office |
+
+On the 264 surprise markets of the backtest sample, 10% fell to the default.
+The patterns will misfire on some questions; every alert names the category,
+the field and the text that matched, and any market can be overridden by
+condition id or slug with a stated reason.
+
+## Rule 4: coordinated wallets
+
+Two wallets *co-enter* a market when they buy the same outcome within
+`max_gap_seconds` of each other, in separate transactions, as takers (makers
+filled by one order trade at the same moment without choosing to). A pair
+qualifies when it co-enters in at least `min_shared_markets` markets and those
+markets are at least `min_overlap_share` of the markets the *more* active of
+the two bought in. Qualifying pairs are joined into groups.
+
+- **Why the overlap share.** News makes many wallets buy at once, and
+  high-frequency wallets are in every market, so they meet everyone by chance.
+  Requiring the shared markets to be most of what *both* wallets trade leaves
+  wallets that act as a unit.
+- **Loaded markets only.** The overlap is measured over the markets in the
+  database. Without the wallets' full histories, every wallet looks more
+  focused than it is; the alert text says "loaded markets" for that reason.
+- **Shared funding is not checked.** The brief also names wallets funded from
+  the same source. That needs Polygon chain data (USDC transfers), which the
+  public Polymarket APIs do not serve. Every alert states
+  `funding_checked: false`.
+
+On the 264 surprise markets (577,000 trades) the rule raised 7 group alerts
+in about a second.

@@ -77,7 +77,16 @@ class CachedJsonClient:
 
         for attempt in range(self.max_retries + 1):
             self._wait_turn()
-            resp = self._http.get(path, params=params)
+            try:
+                resp = self._http.get(path, params=params)
+            except httpx.TransportError as e:  # dropped connection, timeout, ...
+                self.requests_sent += 1
+                if attempt >= self.max_retries:
+                    raise
+                delay = min(2**attempt, 60)
+                log.warning("%s on %s, retrying in %.1fs", type(e).__name__, url, delay)
+                self._sleep(delay)
+                continue
             self.requests_sent += 1
             if resp.status_code == 200:
                 body = strip_profile_fields(resp.json())

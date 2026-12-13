@@ -1,0 +1,203 @@
+# Detection thresholds. Every number a rule uses lives here, and a copy of this
+# file is stored with every rule run, so each alert can be re-derived.
+#
+# Each rule scores a match between 0 and 1 as the mean of a few factors, each in
+# [0, 1]. The factors are named in each alert's evidence. Milestone 3 multiplies
+# this by the market's outcome-risk score; until then the alert score is the
+# anomaly score alone.
+
+rules:
+  fresh_wallet_single_market:
+    enabled: true
+    version: "1.1"
+    # The wallet's first trade (anywhere) was at most this many days before its
+    # first buy in the flagged position.
+    max_wallet_age_days: 7
+    # The wallet has traded at most this many distinct markets in total.
+    max_markets_traded: 2
+    # Total bought in the position (one outcome of one market), USDC.
+    min_position_usdc: 1000
+    # Position notional is at least this multiple of the market's median
+    # taker trade notional ...
+    min_size_vs_median: 10
+    # ... and the factor saturates (= 1) at this multiple.
+    saturate_size_vs_median: 100
+    # Skip markets with fewer taker trades than this: the median is not meaningful.
+    min_market_trades: 20
+    # Only flag wallets whose complete trade history is loaded (see
+    # ingest_coverage). Without it every wallet looks new.
+    require_complete_history: true
+    # Backfill months count as complete history only if they run without a gap
+    # from this month (the first Polymarket CLOB fill was 2022-11-21).
+    history_start_month: "2022-11"
+    # Only markets whose whole trade flow is loaded (market trades from the
+    # Data API, or inside the backfilled months): a market that only holds the
+    # trades of wallets whose histories were loaded has no meaningful median.
+    require_complete_market: true
+
+  pre_resolution_concentration:
+    enabled: true
+    version: "1.3"
+    # Buys priced below this (USDC per share, i.e. the implied probability).
+    max_entry_price: 0.20
+    # ... made within this many hours before the deciding time ...
+    window_hours: 48
+    # ... adding up to at least this much per wallet and market, USDC ...
+    min_position_usdc: 500
+    # ... and the size factor saturates (= 1) at this amount.
+    saturate_position_usdc: 25000
+    # When did the outcome become known? Formal resolution usually lags the
+    # announcement by hours or days.
+    #   price:       start of the final unbroken run in which the winning outcome
+    #                trades at or above price_decided_threshold until resolution
+    #                (falls back to resolved_at if it never got there)
+    #   resolved_at: the formal resolution time
+    deciding_time_method: price
+    price_decided_threshold: 0.90
+    # Trades smaller than this (USDC) are ignored when reading the price path.
+    price_min_trade_usdc: 10
+    # With no deciding time at all, use the scheduled end_date (recorded in the
+    # evidence) instead of skipping the market.
+    use_end_date_if_unresolved: false
+    # Per-market deciding time, overriding everything above. Use it when the
+    # announcement time is known. Condition id -> ISO-8601 UTC time.
+    deciding_time_overrides: {}
+    # Only markets whose whole trade flow is loaded (see rule 1): the deciding
+    # time is read from the price path.
+    require_complete_market: true
+    # Score = weighted mean of the factors (each in [0, 1]); all four are
+    # reported in every alert. From the stratified backtest of 6,000 markets
+    # (docs/methodology.md): last-hour long-shot buys won far less often than
+    # their price implied, so timing gets no weight; wallets that had also won a
+    # late long shot in another market did better than the rest (not yet
+    # significant), so repeat counts as much as size and price.
+    score_weights: {size: 1, price: 1, timing: 0, repeat: 1}
+    # The repeat factor is 1 once the wallet's late long-shot wins in other
+    # loaded markets exceed the wins their prices imply by this many.
+    repeat_saturate_wins: 2
+
+  improbable_accuracy:
+    enabled: true
+    version: "1.0"
+    # A long-shot position: all of a wallet's buys of one outcome of a resolved
+    # market, averaging below this price ...
+    max_entry_price: 0.35
+    # ... at least this much USDC ...
+    min_position_usdc: 100
+    # ... and mostly held: shares sold back are at most 1 - this of those bought.
+    min_held_fraction: 0.5
+    # Test a wallet only with at least this many long-shot positions ...
+    min_positions: 5
+    # ... and flag it with at least this many wins ...
+    min_wins: 3
+    # ... at least this multiple of the wins its entry prices imply ...
+    min_lift: 2.0
+    saturate_lift: 6.0
+    # ... and a chance of at most this of doing that well with no edge
+    # (exact Poisson-binomial tail; not corrected for the number of wallets
+    # tested, which every alert reports).
+    max_p_value: 0.001
+    saturate_p_value: 1.0e-8
+    # Size factor: USDC in winning long shots, 1 at this amount.
+    saturate_won_usdc: 50000
+    # Only test wallets whose whole history is loaded: otherwise a database of
+    # surprising markets shows their wins and hides their losses.
+    require_complete_history: true
+    history_start_month: "2022-11"
+    score_weights: {significance: 1, lift: 1, size: 1}
+
+  coordinated_wallets:
+    enabled: true
+    version: "1.0"
+    # Two wallets co-enter a market when they buy the same outcome within this
+    # many seconds of each other ...
+    max_gap_seconds: 60
+    # ... each buy (a single trade) at least this much USDC ...
+    min_trade_usdc: 100
+    # ... and only taker trades count (makers filled by one order trade at the
+    # same moment without choosing to).
+    taker_only: true
+    # A pair qualifies when it co-enters in at least this many markets ...
+    min_shared_markets: 3
+    saturate_shared_markets: 10
+    # ... that make up at least this share of the markets the more active of
+    # the two wallets bought in, so both trade mostly together (filters wallets
+    # that are in every market).
+    min_overlap_share: 0.5
+    # Size factor: USDC the group spent in its shared entries, 1 at this amount.
+    saturate_group_usdc: 50000
+    score_weights: {repetition: 1, overlap: 1, tightness: 1, size: 1}
+
+# Market outcome-risk score: how plausible it is that a small group knows or
+# decides the outcome early. Final alert score = rule score x this score.
+# Categories are tried in order against the question, slug and event slug
+# (case-insensitive regular expressions); the first match sets the score.
+# Gamma's category field is empty for most markets, so it is not used.
+# See docs/methodology.md for the reasoning and how to override a market.
+market_risk:
+  version: "1.0"
+  default_score: 0.5
+  categories:
+    - name: speaker_mentions
+      score: 0.9
+      description: What one person says or posts; they decide the outcome.
+      patterns:
+        - '\bsays?\b.*\b(during|this week|at the|in (his|her|the) )'
+        - '\bsays? "'
+        - '\bmention'
+        - '\b(tweet|tweets|post on x|truth social post)'
+    - name: personal_actions
+      score: 0.85
+      description: Whom a public figure meets, calls, endorses or sues; they decide.
+      patterns:
+        - '\b(talk to|speak to|speaks? with|meet with|meets? with|endorse|concede|insult|public (statement|appearance)|statement|applaud|shake hands|kiss|drop out|respond to|sue)\b'
+    - name: awards
+      score: 0.85
+      description: Decided by a jury or committee before it is announced.
+      patterns:
+        - '\b(oscars|academy awards?|grammys?|emmys?|golden globes?|nobel|ballon d.or|person of the year|best (picture|actor|actress|director|album|song)|award|awards|eurovision|miss universe)\b'
+    - name: appointments_and_departures
+      score: 0.9
+      description: Hiring, firing, nominations and resignations decided by a few people.
+      patterns:
+        - '\b(nominat(e|es|ed|ion)|appoint|confirmed as|resign|step(s)? down|out as|leave the|fired|cabinet|chief of staff|press secretary|next (ceo|ambassador|chair|director|head|pope|prime minister|president of)|conclave)\b'
+    - name: government_decisions
+      score: 0.7
+      description: Executive, court, central-bank and military decisions.
+      patterns:
+        - '\b(pardon|executive order|signs?|veto|tariffs?|sanctions?|ceasefire|invade|capture|deport|indicted|sentenced|verdict|ruling|supreme court|fed|fomc|rate cut|rate hike|interest rates?|emergency|strikes?|seize|recapture|enter|target|airspace|military|missile|nuclear test|diplomatic|agrees?|deal|bill|enacted|arrested|rescind|ban)\b'
+    - name: corporate_and_product
+      score: 0.85
+      description: Company announcements, launches, listings and deals.
+      patterns:
+        - '\b(announce|announces|announced|launch|launches|release|releases|released|unveil|listed on|list .* on|acquire|acquires|acquisition|merger|ipo|partnership|airdrop|delist|rebrand|ceo|earnings)\b'
+    - name: elections_and_primaries
+      score: 0.4
+      description: Decided by many voters; counts can leak, but rarely to a few.
+      patterns:
+        - '\b(election|elections|primary|nominee|mayoral|electoral|turnout|vote share|runoff|referendum)\b'
+        - '\bwin the .*\b(seat|seats|district)\b'
+    - name: sports
+      score: 0.15
+      description: Results of games and contests played in public.
+      patterns:
+        - '\b(vs\.?|nba|nfl|mlb|nhl|ufc|f1|formula 1|grand prix|premier league|champions league|uefa|fifa|atp|wta|pga|sprint race|by decision|knockout|world series|super bowl|olympics?|medal|touchdowns?|goals?|world cup|epl|eliminated|qualify|grand final|iem|esports|speedrun|fortnite|competition|poker|casino)\b'
+        - '\bwin the .*\b(game|match|race|series|cup|championship|title|open|bowl|tournament)\b'
+    - name: weather
+      score: 0.1
+      description: Natural events nobody controls.
+      patterns:
+        - '\b(temperature|°[fc]|rain|snow|hurricane|earthquake|megaquake|weather|heat ?wave|wildfire|fire|acres|contained)\b'
+    - name: online_views_and_rankings
+      score: 0.3
+      description: Public counters (views, searches, app and chart ranks); the platform sees them first.
+      patterns:
+        - '\b(views|next video|searched|app store|album sales|#1 (free|paid)|top (ai )?model|largest company)\b'
+    - name: prices_and_published_data
+      score: 0.15
+      description: Market prices, scheduled statistics, polls and charts.
+      patterns:
+        - '\b(cpi|inflation|gdp|unemployment|jobs report|nonfarm|payrolls|close (above|over|below|at)|settle|price of|net worth|market cap|s&p|nasdaq|dow|bitcoin|ethereum|btc|eth|approval rating|poll|box office|opening weekend|netflix|billboard|spotify|chart|rotten tomatoes|price)\b'
+  # Per-market overrides, by condition id or slug:
+  #   0xabc...: {score: 0.2, reason: "outcome set by a public draw"}
+  overrides: {}

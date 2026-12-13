@@ -1,0 +1,26 @@
+# Sampling frame for backtests (pmad build-frame). A market is in the frame when
+# it is closed, resolved, binary, ends in the requested range, has at least
+# min_volume_shares of volume (Gamma volume is in shares, not USDC), and is not
+# one of the types below. These are excluded because nobody decides their
+# outcome before it is public and their "deciding time" is just the clock:
+# sports games and recurring price or weather series. Sports futures (season
+# winners, awards) and other event markets stay in.
+min_volume_shares: 20000
+
+# sportsMarketType, gameStartTime or an event gameId set by Gamma
+exclude_sports: true
+
+# matched (case-insensitive regex) against the market's event seriesSlug
+exclude_series_patterns:
+  - up-or-down
+  - multi-strikes
+  - neg-risk
+  - hit-price
+  - brackets
+  - daily-weather
+  - -price
+
+# matched against question + slug, for price markets outside a series
+exclude_question_patterns:
+  - '\b(bitcoin|btc|ethereum|eth|solana|sol|xrp|dogecoin|doge|bnb)\b.*\b(above|below|between|price|reach|hit|dip|close)\b'
+  - '\bup or down\b'

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Alert {{ a.alert_id }}{% endblock %}
+{% block content %}
+<p><a href="/alerts?run_id={{ ev.run_id or '' }}">← all alerts</a></p>
+<div class="notice">{{ DISCLAIMER }}</div>
+<div class="card">
+  <div style="display:flex; gap:32px; align-items:baseline; flex-wrap:wrap">
+    <div><div class="muted">Score</div><div class="score">{{ "%.3f"|format(a.score) }}</div>
+      {% if ev.anomaly_score is defined %}<div class="muted">rule {{ "%.3f"|format(ev.anomaly_score) }} × market risk {{ "%.2f"|format(ev.market_risk.score) }}</div>{% endif %}</div>
+    <div><div class="muted">Rule</div><div><span class="pill">{{ a.rule_id }}</span> v{{ a.rule_version }}</div></div>
+    <div><div class="muted">Market</div><div><a href="/markets/{{ a.market_id }}">{{ (market.question if market else a.market_id) }}</a></div>
+      {% if market and market.winning_outcome %}<div class="muted">resolved: {{ market.winning_outcome }} {{ market.resolved_at | dt }}</div>{% endif %}</div>
+  </div>
+  <p>{{ ev.summary }}</p>
+  <p class="muted mono">alert {{ a.alert_id }} · run {{ ev.run_id }} · config {{ ev.config_hash }} · created {{ a.created_at | dt }}</p>
+</div>
+
+{% if chart %}<div class="card">{{ chart | safe }}
+  <p class="muted">Line: price of the market's first outcome from its trades (dust under 10 USDC left out). Dots: trades in this alert, at the first outcome's price.
+  {% if a.rule_id in ("improbable_accuracy", "coordinated_wallets") %}This alert spans several markets; the chart shows the one it is attached to.{% endif %}</p></div>{% endif %}
+
+<div class="grid2">
+  <div class="card"><h2>Why this score</h2>
+    <table><thead><tr><th>Factor</th><th class="num">Value</th><th></th><th class="num">Weight</th></tr></thead><tbody>
+    {% for k, v in ev.score_factors.items() %}
+      <tr><td>{{ k }}</td><td class="num">{{ "%.3f"|format(v) }}</td>
+        <td><div class="bar"><span style="width:{{ (v * 100)|round(1) }}%"></span></div></td>
+        <td class="num">{{ ev.score_weights[k] if ev.score_weights is defined else 1 }}</td></tr>
+    {% endfor %}
+    </tbody></table>
+    <p class="muted">The rule score is the weighted mean of these factors. See the rule's description in docs/methodology.md.</p>
+  </div>
+  {% if ev.market_risk is defined %}
+  <div class="card"><h2>Market outcome risk: {{ "%.2f"|format(ev.market_risk.score) }}</h2>
+    {% set r = ev.market_risk %}
+    {% if r.source == "category" %}<p>Category <b>{{ r.category }}</b>: the {{ r.field }} contains <code title="pattern: {{ r.pattern }}">{{ r.matched_text }}</code>.</p>
+    {% elif r.source == "override" %}<p>Set for this market in the config: {{ r.reason }}</p>
+    {% else %}<p>No category matched; the default applies.</p>{% endif %}
+    <p class="muted">How plausible it is that a few people know or decide this outcome early. Config version {{ r.version }}.</p>
+  </div>
+  {% endif %}
+  <div class="card"><h2>Measured</h2>
+    <table><tbody>{% for k, v in ev.measured.items() if v is not mapping and (v is string or v is not iterable) %}
+      <tr><td>{{ k }}</td><td class="mono">{{ v }}</td></tr>{% endfor %}</tbody></table>
+  </div>
+  <div class="card"><h2>Thresholds (rule config)</h2>
+    <table><tbody>{% for k, v in ev.thresholds.items() if k != "deciding_time_overrides" %}
+      <tr><td>{{ k }}</td><td class="mono">{{ v }}</td></tr>{% endfor %}</tbody></table>
+  </div>
+</div>
+
+{% if ev.late_longshots_elsewhere %}
+{% set hs = ev.late_longshots_elsewhere %}
+{% set won = hs | selectattr("won") | list | length %}
+{% set exp = hs | sum(attribute="avg_entry_price") %}
+<details class="card"><summary><b>This wallet's late long shots in other loaded markets:</b> {{ hs|length }} positions, {{ won }} won, {{ "%.1f"|format(exp) }} expected from their prices</summary>
+  <table><thead><tr><th>Market</th><th>Result</th><th class="num">Avg entry</th><th class="num">USDC</th></tr></thead><tbody>
+  {% for h in hs %}<tr><td><a href="/markets/{{ h.condition_id }}">{{ h.condition_id | short }}</a></td>
+    <td>{{ "won" if h.won else "lost" }}</td><td class="num">{{ "%.3f"|format(h.avg_entry_price) if h.avg_entry_price is defined else "" }}</td>
+    <td class="num">{{ h.position_usdc | usd }}</td></tr>{% endfor %}
+  </tbody></table></details>
+{% endif %}
+
+{% if ev.positions %}
+<div class="card"><h2>Long-shot positions ({{ ev.positions|length }})</h2>
+  <table><thead><tr><th>Market</th><th>Outcome</th><th>Result</th><th class="num">Avg entry</th><th class="num">USDC</th><th class="num">Held</th><th>First buy</th></tr></thead><tbody>
+  {% for p in ev.positions %}<tr><td><a href="/markets/{{ p.condition_id }}">{{ (p.question or p.condition_id)[:80] }}</a></td>
+    <td>{{ p.outcome }}</td><td>{{ "won" if p.won else "lost" }}</td><td class="num">{{ "%.3f"|format(p.avg_entry_price) }}</td>
+    <td class="num">{{ p.position_usdc | usd }}</td><td class="num">{{ p.held_fraction | pct }}</td><td>{{ p.first_buy | dt }}</td></tr>{% endfor %}
+  </tbody></table></div>
+{% endif %}
+
+{% if ev.pairs %}
+<div class="card"><h2>Wallet pairs ({{ ev.pairs|length }})</h2>
+  <table><thead><tr><th>Wallets</th><th class="num">Overlap</th><th>Shared markets</th></tr></thead><tbody>
+  {% for p in ev.pairs %}<tr><td class="mono">{{ p.wallets[0] | short }}<br>{{ p.wallets[1] | short }}</td><td class="num">{{ p.overlap_share | pct }}</td>
+    <td>{% for m in p.shared_markets %}<a href="/markets/{{ m.condition_id }}">{{ (m.question or m.condition_id)[:70] }}</a><br>{% endfor %}</td></tr>{% endfor %}
+  </tbody></table>
+  <p class="muted">Shared funding was not checked: it needs chain data the public APIs do not serve.</p></div>
+{% endif %}
+
+<div class="card"><h2>Trades ({{ trades|length }}{% if trades|length < a.trade_ids|length %} of {{ a.trade_ids|length }}{% endif %})</h2>
+  <table><thead><tr><th>Time (UTC)</th><th>Wallet</th><th>Side</th><th>Outcome</th><th class="num">Price</th><th class="num">USDC</th><th>Role</th><th>Market</th><th>Tx</th></tr></thead><tbody>
+  {% for t in trades %}<tr><td>{{ t.timestamp | dt }}</td><td class="mono">{{ t.wallet | short }}</td><td>{{ t.side }}</td><td>{{ t.outcome }}</td>
+    <td class="num">{{ "%.3f"|format(t.price) }}</td><td class="num">{{ t.usdc | usd }}</td><td>{{ t.role or "" }}</td>
+    <td>{% if t.condition_id != a.market_id %}<a href="/markets/{{ t.condition_id }}">{{ t.condition_id | short }}</a>{% endif %}</td>
+    <td class="mono">{{ t.tx_hash | short }}</td></tr>{% endfor %}
+  </tbody></table></div>
+
+<details class="card"><summary>Full evidence (JSON)</summary><pre>{{ ev | pretty }}</pre>
+  <p class="muted">Re-derive this alert from the stored trades with the config stored for run {{ ev.run_id }} (table <code>rule_runs</code>, config hash {{ ev.config_hash }}).</p></details>
+{% endblock %}

@@ -85,3 +85,25 @@ def test_requests_are_spaced(cache):
     now[0] += 0.1
     c.get("/b")
     assert sleeps == [pytest.approx(0.15)]
+
+
+def test_dropped_connections_are_retried_then_raised(cache):
+    calls = iter([httpx.RemoteProtocolError("Server disconnected"), httpx.Response(200, json={"ok": True})])
+
+    def handler(req):
+        r = next(calls)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+    sleeps = []
+    c = _client(handler, cache, sleeps)
+    assert c.get("/v2/x") == {"ok": True}
+    assert sleeps == [1] and c.requests_sent == 2
+
+    def always_down(req):
+        raise httpx.ConnectError("down")
+
+    c = _client(always_down, cache, [])
+    with pytest.raises(httpx.ConnectError):
+        c.get("/v2/y")
