@@ -44,8 +44,17 @@ def ingest_market_trades(
     *,
     refresh: bool = False,
 ) -> tuple[int, int]:
-    """Taker-side trades of one market (the API's default, each fill once)."""
-    return _insert(con, data_api.iter_trades(condition=condition_id, refresh=refresh))
+    """Taker-side trades of one market (the API's default, each fill once).
+
+    A finished walk is recorded in `ingest_coverage` (scope 'market'): rules
+    that need a market's whole trade flow (its median trade, its price path)
+    only use markets recorded as complete, not markets that only hold the
+    trades of wallets whose histories were loaded.
+    """
+    started = datetime.now(UTC).replace(tzinfo=None)
+    result = _insert(con, data_api.iter_trades(condition=condition_id, refresh=refresh))
+    db.record_coverage(con, "market", condition_id.lower(), "data_api", datetime(1970, 1, 1), started)
+    return result
 
 
 def ingest_wallet_trades(

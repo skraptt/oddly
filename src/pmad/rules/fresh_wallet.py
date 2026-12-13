@@ -30,6 +30,7 @@ from pmad.rules.base import (
     Rule,
     RuleConfig,
     RunWindow,
+    build_complete_markets,
     linear_down,
     log_scale,
     trades_evidence,
@@ -46,6 +47,9 @@ class FreshWalletConfig(RuleConfig):
     min_market_trades: int
     require_complete_history: bool = True
     history_start_month: str = "2022-11"
+    # Only markets whose whole trade flow is loaded (the median trade size
+    # needs all of it).
+    require_complete_market: bool = True
 
 
 def contiguous_months_until(con: duckdb.DuckDBPyConnection, start_month: str) -> datetime | None:
@@ -71,6 +75,7 @@ class FreshWalletSingleMarket(Rule):
         c = self.config
         where, params = window_sql(window, "p.first_buy", "p.condition_id")
         months_until = contiguous_months_until(con, c.history_start_month)
+        complete = build_complete_markets(con, c.history_start_month)
         rows = con.execute(
             f"""
             WITH market_stats AS (
@@ -122,13 +127,14 @@ class FreshWalletSingleMarket(Rule):
               AND s.n_market_trades >= ?
               AND s.median_trade_usdc > 0
               AND p.notional >= ? * s.median_trade_usdc
+              AND (NOT ? OR p.condition_id IN (SELECT condition_id FROM {complete}))
               {where}
             ORDER BY p.condition_id, p.wallet, p.token_id
             """,
             [
                 months_until, months_until, months_until, months_until, c.history_start_month,
                 c.max_wallet_age_days, c.max_markets_traded, c.min_position_usdc,
-                c.min_market_trades, c.min_size_vs_median, *params,
+                c.min_market_trades, c.min_size_vs_median, c.require_complete_market, *params,
             ],
         )  # fmt: skip
         cols = [d[0] for d in rows.description]

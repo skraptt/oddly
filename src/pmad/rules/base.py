@@ -108,6 +108,36 @@ def window_sql(window: RunWindow, ts_column: str, cond_column: str) -> tuple[str
     return "".join(f" AND {p}" for p in parts), params
 
 
+COMPLETE_MARKETS = "complete_markets"
+
+
+def build_complete_markets(con: duckdb.DuckDBPyConnection, history_start_month: str = "2022-11") -> str:
+    """Temp table (condition_id, basis) of markets whose whole trade flow is
+    loaded: market trades ingested from the Data API, or a market that opened
+    and closed inside the gap-free run of backfilled months. A market that only
+    holds the trades of wallets whose histories were loaded is not in it."""
+    from pmad.rules.fresh_wallet import contiguous_months_until
+
+    until = contiguous_months_until(con, history_start_month)
+    start = datetime.strptime(history_start_month, "%Y-%m")
+    con.execute(
+        f"""
+        CREATE OR REPLACE TEMP TABLE {COMPLETE_MARKETS} AS
+        SELECT key AS condition_id, 'data_api market trades' AS basis
+        FROM ingest_coverage WHERE scope = 'market'
+        UNION
+        SELECT condition_id, 'backfill months from ' || ? AS basis
+        FROM markets
+        WHERE CAST(? AS TIMESTAMP) IS NOT NULL AND created_at >= ?
+          AND coalesce(resolved_at, end_date) IS NOT NULL
+          AND coalesce(resolved_at, end_date) < CAST(? AS TIMESTAMP)
+          AND condition_id NOT IN (SELECT key FROM ingest_coverage WHERE scope = 'market')
+        """,
+        [history_start_month, until, start, until],
+    )
+    return COMPLETE_MARKETS
+
+
 def trades_evidence(con: duckdb.DuckDBPyConnection, trade_ids: list[str]) -> list[dict[str, Any]]:
     """The trades behind an alert, in time order, as plain dicts."""
     rows = con.execute(

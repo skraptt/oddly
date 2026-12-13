@@ -63,6 +63,9 @@ def test_pipeline_end_to_end(con, clients):
     assert ingest_markets(con, gamma, data_api, [CONDITION]) == 1
     offered, inserted = ingest_market_trades(con, data_api, CONDITION)
     assert (offered, inserted) == (6, 6)
+    assert con.execute(
+        "SELECT count(*) FROM ingest_coverage WHERE scope = 'market' AND key = ?", [CONDITION.lower()]
+    ).fetchone() == (1,)
     # Re-running inserts nothing new and sends no request (all cached).
     assert ingest_market_trades(con, data_api, CONDITION) == (6, 0)
 

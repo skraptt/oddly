@@ -62,14 +62,26 @@ about 0.046 alerts per market.
 | Position 10k+ USDC | 11.92 | — | 7 positions in 3 surprise markets; no control market had one, so the loss rate is unknown |
 | Entry price < 0.05 | 8.29 | 1.14–16.24 | 55 wins from only 7 markets |
 
-### Consequences for the score (rule version 1.2)
+### Consequences for the score (rule versions 1.2 and 1.3)
 
 - **Timing gets no weight.** The old timing factor rewarded buys close to the
   deciding time, but last-hour long-shot buys were the worst-performing group.
   The factor is still reported in every alert.
-- **Repeat gets weight.** A new factor counts the wallet's late long-shot wins
-  in other loaded markets (`repeat_saturate_wins` wins give 1). Each alert
-  lists the other positions it counted, won and lost.
+- **Repeat gets weight.** A new factor measures the wallet's *excess* late
+  long-shot wins in other loaded markets: wins minus the wins their entry
+  prices imply (`repeat_saturate_wins` excess wins give 1). Version 1.2
+  counted wins alone, which rewarded wallets that simply buy many long shots
+  (one had 12 wins in 52 positions and scored the maximum); 1.3 does not.
+  Each alert lists the other positions it counted, won and lost.
+
+### Complete markets only
+
+Rules 1 and 2 read a market's whole trade flow (its median trade, its price
+path). Loading a wallet's history with `--with-markets` stores the metadata
+of every market it traded, but only that wallet's trades in them. Those
+markets are left out: a market counts as complete when its trades were
+ingested from the Data API (recorded in `ingest_coverage`) or it opened and
+closed inside the backfilled months.
 - **Size and price keep their weight.** The 10k+ and < 0.05 effects are
   striking but rest on a handful of markets; a larger control stratum
   (in progress) is needed before they can carry more.

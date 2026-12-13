@@ -35,8 +35,11 @@ Score = weighted mean of four factors in [0, 1], weights in `score_weights`:
   size    log-scaled position USDC, 0 at min_position_usdc, 1 at saturation
   price   1 - avg entry price / max_entry_price (cheaper = less expected)
   timing  1 - hours before deciding time (of the last buy) / window_hours
-  repeat  the wallet's late long-shot wins in *other* loaded markets (positions
-          meeting the same thresholds), / repeat_saturate_wins, capped at 1
+  repeat  the wallet's excess late long-shot wins in *other* loaded markets
+          (positions meeting the same thresholds): wins minus the wins their
+          entry prices imply, / repeat_saturate_wins, clipped to [0, 1]. A
+          wallet that buys many late long shots and wins as often as priced
+          gets 0, however many wins it has.
 
 All four factors are always reported in the evidence, whatever their weight.
 The default weights come from the stratified backtest (docs/methodology.md):
@@ -61,6 +64,7 @@ from pmad.rules.base import (
     Rule,
     RuleConfig,
     RunWindow,
+    build_complete_markets,
     linear_down,
     log_scale,
     trades_evidence,
@@ -80,6 +84,11 @@ class PreResolutionConfig(RuleConfig):
     price_min_trade_usdc: float = 10.0
     use_end_date_if_unresolved: bool = False
     deciding_time_overrides: dict[str, datetime] = {}
+    # Only markets whose whole trade flow is loaded: the deciding time is read
+    # from the price path, and a market holding only some wallets' trades has
+    # a gappy one.
+    require_complete_market: bool = True
+    history_start_month: str = "2022-11"
     score_weights: dict[Literal["size", "price", "timing", "repeat"], float] = {
         "size": 1.0, "price": 1.0, "timing": 1.0, "repeat": 0.0,
     }  # fmt: skip
@@ -109,6 +118,7 @@ class PreResolutionConcentration(Rule):
         if overrides:
             con.executemany("INSERT INTO r2_overrides VALUES (?, ?)", overrides)
         thr = c.price_decided_threshold
+        complete = build_complete_markets(con, c.history_start_month)
         con.execute(
             f"""
             CREATE OR REPLACE TEMP TABLE {DECIDING_TABLE} AS
@@ -116,6 +126,7 @@ class PreResolutionConcentration(Rule):
                 SELECT condition_id, resolved_at, end_date, winning_outcome_index,
                        token_ids[winning_outcome_index + 1] AS winning_token
                 FROM markets WHERE winning_outcome_index IS NOT NULL
+                  AND (NOT ? OR condition_id IN (SELECT condition_id FROM {complete}))
             ),
             px AS (  -- winner-implied price of every non-dust trade up to resolution
                 SELECT t.condition_id, t.timestamp,
@@ -153,6 +164,7 @@ class PreResolutionConcentration(Rule):
             LEFT JOIN price_time p USING (condition_id)
             """,
             [
+                c.require_complete_market,
                 c.price_min_trade_usdc, thr, thr,
                 c.deciding_time_method == "price", c.use_end_date_if_unresolved,
                 c.deciding_time_method == "price", c.use_end_date_if_unresolved,
@@ -216,7 +228,7 @@ class PreResolutionConcentration(Rule):
             f"""
             SELECT t.wallet, t.condition_id,
                    t.token_id = m.token_ids[m.winning_outcome_index + 1] AS won,
-                   sum(t.size * t.price) AS usdc
+                   sum(t.size * t.price) AS usdc, sum(t.size * t.price) / sum(t.size) AS avg_price
             FROM trades t JOIN markets m USING (condition_id) JOIN {table} d USING (condition_id)
             WHERE t.wallet IN (SELECT unnest(?)) AND t.side = 'BUY'
               AND m.winning_outcome_index IS NOT NULL AND d.deciding_time IS NOT NULL
@@ -228,8 +240,10 @@ class PreResolutionConcentration(Rule):
             [wallets, c.max_entry_price, c.window_hours, c.min_position_usdc],
         )
         out: dict[str, list[dict]] = {}
-        for w, cid, won, usdc in rows.fetchall():
-            out.setdefault(w, []).append({"condition_id": cid, "won": won, "position_usdc": round(usdc, 2)})
+        for w, cid, won, usdc, avg in rows.fetchall():
+            out.setdefault(w, []).append(
+                {"condition_id": cid, "won": won, "position_usdc": round(usdc, 2), "avg_entry_price": round(avg, 4)}
+            )
         return out
 
     def _alert(self, con: duckdb.DuckDBPyConnection, r: dict, history: list[dict]) -> Alert:
@@ -237,12 +251,14 @@ class PreResolutionConcentration(Rule):
         avg_price = r["notional"] / r["shares"]
         payout = r["shares"]  # each winning share redeems for 1 USDC
         elsewhere = [h for h in history if h["condition_id"] != r["condition_id"]]
-        wins_elsewhere = len({h["condition_id"] for h in elsewhere if h["won"]})
+        wins_elsewhere = sum(1 for h in elsewhere if h["won"])
+        expected_elsewhere = sum(h["avg_entry_price"] for h in elsewhere)
+        excess = wins_elsewhere - expected_elsewhere
         factors = {
             "size": round(log_scale(r["notional"], c.min_position_usdc, c.saturate_position_usdc), 4),
             "price": round(linear_down(avg_price, c.max_entry_price), 4),
             "timing": round(linear_down(r["hours_before_last"], c.window_hours), 4),
-            "repeat": round(min(1.0, wins_elsewhere / max(c.repeat_saturate_wins, 1)), 4),
+            "repeat": round(max(0.0, min(1.0, excess / c.repeat_saturate_wins)), 4),
         }
         weights = {k: c.score_weights.get(k, 0.0) for k in factors}
         score = sum(factors[k] * weights[k] for k in factors) / sum(weights.values())
@@ -254,8 +270,8 @@ class PreResolutionConcentration(Rule):
         )
         if elsewhere:
             summary += (
-                f" The wallet also has {len(elsewhere)} late long-shot position(s) in other loaded markets,"
-                f" {wins_elsewhere} of them won."
+                f" The wallet also has {len(elsewhere)} late long-shot position(s) in other loaded markets:"
+                f" {wins_elsewhere} won, {expected_elsewhere:.1f} expected from their prices."
             )
         return self.make_alert(
             market_id=r["condition_id"],

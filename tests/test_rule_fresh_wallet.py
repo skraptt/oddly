@@ -115,7 +115,7 @@ def test_backfill_history_counts_as_complete(con):
 
 def test_history_candidates_are_a_superset_of_what_the_rule_flags(scenario):
     # Before any coverage: everyone that still looks new and focused.
-    scenario.execute("DELETE FROM ingest_coverage")
+    scenario.execute("DELETE FROM ingest_coverage WHERE scope = 'wallet'")
     r = rule()
     cands = r.history_candidates(scenario, M)
     assert set(cands) == {wallet("fresh"), wallet("unknown")}  # old, busy and small can never qualify

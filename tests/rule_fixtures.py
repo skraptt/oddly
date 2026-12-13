@@ -17,7 +17,11 @@ def wallet(name: str) -> str:
 
 
 def market(con, cid: str, *, winner: int | None = 0, resolved_at: datetime | None = None,
-           end_date: datetime | None = None, question: str = "Will it happen?") -> None:  # fmt: skip
+           end_date: datetime | None = None, question: str = "Will it happen?",
+           complete: bool = True) -> None:  # fmt: skip
+    """A binary market. `complete` records its trades as fully loaded (ingest_coverage)."""
+    if complete:
+        db.record_coverage(con, "market", cid.lower(), "data_api", datetime(1970, 1, 1), datetime(2030, 1, 1))
     db.upsert_markets(con, [Market(
         condition_id=cid, question=question, slug=cid[:10], outcomes=["Yes", "No"],
         token_ids=[YES, NO], closed=winner is not None, resolved_at=resolved_at, end_date=end_date,

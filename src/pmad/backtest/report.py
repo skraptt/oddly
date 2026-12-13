@@ -164,11 +164,25 @@ def calibration_for_rule(con, loaded: LoadedRules, rule_id: str, result: RunResu
     return {"flagged": flagged.as_dict(), "baseline": baseline.as_dict(), "baseline_label": baseline_label}
 
 
+def _flagged_usdc(a) -> float:
+    """USDC behind an alert: the position (rules 1, 2), the group's shared
+    entries (rule 4) or the winning long shots (rule 3)."""
+    m = a.evidence.get("measured", {})
+    for key in ("position_usdc", "group_usdc", "won_usdc"):
+        if m.get(key) is not None:
+            return float(m[key])
+    return 0.0
+
+
 def top_markets(con, result: RunResult, limit: int = 20) -> list[dict[str, Any]]:
+    questions = dict(con.execute(
+        "SELECT condition_id, question FROM markets WHERE condition_id IN (SELECT unnest(?))",
+        [sorted({a.market_id for a in result.alerts})],
+    ).fetchall())  # fmt: skip
     by_market: dict[str, dict[str, Any]] = {}
     for a in result.alerts:
         e = by_market.setdefault(a.market_id, {
-            "condition_id": a.market_id, "question": a.evidence["market"]["question"],
+            "condition_id": a.market_id, "question": questions.get(a.market_id),
             "alerts": 0, "wallets": set(), "rules": set(), "score_sum": 0.0, "max_score": 0.0,
             "flagged_usdc": 0.0,
         })  # fmt: skip
@@ -177,7 +191,7 @@ def top_markets(con, result: RunResult, limit: int = 20) -> list[dict[str, Any]]
         e["rules"].add(a.rule_id)
         e["score_sum"] += a.score
         e["max_score"] = max(e["max_score"], a.score)
-        e["flagged_usdc"] += a.evidence["measured"]["position_usdc"]
+        e["flagged_usdc"] += _flagged_usdc(a)
     rows = sorted(by_market.values(), key=lambda e: (-e["score_sum"], e["condition_id"]))[:limit]
     for e in rows:
         e["wallets"], e["rules"] = len(e["wallets"]), sorted(e["rules"])
@@ -197,7 +211,7 @@ def top_wallets(result: RunResult, limit: int = 20) -> list[dict[str, Any]]:
             e["markets"].add(a.market_id)
             e["rules"].add(a.rule_id)
             e["score_sum"] += a.score
-            e["flagged_usdc"] += a.evidence["measured"]["position_usdc"]
+            e["flagged_usdc"] += _flagged_usdc(a)
     rows = sorted(by_wallet.values(), key=lambda e: (-e["score_sum"], e["wallet"]))[:limit]
     for e in rows:
         e["markets"], e["rules"] = len(e["markets"]), sorted(e["rules"])

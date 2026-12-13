@@ -188,10 +188,10 @@ def test_repeat_factor_counts_late_longshot_wins_in_other_markets(scenario):
     alerts = rule(score_weights=weights, repeat_saturate_wins=2).run(scenario, RunWindow(condition_ids=(M,)))
     a = alerts[0]
     f = a.evidence["score_factors"]
-    assert f["repeat"] == 0.5  # one win elsewhere of two needed
+    assert f["repeat"] == pytest.approx((1 - 0.25) / 2)  # 1 win vs 0.1 + 0.15 expected, saturating at 2
     assert a.score == pytest.approx((f["size"] + f["price"] + f["repeat"]) / 3, abs=1e-4)
     assert {(h["condition_id"], h["won"]) for h in a.evidence["late_longshots_elsewhere"]} == {(M2, True), (M3, False)}
-    assert "2 late long-shot position(s) in other loaded markets, 1 of them won" in a.evidence["summary"]
+    assert "2 late long-shot position(s) in other loaded markets: 1 won, 0.2 expected" in a.evidence["summary"]
 
 
 def test_no_history_gives_zero_repeat_and_timing_can_be_switched_off(scenario):
@@ -204,3 +204,31 @@ def test_no_history_gives_zero_repeat_and_timing_can_be_switched_off(scenario):
 def test_weights_must_not_all_be_zero():
     with pytest.raises(ValueError):
         rule(score_weights={"size": 0, "price": 0, "timing": 0, "repeat": 0})
+
+
+# --- complete markets only ----------------------------------------------------
+
+
+def test_markets_with_partial_trades_are_skipped(con):
+    # The market holds only one wallet's trades (loaded with its history).
+    market(con, M, winner=0, resolved_at=R, complete=False)
+    trade(con, M, wallet("w1"), R - timedelta(hours=5), usdc=2000, price=0.05)
+    assert rule().run(con, RunWindow()) == []
+    assert len(rule(require_complete_market=False).run(con, RunWindow())) == 1
+
+
+def test_backfill_months_make_a_market_complete(con):
+    from pmad import db
+    from pmad.rules.base import build_complete_markets
+
+    market(con, M, winner=0, resolved_at=R, complete=False)
+    con.execute("UPDATE markets SET created_at = ? WHERE condition_id = ?", [R - timedelta(days=20), M])
+    trade(con, M, wallet("w1"), R - timedelta(hours=5), usdc=2000, price=0.05)
+    y, m = 2022, 11
+    while (y, m) <= (2025, 6):  # backfill covers 2022-11 .. 2025-06 without a gap
+        nxt = (y + 1, 1) if m == 12 else (y, m + 1)
+        db.record_coverage(con, "month", f"{y}-{m:02d}", "envio_backfill", datetime(y, m, 1), datetime(*nxt, 1))
+        y, m = nxt
+    table = build_complete_markets(con)
+    assert con.execute(f"SELECT basis FROM {table}").fetchall() == [("backfill months from 2022-11",)]
+    assert len(rule().run(con, RunWindow())) == 1

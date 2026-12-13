@@ -79,3 +79,15 @@ def test_too_few_shared_markets(scenario):
 def test_window_needs_a_shared_entry_inside_it(scenario):
     assert rule().run(scenario, RunWindow(start=T0 + timedelta(days=20))) == []
     assert len(rule().run(scenario, RunWindow(start=T0 + timedelta(days=3)))) == 1
+
+
+def test_backtest_report_handles_multi_market_alerts(scenario):
+    from pmad.backtest import build_report, run_rules
+    from pmad.rules import LoadedRules
+
+    loaded = LoadedRules([rule()], "test")
+    result = run_rules(scenario, loaded, RunWindow())
+    report = build_report(scenario, loaded, result)
+    top = report["top_markets"][0]
+    assert top["condition_id"] == MKTS[3] and top["question"] == "Will it happen?"
+    assert top["flagged_usdc"] == result.alerts[0].evidence["measured"]["group_usdc"]
