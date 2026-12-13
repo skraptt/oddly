@@ -20,7 +20,7 @@ cache:
   raw_dir: data/raw
 
 database:
-  path: data/pmad.duckdb
+  path: data/oddly.duckdb
 
 backfill:
   # Envio "Polymarket On-Chain: Complete v1 Dataset" (CC-BY-4.0).

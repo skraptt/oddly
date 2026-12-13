@@ -1,4 +1,4 @@
-# Polymarket Anomaly Detector
+# Oddly (Polymarket Anomaly Detector)
 
 Open-source tool that scans public Polymarket trading data and flags trades that look like they were made with prior knowledge of an event's outcome. Every alert must explain itself: which rule fired, which thresholds, which trades.
 
@@ -29,7 +29,7 @@ This is a standalone project. Do not couple it to any other repo.
 ## Proposed layout
 
 ```
-src/pmad/
+src/oddly/
   ingest/        # API clients, backfill loader, raw -> normalized tables
   models/        # Market, Trade, Wallet, Alert schemas
   rules/         # one file per rule, common Rule interface

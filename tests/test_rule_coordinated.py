@@ -2,8 +2,8 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from pmad.rules import RunWindow
-from pmad.rules.coordinated import CoordinatedConfig, CoordinatedWallets
+from oddly.rules import RunWindow
+from oddly.rules.coordinated import CoordinatedConfig, CoordinatedWallets
 from tests.rule_fixtures import NO, market, trade, wallet
 
 CFG = dict(
@@ -82,8 +82,8 @@ def test_window_needs_a_shared_entry_inside_it(scenario):
 
 
 def test_backtest_report_handles_multi_market_alerts(scenario):
-    from pmad.backtest import build_report, run_rules
-    from pmad.rules import LoadedRules
+    from oddly.backtest import build_report, run_rules
+    from oddly.rules import LoadedRules
 
     loaded = LoadedRules([rule()], "test")
     result = run_rules(scenario, loaded, RunWindow())

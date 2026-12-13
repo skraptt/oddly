@@ -3,15 +3,15 @@ from datetime import datetime, timedelta
 import pytest
 import yaml
 
-from pmad import db
-from pmad.backtest.strata import (
+from oddly import db
+from oddly.backtest.strata import (
     Stratum,
     build_strata_report,
     late_longshot_positions,
     parse_share,
     render_strata_markdown,
 )
-from pmad.rules import DEFAULT_RULES, load_rules
+from oddly.rules import DEFAULT_RULES, load_rules
 from tests.rule_fixtures import NO, market, trade, wallet
 
 R = datetime(2025, 6, 10, 18)

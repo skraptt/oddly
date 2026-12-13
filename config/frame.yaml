@@ -1,4 +1,4 @@
-# Sampling frame for backtests (pmad build-frame). A market is in the frame when
+# Sampling frame for backtests (oddly build-frame). A market is in the frame when
 # it is closed, resolved, binary, ends in the requested range, has at least
 # min_volume_shares of volume (Gamma volume is in shares, not USDC), and is not
 # one of the types below. These are excluded because nobody decides their

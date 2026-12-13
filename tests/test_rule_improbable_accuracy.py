@@ -4,9 +4,9 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from pmad import db
-from pmad.rules import RunWindow
-from pmad.rules.improbable_accuracy import ImprobableAccuracy, ImprobableAccuracyConfig, tail_probability
+from oddly import db
+from oddly.rules import RunWindow
+from oddly.rules.improbable_accuracy import ImprobableAccuracy, ImprobableAccuracyConfig, tail_probability
 from tests.rule_fixtures import NO, market, trade, wallet
 
 T0 = datetime(2025, 1, 1)
@@ -124,7 +124,7 @@ def test_positions_in_unknown_markets_block_the_test(scenario):
 
 
 def test_markets_missing_for_wallets(scenario):
-    from pmad.ingest.pipeline import markets_missing_for_wallets
+    from oddly.ingest.pipeline import markets_missing_for_wallets
 
     trade(scenario, "0x" + "f0" * 32, wallet("sharp"), T0, usdc=200, price=0.1)
     assert markets_missing_for_wallets(scenario, [wallet("sharp"), wallet("fav")]) == ["0x" + "f0" * 32]

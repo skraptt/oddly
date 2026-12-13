@@ -2,8 +2,8 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from pmad.rules import RunWindow
-from pmad.rules.pre_resolution import PreResolutionConcentration, PreResolutionConfig
+from oddly.rules import RunWindow
+from oddly.rules.pre_resolution import PreResolutionConcentration, PreResolutionConfig
 from tests.rule_fixtures import NO, market, trade, wallet
 
 M, OPEN = "0x" + "cc" * 32, "0x" + "dd" * 32
@@ -161,8 +161,8 @@ def test_override_beats_price(announced):
 
 
 def test_report_baseline_uses_the_same_deciding_time(announced):
-    from pmad.backtest import build_report, run_rules
-    from pmad.rules import LoadedRules
+    from oddly.backtest import build_report, run_rules
+    from oddly.rules import LoadedRules
 
     r = rule(deciding_time_method="price")
     loaded = LoadedRules([r], "test")
@@ -218,8 +218,8 @@ def test_markets_with_partial_trades_are_skipped(con):
 
 
 def test_backfill_months_make_a_market_complete(con):
-    from pmad import db
-    from pmad.rules.base import build_complete_markets
+    from oddly import db
+    from oddly.rules.base import build_complete_markets
 
     market(con, M, winner=0, resolved_at=R, complete=False)
     con.execute("UPDATE markets SET created_at = ? WHERE condition_id = ?", [R - timedelta(days=20), M])

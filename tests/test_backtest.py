@@ -4,9 +4,9 @@ from datetime import datetime, timedelta
 import pytest
 import yaml
 
-from pmad import db
-from pmad.backtest import build_report, render_markdown, run_rules, write_report
-from pmad.rules import DEFAULT_RULES, REGISTRY, RunWindow, load_rules
+from oddly import db
+from oddly.backtest import build_report, render_markdown, run_rules, write_report
+from oddly.rules import DEFAULT_RULES, REGISTRY, RunWindow, load_rules
 from tests.rule_fixtures import background, market, trade, wallet
 
 A, B = "0x" + "a1" * 32, "0x" + "b2" * 32
@@ -121,7 +121,7 @@ def test_empty_run_still_reports(con):
 
 
 def test_cli_backtest(scenario, tmp_path, monkeypatch, capsys):
-    from pmad import cli
+    from oddly import cli
 
     db_path = tmp_path / "x.duckdb"
     file_con = db.connect(db_path)

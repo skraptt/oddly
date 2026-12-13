@@ -1,7 +1,7 @@
 import json
 
-from pmad.backtest.frame import FrameConfig, build_frame, exclusion_reason, load_frame_config
-from pmad.backtest.surprises import sample_controls
+from oddly.backtest.frame import FrameConfig, build_frame, exclusion_reason, load_frame_config
+from oddly.backtest.surprises import sample_controls
 
 CFG = FrameConfig(
     min_volume_shares=1000,
@@ -73,8 +73,8 @@ def test_listing_stops_once_rows_are_created_past_the_range():
 
 
 def test_cached_listing_and_repeated_passes_count_once(tmp_path):
-    from pmad.backtest.frame import cached_listing
-    from pmad.ingest.cache import RawCache
+    from oddly.backtest.frame import cached_listing
+    from oddly.ingest.cache import RawCache
 
     cache = RawCache(tmp_path)
     url = "https://gamma.test/markets/keyset"

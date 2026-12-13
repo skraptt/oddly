@@ -15,7 +15,7 @@ not try to identify who controls them.
 ### Sampling frame
 
 Markets whose scheduled end date falls between 2023-12-15 and 2026-08-31
-(the Data API's trade window), built by `pmad build-frame` from the Gamma
+(the Data API's trade window), built by `oddly build-frame` from the Gamma
 listing:
 
 - volume at least 20,000 shares;
@@ -37,7 +37,7 @@ random sample of the non-surprise markets (the control stratum).
 Each position is weighted by its stratum's share of the sample divided by the
 number of markets loaded from that stratum, so rates describe the whole frame
 rather than the surprise-heavy sample. Ninety-percent intervals come from a
-bootstrap that resamples markets within each stratum (`pmad compare-strata`).
+bootstrap that resamples markets within each stratum (`oddly compare-strata`).
 
 **Lift** = wins / wins implied by the entry prices. A lift of 1 means the
 group won exactly as often as the market priced it. Long shots usually have a

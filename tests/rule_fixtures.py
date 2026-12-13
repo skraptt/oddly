@@ -5,8 +5,8 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from itertools import count
 
-from pmad import db
-from pmad.models import Market, Side, Trade, TradeSource
+from oddly import db
+from oddly.models import Market, Side, Trade, TradeSource
 
 _ids = count()
 YES, NO = "1001", "1002"

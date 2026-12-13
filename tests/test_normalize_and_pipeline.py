@@ -1,13 +1,13 @@
 from datetime import datetime
 
-from pmad.ingest.normalize import (
+from oddly.ingest.normalize import (
     market_from_gamma,
     resolved_at_from_resolution,
     to_utc_naive,
     trade_from_data_api,
 )
-from pmad.ingest.pipeline import ingest_market_trades, ingest_markets
-from pmad.models import Side, TradeSource
+from oddly.ingest.pipeline import ingest_market_trades, ingest_markets
+from oddly.models import Side, TradeSource
 from tests.conftest import CONDITION, load_fixture
 
 
@@ -88,7 +88,7 @@ def test_pipeline_end_to_end(con, clients):
 
 
 def test_identical_fills_in_one_tx_keep_distinct_ids(con):
-    from pmad.ingest.pipeline import _insert
+    from oddly.ingest.pipeline import _insert
 
     row = load_fixture("data_api_trades_page1.json")["data"][0]
     assert _insert(con, [row, dict(row)]) == (2, 2)
@@ -97,7 +97,7 @@ def test_identical_fills_in_one_tx_keep_distinct_ids(con):
 
 
 def test_wallet_history_coverage_only_when_complete(con, clients):
-    from pmad.ingest.pipeline import ingest_wallet_trades
+    from oddly.ingest.pipeline import ingest_wallet_trades
 
     data_api, _ = clients
     assert ingest_wallet_trades(con, data_api, "0xAbC", max_pages=1)[2] is False

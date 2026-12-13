@@ -2,9 +2,9 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from pmad import db
-from pmad.rules import RunWindow
-from pmad.rules.fresh_wallet import FreshWalletConfig, FreshWalletSingleMarket, contiguous_months_until
+from oddly import db
+from oddly.rules import RunWindow
+from oddly.rules.fresh_wallet import FreshWalletConfig, FreshWalletSingleMarket, contiguous_months_until
 from tests.rule_fixtures import NO, background, market, trade, wallet
 
 M, OTHER = "0x" + "aa" * 32, "0x" + "bb" * 32

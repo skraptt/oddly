@@ -4,8 +4,8 @@ import json
 import httpx
 import pytest
 
-from pmad.ingest.cache import RawCache, request_key, strip_profile_fields
-from pmad.ingest.http import ApiError, CachedJsonClient
+from oddly.ingest.cache import RawCache, request_key, strip_profile_fields
+from oddly.ingest.http import ApiError, CachedJsonClient
 
 
 def test_request_key_ignores_param_order_and_none():

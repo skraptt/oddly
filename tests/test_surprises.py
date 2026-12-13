@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 import httpx
 import pytest
 
-from pmad.backtest.surprises import (
+from oddly.backtest.surprises import (
     PricePoint,
     assess,
     find_surprises,
@@ -12,9 +12,9 @@ from pmad.backtest.surprises import (
     price_points,
     save_surprises,
 )
-from pmad.ingest.data_api import DataApiClient
-from pmad.ingest.gamma import GammaClient
-from pmad.ingest.http import CachedJsonClient
+from oddly.ingest.data_api import DataApiClient
+from oddly.ingest.gamma import GammaClient
+from oddly.ingest.http import CachedJsonClient
 
 T0 = datetime(2025, 5, 1)
 
@@ -81,7 +81,7 @@ def _pts(prices, step=43200, start=1746057600):
 
 @pytest.fixture
 def fake(tmp_path):
-    from pmad.ingest.cache import RawCache
+    from oddly.ingest.cache import RawCache
 
     markets = [
         _gamma_market("0x" + "1" * 64, "Upset?", ["1", "0"], ["11", "12"]),           # surprise
@@ -143,7 +143,7 @@ def test_max_scan_limits_requests(fake):
 
 
 def test_control_sample_is_reproducible_and_order_free(tmp_path):
-    from pmad.backtest.surprises import sample_controls, save_controls
+    from oddly.backtest.surprises import sample_controls, save_controls
 
     ids = [f"0x{i:064x}" for i in range(50)]
     a = sample_controls(ids, 10, seed=7)
@@ -158,7 +158,7 @@ def test_control_sample_is_reproducible_and_order_free(tmp_path):
 
 
 def test_scan_markets_takes_given_rows(fake):
-    from pmad.backtest.surprises import scan_markets
+    from oddly.backtest.surprises import scan_markets
 
     gamma, data_api, seen = fake
     rows = [

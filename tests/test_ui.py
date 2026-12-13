@@ -4,12 +4,12 @@ from datetime import datetime, timedelta
 import pytest
 from fastapi.testclient import TestClient
 
-from pmad import db
-from pmad.backtest import run_rules
-from pmad.rules import RunWindow, load_rules
-from pmad.ui.app import create_app
-from pmad.ui.chart import Marker, VLine, downsample, price_chart
-from pmad.ui.site import Source, export_site
+from oddly import db
+from oddly.backtest import run_rules
+from oddly.rules import RunWindow, load_rules
+from oddly.ui.app import create_app
+from oddly.ui.chart import Marker, VLine, downsample, price_chart
+from oddly.ui.site import Source, export_site
 from tests.rule_fixtures import NO, market, trade, wallet
 
 M = "0x" + "cc" * 32

@@ -6,11 +6,11 @@ from pathlib import Path
 import httpx
 import pytest
 
-from pmad import db
-from pmad.ingest.cache import RawCache
-from pmad.ingest.data_api import DataApiClient
-from pmad.ingest.gamma import GammaClient
-from pmad.ingest.http import CachedJsonClient
+from oddly import db
+from oddly.ingest.cache import RawCache
+from oddly.ingest.data_api import DataApiClient
+from oddly.ingest.gamma import GammaClient
+from oddly.ingest.http import CachedJsonClient
 
 FIXTURES = Path(__file__).parent / "fixtures"
 CONDITION = "0x61f44322c848bbf8738c9ad980a53b52457363662c49e5a73a86c2287a8627a7"

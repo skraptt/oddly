@@ -3,10 +3,10 @@ from datetime import datetime, timedelta
 import pytest
 import yaml
 
-from pmad.backtest import run_rules
-from pmad.rules import DEFAULT_RULES, LoadedRules, RunWindow, load_rules
-from pmad.rules.pre_resolution import PreResolutionConcentration, PreResolutionConfig
-from pmad.scoring.market_risk import MarketRiskConfig, assess_markets
+from oddly.backtest import run_rules
+from oddly.rules import DEFAULT_RULES, LoadedRules, RunWindow, load_rules
+from oddly.rules.pre_resolution import PreResolutionConcentration, PreResolutionConfig
+from oddly.scoring.market_risk import MarketRiskConfig, assess_markets
 from tests.rule_fixtures import market, trade, wallet
 
 CFG = MarketRiskConfig(

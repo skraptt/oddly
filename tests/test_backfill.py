@@ -16,7 +16,7 @@ from datetime import date, datetime
 import duckdb
 import pytest
 
-from pmad.ingest.backfill import month_range, run_backfill
+from oddly.ingest.backfill import month_range, run_backfill
 
 EXCHANGE = "0x4bfb41d5b3570defd03c39a9a4d8de6bd8b8982e"
 C1 = "0x" + "c1" * 32

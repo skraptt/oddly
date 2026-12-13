@@ -1,7 +1,7 @@
-# Landing page of the static demo: `pmad export-site --story docs/demo/story.yaml`.
+# Landing page of the static demo: `oddly export-site --story docs/demo/story.yaml`.
 # Numbers come from the stratified backtest in docs/methodology.md (rules config
 # 311b345971c4ceb8); update them together with that document.
-title: Did someone know? · Polymarket Anomaly Detector
+title: Oddly · Did someone know the outcome?
 headline: Did someone know the outcome?
 subhead: >-
   Some Polymarket trades look like it. I tested 3.8 million trades to see which

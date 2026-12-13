@@ -1,6 +1,8 @@
-# Polymarket Anomaly Detector (`pmad`)
+# Oddly
 
-An open-source tool that scans public Polymarket trading data and flags activity
+*Oddly well-timed trades on prediction markets.*
+
+Oddly is an open-source tool that scans public Polymarket trading data and flags activity
 that requires review: trading patterns that would be unusual if traders did not
 already know an event's outcome. It is rule-based and explainable. Every alert
 records which rule fired, with which thresholds, on which trades.
@@ -8,6 +10,7 @@ records which rule fired, with which thresholds, on which trades.
 A flag is not a finding of wrongdoing. Plenty of flagged activity has an innocent
 explanation (luck, public information read quickly, hedging elsewhere). Wallets
 stay pseudonymous addresses: the tool does not try to link them to people.
+Oddly is an independent project, not affiliated with Polymarket.
 
 **Status:** v0.1.0, the first public release. All four rules, the market
 outcome-risk score, the backtest tools and a read-only dashboard work. What
@@ -37,36 +40,36 @@ Load a market, run the rules, look at the alerts:
 ```bash
 # Market metadata (Gamma), resolution time and all taker-side trades (Data API),
 # plus the full history of every wallet that bought >= 1,000 USDC in it
-uv run pmad ingest-market 0x<condition_id> --wallet-histories-min-usdc 1000
+uv run oddly ingest-market 0x<condition_id> --wallet-histories-min-usdc 1000
 
 # Run the enabled rules; writes data/reports/<run_id>/report.md
-uv run pmad backtest
+uv run oddly backtest
 
 # Browse the alerts at http://127.0.0.1:8000
-uv run pmad serve
+uv run oddly serve
 ```
 
 Data goes to `data/` (gitignored): `data/raw/` holds every raw API response,
 gzipped with the request that produced it, so nothing is fetched twice;
-`data/pmad.duckdb` holds the normalized tables. Settings live in
+`data/oddly.duckdb` holds the normalized tables. Settings live in
 `config/sources.yaml`, thresholds in `config/rules.yaml`.
 
 ### More ways to load data
 
 ```bash
 # Several markets at once
-uv run pmad ingest-market --from-file markets.txt
+uv run oddly ingest-market --from-file markets.txt
 
 # A wallet's full trade history (rules 1 and 3 need it), plus the metadata of
 # every market it traded (rule 3 needs that to see its losses)
-uv run pmad ingest-wallet 0x<wallet> --with-markets
+uv run oddly ingest-wallet 0x<wallet> --with-markets
 
 # Historical fills from the Envio dataset (whole months between the two dates)
-uv run pmad backfill --from 2024-10-01 --to 2024-11-30
-uv run pmad backfill --from 2024-10-01 --to 2024-11-30 --source /path/to/local/mirror
+uv run oddly backfill --from 2024-10-01 --to 2024-11-30
+uv run oddly backfill --from 2024-10-01 --to 2024-11-30 --source /path/to/local/mirror
 
 # Run some rules over some period
-uv run pmad backtest --from 2025-01-01 --to 2025-07-01 --only pre_resolution_concentration
+uv run oddly backtest --from 2025-01-01 --to 2025-07-01 --only pre_resolution_concentration
 ```
 
 ### Reproducing the stratified backtest
@@ -77,21 +80,21 @@ sample is loaded next to it and both are weighted back to the population.
 
 ```bash
 # 1. The sampling frame (filters in config/frame.yaml) and a seeded sample
-uv run pmad build-frame --end-from 2023-12-15 --end-to 2026-08-31 \
+uv run oddly build-frame --end-from 2023-12-15 --end-to 2026-08-31 \
     --sample 6000 --seed 1 --save data/sample.txt
 
 # 2. Which sampled markets were surprises (winner still a long shot shortly
 #    before the outcome became known), plus a seeded control sample of the rest
-uv run pmad find-surprises --from-file data/sample.txt --save data/surprises.txt \
+uv run oddly find-surprises --from-file data/sample.txt --save data/surprises.txt \
     --save-controls data/controls.txt --controls 1500 --seed 1
 
 # 3. Load each set into its own database
-uv run pmad --db data/surprise.duckdb ingest-market --from-file data/surprises.txt
-uv run pmad --db data/control.duckdb ingest-market --from-file data/controls.txt
+uv run oddly --db data/surprise.duckdb ingest-market --from-file data/surprises.txt
+uv run oddly --db data/control.duckdb ingest-market --from-file data/controls.txt
 
 # 4. Weight both to the sample (264 of 6,000 were surprises in our run) and
 #    compare winning with losing late long-shot positions
-uv run pmad compare-strata --stratum surprise data/surprise.duckdb 264/6000 \
+uv run oddly compare-strata --stratum surprise data/surprise.duckdb 264/6000 \
     --stratum control data/control.duckdb 5736/6000 --out data/reports/strata
 ```
 
@@ -101,8 +104,8 @@ rate.
 ## Dashboard
 
 ```bash
-uv run pmad serve            # http://127.0.0.1:8000, reads the configured database
-uv run pmad --db data/surprise.duckdb serve --port 8765
+uv run oddly serve            # http://127.0.0.1:8000, reads the configured database
+uv run oddly --db data/surprise.duckdb serve --port 8765
 ```
 
 A thin, read-only FastAPI + HTMX app (htmx is vendored; no external calls, no
@@ -116,7 +119,7 @@ Wallet addresses and transaction / trade ids are replaced by stable, salted
 pseudonyms unless `--no-mask` is given:
 
 ```bash
-uv run pmad export-site --sample surprise=data/surprise.duckdb \
+uv run oddly export-site --sample surprise=data/surprise.duckdb \
   --sample control=data/control.duckdb --out site --top 150 \
   --story docs/demo/story.yaml
 ```
@@ -141,7 +144,7 @@ factors and each trade involved.
 | `coordinated_wallets` | wallets that keep buying the same outcome within seconds of each other, in markets that are most of what they trade. Shared funding is not checked: it needs chain data the public APIs do not serve |
 
 Each rule scores 0 to 1 as a weighted mean of named factors (see each rule's
-module docstring in `src/pmad/rules/`; weights in `rules.yaml`). The final
+module docstring in `src/oddly/rules/`; weights in `rules.yaml`). The final
 alert score is that times the market's **outcome-risk score**: high where a
 few people know or decide the outcome (what a speaker says, appointments,
 company announcements, awards), low where it is decided in public (games,
@@ -211,17 +214,17 @@ published on Hugging Face at
 - Coverage: September 2020 to April 2026 (event logs up to block 85,948,287,
   2026-04-24 07:43:41 UTC, per the dataset's `SNAPSHOT.json`). CLOB fills start
   in November 2022; earlier activity is in the AMM (`fpmm_transaction`) tables,
-  which `pmad` does not load.
+  which `oddly` does not load.
 - Size: about 1.17 billion `OrderFilled` events, 127 GB of monthly parquet files.
 - Licence: [Creative Commons Attribution 4.0 (CC-BY-4.0)](https://creativecommons.org/licenses/by/4.0/),
-  attribution to Envio (envio.dev). `pmad` does not redistribute the data; it
+  attribution to Envio (envio.dev). `oddly` does not redistribute the data; it
   reads it from the Hub or from your local copy.
 - Not affiliated with or endorsed by Polymarket.
 
-`pmad` reads these files: `order_filled/year=YYYY/month=MM.parquet`,
+`oddly` reads these files: `order_filled/year=YYYY/month=MM.parquet`,
 `position.parquet` (token → market and outcome index), `market_data.parquet`
 (question, slug, outcome labels) and `condition.parquet` (on-chain payouts).
-How fills become trade rows is documented in `src/pmad/ingest/backfill.py`.
+How fills become trade rows is documented in `src/oddly/ingest/backfill.py`.
 
 Reading straight from `hf://` needs DuckDB's `httpfs` extension (downloaded from
 `extensions.duckdb.org` on first use). For large backfills, mirror the files you
@@ -235,5 +238,5 @@ The code is released under the [MIT licence](LICENSE).
   dataset is CC-BY-4.0 (see "Backfill dataset and licence" above), and the
   Polymarket APIs have their own terms of use.
 - The dashboard vendors [htmx](https://htmx.org) 2.0.11
-  (`src/pmad/ui/static/htmx.min.js`), licensed under the Zero-Clause BSD
+  (`src/oddly/ui/static/htmx.min.js`), licensed under the Zero-Clause BSD
   licence.
