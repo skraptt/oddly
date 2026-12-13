@@ -98,3 +98,77 @@ rules:
     require_complete_history: true
     history_start_month: "2022-11"
     score_weights: {significance: 1, lift: 1, size: 1}
+
+# Market outcome-risk score: how plausible it is that a small group knows or
+# decides the outcome early. Final alert score = rule score x this score.
+# Categories are tried in order against the question, slug and event slug
+# (case-insensitive regular expressions); the first match sets the score.
+# Gamma's category field is empty for most markets, so it is not used.
+# See docs/methodology.md for the reasoning and how to override a market.
+market_risk:
+  version: "1.0"
+  default_score: 0.5
+  categories:
+    - name: speaker_mentions
+      score: 0.9
+      description: What one person says or posts; they decide the outcome.
+      patterns:
+        - '\bsays?\b.*\b(during|this week|at the|in (his|her|the) )'
+        - '\bsays? "'
+        - '\bmention'
+        - '\b(tweet|tweets|post on x|truth social post)'
+    - name: personal_actions
+      score: 0.85
+      description: Whom a public figure meets, calls, endorses or sues; they decide.
+      patterns:
+        - '\b(talk to|speak to|speaks? with|meet with|meets? with|endorse|concede|insult|public (statement|appearance)|statement|applaud|shake hands|kiss|drop out|respond to|sue)\b'
+    - name: awards
+      score: 0.85
+      description: Decided by a jury or committee before it is announced.
+      patterns:
+        - '\b(oscars|academy awards?|grammys?|emmys?|golden globes?|nobel|ballon d.or|person of the year|best (picture|actor|actress|director|album|song)|award|awards|eurovision|miss universe)\b'
+    - name: appointments_and_departures
+      score: 0.9
+      description: Hiring, firing, nominations and resignations decided by a few people.
+      patterns:
+        - '\b(nominat(e|es|ed|ion)|appoint|confirmed as|resign|step(s)? down|out as|leave the|fired|cabinet|chief of staff|press secretary|next (ceo|ambassador|chair|director|head|pope|prime minister|president of)|conclave)\b'
+    - name: government_decisions
+      score: 0.7
+      description: Executive, court, central-bank and military decisions.
+      patterns:
+        - '\b(pardon|executive order|signs?|veto|tariffs?|sanctions?|ceasefire|invade|capture|deport|indicted|sentenced|verdict|ruling|supreme court|fed|fomc|rate cut|rate hike|interest rates?|emergency|strikes?|seize|recapture|enter|target|airspace|military|missile|nuclear test|diplomatic|agrees?|deal|bill|enacted|arrested|rescind|ban)\b'
+    - name: corporate_and_product
+      score: 0.85
+      description: Company announcements, launches, listings and deals.
+      patterns:
+        - '\b(announce|announces|announced|launch|launches|release|releases|released|unveil|listed on|list .* on|acquire|acquires|acquisition|merger|ipo|partnership|airdrop|delist|rebrand|ceo|earnings)\b'
+    - name: elections_and_primaries
+      score: 0.4
+      description: Decided by many voters; counts can leak, but rarely to a few.
+      patterns:
+        - '\b(election|elections|primary|nominee|mayoral|electoral|turnout|vote share|runoff|referendum)\b'
+        - '\bwin the .*\b(seat|seats|district)\b'
+    - name: sports
+      score: 0.15
+      description: Results of games and contests played in public.
+      patterns:
+        - '\b(vs\.?|nba|nfl|mlb|nhl|ufc|f1|formula 1|grand prix|premier league|champions league|uefa|fifa|atp|wta|pga|sprint race|by decision|knockout|world series|super bowl|olympics?|medal|touchdowns?|goals?|world cup|epl|eliminated|qualify|grand final|iem|esports|speedrun|fortnite|competition|poker|casino)\b'
+        - '\bwin the .*\b(game|match|race|series|cup|championship|title|open|bowl|tournament)\b'
+    - name: weather
+      score: 0.1
+      description: Natural events nobody controls.
+      patterns:
+        - '\b(temperature|°[fc]|rain|snow|hurricane|earthquake|megaquake|weather|heat ?wave|wildfire|fire|acres|contained)\b'
+    - name: online_views_and_rankings
+      score: 0.3
+      description: Public counters (views, searches, app and chart ranks); the platform sees them first.
+      patterns:
+        - '\b(views|next video|searched|app store|album sales|#1 (free|paid)|top (ai )?model|largest company)\b'
+    - name: prices_and_published_data
+      score: 0.15
+      description: Market prices, scheduled statistics, polls and charts.
+      patterns:
+        - '\b(cpi|inflation|gdp|unemployment|jobs report|nonfarm|payrolls|close (above|over|below|at)|settle|price of|net worth|market cap|s&p|nasdaq|dow|bitcoin|ethereum|btc|eth|approval rating|poll|box office|opening weekend|netflix|billboard|spotify|chart|rotten tomatoes|price)\b'
+  # Per-market overrides, by condition id or slug:
+  #   0xabc...: {score: 0.2, reason: "outcome set by a public draw"}
+  overrides: {}

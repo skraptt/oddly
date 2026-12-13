@@ -105,3 +105,36 @@ observed number of wins (the p-value) and flags wallets that clear
 - **Not independent.** Positions on related markets (the same event in
   several markets) win or lose together, which makes streaks likelier than
   the p-value assumes. Review the listed positions with that in mind.
+
+## Market outcome-risk score
+
+The same trade pattern means more in a market whose outcome a few people know
+or decide in advance (what a speaker will say, whom a president will meet,
+who gets appointed, what a company will announce, who wins an award) than in
+one decided in public (a game, the weather, a price, a scheduled statistic).
+Each alert's **final score = rule score × market outcome-risk score**; both
+are stored in the evidence, with the reason for the risk score.
+
+v1 is a keyword heuristic in the `market_risk` section of `config/rules.yaml`.
+Categories are tried in order against the question, slug and event slug, and
+the first match sets the score; unmatched markets get `default_score` (0.5).
+Gamma's category field is empty for most markets, so it is not used.
+
+| Category | Score | Examples |
+|---|---:|---|
+| speaker_mentions | 0.90 | "Will Trump say …", tweet counts |
+| awards | 0.85 | Oscars, Grammys, Eurovision |
+| appointments_and_departures | 0.90 | nominations, resignations, next pope |
+| personal_actions | 0.85 | meets with, endorses, sues |
+| government_decisions | 0.70 | pardons, executive orders, strikes, court rulings, Fed |
+| corporate_and_product | 0.85 | launches, listings, earnings beats |
+| elections_and_primaries | 0.40 | elections, primaries, turnout |
+| sports | 0.15 | games, races, tournaments, esports |
+| weather | 0.10 | temperature, storms, earthquakes, wildfires |
+| online_views_and_rankings | 0.30 | video views, app-store ranks |
+| prices_and_published_data | 0.15 | prices, CPI, polls, box office |
+
+On the 264 surprise markets of the backtest sample, 10% fell to the default.
+The patterns will misfire on some questions; every alert names the category,
+the field and the text that matched, and any market can be overridden by
+condition id or slug with a stated reason.

@@ -12,6 +12,7 @@ import duckdb
 from pmad import db
 from pmad.models import Alert
 from pmad.rules import LoadedRules, RunWindow
+from pmad.scoring.market_risk import assess_markets
 
 
 @dataclass
@@ -42,6 +43,15 @@ def run_rules(con: duckdb.DuckDBPyConnection, loaded: LoadedRules, window: RunWi
             a.evidence["config_hash"] = loaded.config_hash
         per_rule[rule.rule_id] = len(found)
         alerts.extend(found)
+
+    # Final score = anomaly score x market outcome-risk score.
+    if loaded.market_risk is not None and alerts:
+        risk = assess_markets(con, loaded.market_risk, [a.market_id for a in alerts])
+        for a in alerts:
+            r = risk[a.market_id]
+            a.evidence["anomaly_score"] = a.score
+            a.evidence["market_risk"] = r
+            a.score = round(a.score * r["score"], 4)
 
     db.insert_alerts(con, alerts)
     n_trades = con.execute("SELECT count(*) FROM trades").fetchone()[0]
