@@ -1,0 +1,111 @@
+"""Sampling frame for backtests: which resolved markets a backtest speaks for.
+
+The frame is every closed, resolved, binary market whose end date falls in a
+range, with at least `min_volume_shares` of volume, minus the market types the
+rules are not about (config/frame.yaml): sports games and recurring price
+markets (crypto "up or down", strike ladders), where nobody decides the
+outcome and the "deciding time" is just the clock. A seeded random sample of
+the frame is then screened by `find-surprises --from-file`, which splits it
+into a surprise stratum and the rest; their shares of the sample are their
+shares of the frame.
+
+Gamma's keyset listing does not apply the end-date filters reliably, so the
+range is also checked here, on each market's `endDate`.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import yaml
+from pydantic import BaseModel, ConfigDict
+
+from pmad.config import PROJECT_ROOT
+from pmad.ingest.normalize import market_from_gamma
+
+DEFAULT_FRAME = PROJECT_ROOT / "config" / "frame.yaml"
+
+
+class FrameConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    min_volume_shares: float = 20000
+    exclude_sports: bool = True
+    exclude_series_patterns: list[str] = []
+    exclude_question_patterns: list[str] = []
+
+
+def load_frame_config(path: Path | str = DEFAULT_FRAME) -> tuple[FrameConfig, str]:
+    text = Path(path).read_text()
+    return FrameConfig.model_validate(yaml.safe_load(text) or {}), text
+
+
+def _event(row: dict[str, Any]) -> dict[str, Any]:
+    events = row.get("events") or []
+    return events[0] if events else {}
+
+
+def exclusion_reason(row: dict[str, Any], cfg: FrameConfig) -> str | None:
+    """Why a market is outside the frame by type, or None."""
+    ev = _event(row)
+    if cfg.exclude_sports and (row.get("sportsMarketType") or row.get("gameStartTime") or ev.get("gameId")):
+        return "sports"
+    series = ev.get("seriesSlug") or ""
+    for pat in cfg.exclude_series_patterns:
+        if series and re.search(pat, series, re.I):
+            return "series"
+    text = f"{row.get('question') or ''} {row.get('slug') or ''}"
+    for pat in cfg.exclude_question_patterns:
+        if re.search(pat, text, re.I):
+            return "question"
+    return None
+
+
+@dataclass
+class Frame:
+    condition_ids: list[str] = field(default_factory=list)
+    counts: Counter = field(default_factory=Counter)
+
+
+def build_frame(rows: Iterable[dict[str, Any]], *, end_from: str, end_to: str, cfg: FrameConfig) -> Frame:
+    """Filter Gamma market rows into the frame. `end_to` is inclusive (YYYY-MM-DD)."""
+    frame = Frame()
+    seen: set[str] = set()
+    for row in rows:
+        frame.counts["listed"] += 1
+        end = (row.get("endDate") or "")[:10]
+        if not end or not end_from <= end <= end_to:
+            frame.counts["end date outside range"] += 1
+            continue
+        if (row.get("volumeNum") or 0) < cfg.min_volume_shares:
+            frame.counts["volume below minimum"] += 1
+            continue
+        market = market_from_gamma(row)
+        if market.winning_outcome_index is None or len(market.token_ids) != 2:
+            frame.counts["not a resolved binary market"] += 1
+            continue
+        reason = exclusion_reason(row, cfg)
+        if reason:
+            frame.counts[f"excluded: {reason}"] += 1
+            continue
+        if market.condition_id in seen:
+            frame.counts["duplicate"] += 1
+            continue
+        seen.add(market.condition_id)
+        frame.condition_ids.append(market.condition_id)
+    frame.counts["in frame"] = len(frame.condition_ids)
+    return frame
+
+
+def save_sample(path: Path | str, sample: list[str], meta: dict[str, Any]) -> None:
+    """Sample ids, one per line (for `find-surprises --from-file`), plus a JSON sidecar."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(f"{c}\n" for c in sample))
+    path.with_suffix(path.suffix + ".json").write_text(json.dumps(meta, indent=1))

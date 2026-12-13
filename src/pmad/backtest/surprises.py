@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import json
 import random
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta
 from typing import Any
@@ -113,12 +113,29 @@ def find_surprises(
 ) -> Iterator[tuple[dict[str, Any], Surprise | None]]:
     """Yield (gamma market row, Surprise or None) for each resolved binary
     market scanned, at most `max_scan` price-series requests."""
+    rows = (
+        row for row in gamma.iter_markets(closed=True, end_date_min=end_date_min, end_date_max=end_date_max)
+        if min_volume_shares is None or (row.get("volumeNum") or 0) >= min_volume_shares
+    )  # fmt: skip
+    yield from scan_markets(
+        rows, data_api, max_price=max_price, lookback_hours=lookback_hours, threshold=threshold, max_scan=max_scan
+    )
+
+
+def scan_markets(
+    rows: Iterable[dict[str, Any]],
+    data_api: DataApiClient,
+    *,
+    max_price: float,
+    lookback_hours: float,
+    threshold: float,
+    max_scan: int | None = None,
+) -> Iterator[tuple[dict[str, Any], Surprise | None]]:
+    """Screen the given Gamma market rows; non-binary or unresolved rows are skipped."""
     scanned = 0
-    for row in gamma.iter_markets(closed=True, end_date_min=end_date_min, end_date_max=end_date_max):
-        if scanned >= max_scan:
+    for row in rows:
+        if max_scan is not None and scanned >= max_scan:
             return
-        if min_volume_shares is not None and (row.get("volumeNum") or 0) < min_volume_shares:
-            continue
         market = market_from_gamma(row)
         if market.winning_outcome_index is None or len(market.token_ids) != 2:
             continue

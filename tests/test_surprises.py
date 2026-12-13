@@ -155,3 +155,16 @@ def test_control_sample_is_reproducible_and_order_free(tmp_path):
     save_controls(out, a, seed=7, scanned=60, surprises=10)
     assert out.read_text().split() == a
     assert json.loads((tmp_path / "controls.txt.json").read_text())["non_surprises"] == 50
+
+
+def test_scan_markets_takes_given_rows(fake):
+    from pmad.backtest.surprises import scan_markets
+
+    gamma, data_api, seen = fake
+    rows = [
+        _gamma_market("0x" + "1" * 64, "Upset?", ["1", "0"], ["11", "12"]),
+        _gamma_market("0x" + "3" * 64, "Open?", ["0.4", "0.6"], ["31", "32"]),  # unresolved: skipped
+    ]
+    out = list(scan_markets(rows, data_api, max_price=0.2, lookback_hours=48, threshold=0.9))
+    assert len(out) == 1 and out[0][1].question == "Upset?"
+    assert "/markets/keyset" not in seen

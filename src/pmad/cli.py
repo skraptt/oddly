@@ -64,8 +64,9 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--condition", action="append", dest="conditions", help="limit to these markets")
 
     fs = sub.add_parser("find-surprises", help="list resolved markets whose winner was a long shot just before the outcome became known")
-    fs.add_argument("--end-from", required=True, help="market end date from, YYYY-MM-DD")
-    fs.add_argument("--end-to", required=True, help="market end date to, YYYY-MM-DD")
+    fs.add_argument("--end-from", default=None, help="market end date from, YYYY-MM-DD")
+    fs.add_argument("--end-to", default=None, help="market end date to, YYYY-MM-DD")
+    fs.add_argument("--from-file", default=None, help="screen exactly these condition ids (e.g. from build-frame)")
     fs.add_argument("--min-volume-shares", type=float, default=None, help="Gamma volume is in shares, not USDC")
     fs.add_argument("--max-scan", type=int, default=200, help="at most this many price-series requests")
     fs.add_argument("--max-price", type=float, default=None, help="default: rule 2 max_entry_price")
@@ -84,6 +85,14 @@ def main(argv: list[str] | None = None) -> None:
     bt.add_argument("--condition", action="append", dest="conditions", help="limit to these markets")
     bt.add_argument("--out", default=None, help="report directory (default data/reports/<run_id>)")
     bt.add_argument("--top", type=int, default=20, help="rows in the top markets/wallets tables")
+
+    bf = sub.add_parser("build-frame", help="list the markets a backtest speaks for and draw a seeded sample")
+    bf.add_argument("--end-from", required=True, help="market end date from, YYYY-MM-DD")
+    bf.add_argument("--end-to", required=True, help="market end date to, YYYY-MM-DD (inclusive)")
+    bf.add_argument("--frame-config", default=None, help="frame.yaml (default config/frame.yaml)")
+    bf.add_argument("--sample", type=int, required=True, help="sample size")
+    bf.add_argument("--seed", type=int, default=0)
+    bf.add_argument("--save", required=True, help="write the sampled ids here (+ .json with frame counts)")
 
     cs = sub.add_parser(
         "compare-strata",
@@ -130,7 +139,12 @@ def main(argv: list[str] | None = None) -> None:
         ))  # fmt: skip
         data_api = DataApiClient(data_http, cfg.data_api.page_size)
         if args.cmd == "find-surprises":
+            if not args.from_file and not (args.end_from and args.end_to):
+                p.error("find-surprises needs --from-file or both --end-from and --end-to")
             _find_surprises(args, cfg, cache, data_api, stack)
+            return
+        if args.cmd == "build-frame":
+            _build_frame(args, cfg, cache, stack)
             return
         if args.cmd == "ingest-market":
             if args.from_file:
@@ -177,7 +191,7 @@ def main(argv: list[str] | None = None) -> None:
 
 
 def _find_surprises(args, cfg, cache, data_api, stack) -> None:
-    from pmad.backtest.surprises import find_surprises, sample_controls, save_controls, save_surprises
+    from pmad.backtest.surprises import find_surprises, sample_controls, save_controls, save_surprises, scan_markets
     from pmad.rules import load_rules
 
     r2 = next(r for r in load_rules(only=["pre_resolution_concentration"]).rules)
@@ -191,11 +205,23 @@ def _find_surprises(args, cfg, cache, data_api, stack) -> None:
     gamma = GammaClient(gamma_http, cfg.gamma_api.page_size, cfg.gamma_api.condition_ids_per_request)
     print(f"winner < {max_price} within {lookback:g}h before it first held >= {threshold} until resolution")
     scanned, found, others = 0, [], []
-    for row, s in find_surprises(
-        gamma, data_api, end_date_min=args.end_from, end_date_max=args.end_to,
-        max_price=max_price, lookback_hours=lookback, threshold=threshold,
-        min_volume_shares=args.min_volume_shares, max_scan=args.max_scan,
-    ):  # fmt: skip
+    if args.from_file:
+        ids = [ln.strip().lower() for ln in Path(args.from_file).read_text().splitlines() if ln.strip()]
+        by_id = {r["conditionId"].lower(): r for r in gamma.markets_by_condition(ids)}
+        missing = [c for c in ids if c not in by_id]
+        if missing:
+            print(f"note: {len(missing)} ids not returned by Gamma")
+        results = scan_markets(
+            [by_id[c] for c in ids if c in by_id], data_api,
+            max_price=max_price, lookback_hours=lookback, threshold=threshold,
+        )  # fmt: skip
+    else:
+        results = find_surprises(
+            gamma, data_api, end_date_min=args.end_from, end_date_max=args.end_to,
+            max_price=max_price, lookback_hours=lookback, threshold=threshold,
+            min_volume_shares=args.min_volume_shares, max_scan=args.max_scan,
+        )  # fmt: skip
+    for row, s in results:
         scanned += 1
         if s is None:
             others.append(row["conditionId"].lower())
@@ -211,6 +237,30 @@ def _find_surprises(args, cfg, cache, data_api, stack) -> None:
         controls = sample_controls(others, args.controls, args.seed)
         save_controls(args.save_controls, controls, seed=args.seed, scanned=scanned, surprises=len(found))
         print(f"{len(controls)} control markets (seed {args.seed}) saved to {args.save_controls} (+ .json)")
+
+
+def _build_frame(args, cfg, cache, stack) -> None:
+    from pmad.backtest.frame import build_frame, load_frame_config, save_sample
+    from pmad.backtest.surprises import sample_controls
+
+    frame_cfg, frame_yaml = load_frame_config(args.frame_config) if args.frame_config else load_frame_config()
+    gamma_http = stack.enter_context(CachedJsonClient(
+        cfg.gamma_api.base_url, cache,
+        min_interval_seconds=cfg.gamma_api.min_interval_seconds, max_retries=cfg.gamma_api.max_retries,
+    ))  # fmt: skip
+    gamma = GammaClient(gamma_http, cfg.gamma_api.page_size, cfg.gamma_api.condition_ids_per_request)
+    rows = gamma.iter_markets(closed=True, end_date_min=args.end_from, end_date_max=args.end_to)
+    frame = build_frame(rows, end_from=args.end_from, end_to=args.end_to, cfg=frame_cfg)
+    sample = sample_controls(frame.condition_ids, args.sample, args.seed)
+    save_sample(args.save, sample, {
+        "end_from": args.end_from, "end_to": args.end_to, "seed": args.seed,
+        "frame_size": len(frame.condition_ids), "sampled": len(sample),
+        "counts": dict(frame.counts), "frame_config": frame_yaml,
+    })  # fmt: skip
+    for k, v in frame.counts.most_common():
+        print(f"{k}: {v:,}")
+    print(f"{len(sample)} of {len(frame.condition_ids):,} sampled (seed {args.seed}); saved to {args.save} (+ .json)")
+    print(f"HTTP requests sent: {gamma_http.requests_sent} (gamma)")
 
 
 def _backtest(con, args) -> None:
