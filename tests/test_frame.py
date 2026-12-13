@@ -56,3 +56,17 @@ def test_sample_is_seeded():
 def test_repo_frame_config_loads():
     cfg, text = load_frame_config()
     assert cfg.exclude_sports and cfg.exclude_series_patterns and "min_volume_shares" in text
+
+
+def test_listing_stops_once_rows_are_created_past_the_range():
+    def rows():
+        yield row(1, createdAt="2025-04-01")
+        yield row(2, createdAt="2025-06-02", end="2025-06-09T00:00:00Z")  # created after the range...
+        yield row(3, createdAt="2025-05-20")                      # ...but the run is broken: keep going
+        for n in range(10, 13):
+            yield row(n, createdAt="2025-06-03", end="2025-06-10T00:00:00Z")
+        raise AssertionError("listing should have stopped")
+
+    f = build_frame(rows(), end_from="2025-05-01", end_to="2025-05-31", cfg=CFG, stop_after_created_past=3)
+    assert f.condition_ids == [row(1)["conditionId"], row(3)["conditionId"]]
+    assert f.counts["stopped: listing past the range"] == 1

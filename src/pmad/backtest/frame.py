@@ -10,7 +10,10 @@ into a surprise stratum and the rest; their shares of the sample are their
 shares of the frame.
 
 Gamma's keyset listing does not apply the end-date filters reliably, so the
-range is also checked here, on each market's `endDate`.
+range is also checked here, on each market's `endDate`. The listing runs in id
+order, which follows creation time, and a market created after the range
+cannot end inside it: once `stop_after_created_past` rows in a row were all
+created after `end_to`, the listing is stopped instead of read to the end.
 """
 
 from __future__ import annotations
@@ -73,12 +76,25 @@ class Frame:
     counts: Counter = field(default_factory=Counter)
 
 
-def build_frame(rows: Iterable[dict[str, Any]], *, end_from: str, end_to: str, cfg: FrameConfig) -> Frame:
+def build_frame(
+    rows: Iterable[dict[str, Any]],
+    *,
+    end_from: str,
+    end_to: str,
+    cfg: FrameConfig,
+    stop_after_created_past: int | None = 1000,
+) -> Frame:
     """Filter Gamma market rows into the frame. `end_to` is inclusive (YYYY-MM-DD)."""
     frame = Frame()
     seen: set[str] = set()
+    created_past = 0
     for row in rows:
         frame.counts["listed"] += 1
+        created = (row.get("createdAt") or "")[:10]
+        created_past = created_past + 1 if created > end_to else 0
+        if stop_after_created_past and created_past >= stop_after_created_past:
+            frame.counts["stopped: listing past the range"] = 1
+            break
         end = (row.get("endDate") or "")[:10]
         if not end or not end_from <= end <= end_to:
             frame.counts["end date outside range"] += 1
