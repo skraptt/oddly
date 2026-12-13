@@ -21,7 +21,7 @@
   th { font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
   td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
   code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; overflow-wrap:anywhere; }
-  .mono a, td.mono { white-space:nowrap; }
+  .mono a, .nw { white-space:nowrap; }
   details > summary { cursor:pointer; }
   form.filters { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:12px; }
   form.filters label { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:2px; }
@@ -70,11 +70,11 @@
 <div class="card"><h2>Alerts on this market (3)</h2>
   <table><thead><tr><th class="num">Score</th><th>Rule</th><th>Wallets</th><th>Summary</th></tr></thead><tbody>
   <tr><td class="num"><a href="../alerts/d5d5569e999708cbe12f.html">0.283</a></td><td><span class="pill">coordinated_wallets</span></td>
-    <td class="mono">w-abaf8be8<br>w-c498caf9<br></td><td class="muted">2 wallets bought the same outcome within 60s of each other in 3 market(s); the closest pair did so in 3 markets, 60% of the loaded markets the more active of the two bought in (median gap 36s, 12,467 USDC in these…</td></tr>
-  <tr><td class="num"><a href="../alerts/bec2f906002b0580b278.html">0.245</a></td><td><span class="pill">pre_resolution_concentration</span></td>
-    <td class="mono">w-ad6855cc<br></td><td class="muted">Bought 651 USDC of &#39;Yes&#39; at an average 0.093 (implied 9.3%) between 8.2h and 8.2h before the deciding time (price: winner traded &gt;= 0.9 from here until resolution); that outcome won (payout 7,000 USDC). The wallet also…</td></tr>
-  <tr><td class="num"><a href="../alerts/39a748665dc269b5d4da.html">0.230</a></td><td><span class="pill">pre_resolution_concentration</span></td>
-    <td class="mono">w-ab5467fa<br></td><td class="muted">Bought 961 USDC of &#39;Yes&#39; at an average 0.117 (implied 11.7%) between 47.9h and 47.4h before the deciding time (price: winner traded &gt;= 0.9 from here until resolution); that outcome won (payout 8,205 USDC). The wallet…</td></tr>
+    <td class="mono"><span class="nw">w-abaf8be8</span><br><span class="nw">w-c498caf9</span><br></td><td class="muted">2 wallets bought the same outcome within 60s of each other in 3 market(s); the closest pair did so in 3 markets, 60% of the loaded markets the more active of the two bought in (median gap 36s, 12,467 USDC in these…</td></tr>
+  <tr><td class="num"><a href="../alerts/22a4ba5a81f510a07f43.html">0.231</a></td><td><span class="pill">pre_resolution_concentration</span></td>
+    <td class="mono"><span class="nw">w-ad6855cc</span><br></td><td class="muted">Bought 651 USDC of &#39;Yes&#39; at an average 0.093 (implied 9.3%) between 8.2h and 8.2h before the deciding time (price: winner traded &gt;= 0.9 from here until resolution); that outcome won (payout 7,000 USDC). The wallet also…</td></tr>
+  <tr><td class="num"><a href="../alerts/2a8691b449539b0de57c.html">0.219</a></td><td><span class="pill">pre_resolution_concentration</span></td>
+    <td class="mono"><span class="nw">w-ab5467fa</span><br></td><td class="muted">Bought 961 USDC of &#39;Yes&#39; at an average 0.117 (implied 11.7%) between 47.9h and 47.4h before the deciding time (price: winner traded &gt;= 0.9 from here until resolution); that outcome won (payout 8,205 USDC). The wallet…</td></tr>
   
   </tbody></table></div>
 <div class="card"><h2>Largest buyers (stored trades)</h2>
