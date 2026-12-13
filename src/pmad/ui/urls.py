@@ -23,6 +23,11 @@ def install(env, *, static: bool, exported_markets: set[str] | None = None) -> N
         return f"{root(ctx)}index.html" if static else "/"
 
     @pass_context
+    def url_alerts(ctx) -> str:
+        """The alert list (the static export has a landing page as its home)."""
+        return f"{root(ctx)}alerts.html" if static else "/"
+
+    @pass_context
     def url_alert(ctx, alert_id: str) -> str:
         return f"{root(ctx)}alerts/{alert_id}{ext}"
 
@@ -36,7 +41,7 @@ def install(env, *, static: bool, exported_markets: set[str] | None = None) -> N
     @pass_context
     def url_wallet(ctx, wallet: str, run_id: str | None = None) -> str:
         if static:
-            return f"{root(ctx)}index.html?wallet={quote(wallet)}"
+            return f"{root(ctx)}alerts.html?wallet={quote(wallet)}"
         return f"/alerts?wallet={quote(wallet)}&run_id={quote(run_id or '')}"
 
     @pass_context
@@ -44,6 +49,6 @@ def install(env, *, static: bool, exported_markets: set[str] | None = None) -> N
         return f"{root(ctx)}static/{path}"
 
     env.globals.update(
-        url_home=url_home, url_alert=url_alert, url_market=url_market, url_wallet=url_wallet,
+        url_home=url_home, url_alerts=url_alerts, url_alert=url_alert, url_market=url_market, url_wallet=url_wallet,
         url_static=url_static, STATIC=static,
     )  # fmt: skip

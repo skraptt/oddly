@@ -132,7 +132,8 @@ def main(argv: list[str] | None = None) -> None:
     ex.add_argument("--salt", default="pmad-demo", help="salt for the wallet pseudonyms")
     ex.add_argument("--rules", default=None, help="rules.yaml for the market risk score")
     ex.add_argument("--link", action="append", default=[], metavar="TEXT=URL", help="header link; repeatable")
-    ex.add_argument("--intro", default="", help="intro paragraph on the index page")
+    ex.add_argument("--intro", default="", help="intro paragraph on the alert list")
+    ex.add_argument("--story", default=None, help="landing-page story file (e.g. docs/demo/story.yaml)")
 
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING)
@@ -152,8 +153,9 @@ def main(argv: list[str] | None = None) -> None:
         res = export_site(
             sources, Path(args.out), top=args.top, mask=not args.no_mask, salt=args.salt,
             rules_path=args.rules, links=dict(pair(v, "--link") for v in args.link), intro=args.intro,
+            story_path=args.story,
         )  # fmt: skip
-        print(f"wrote {res['alerts']} alert pages and {res['markets']} market pages to {args.out}")
+        print(f"wrote {res['alerts']} alert pages, {res['markets']} market pages and {res['cards']} cards to {args.out}")
         return
     if args.cmd == "serve":  # read-only: opens the DB without the schema/write connection
         import uvicorn

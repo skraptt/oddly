@@ -98,3 +98,43 @@ def price_chart(
         )
     parts.append("</svg>")
     return "".join(parts)
+
+
+def sparkline(
+    series: list[tuple[datetime, float]],
+    *,
+    markers: list[tuple[datetime, float]] = (),
+    vline: datetime | None = None,
+    label: str = "",
+    width: int = 320,
+    height: int = 96,
+) -> str:
+    """A small, axis-free price line on a fixed 0..1 scale (so a move from 5¢
+    to 100¢ reads as one), with dots for the flagged trades. Styling comes
+    from the page's CSS (.spark-*)."""
+    pts = downsample(series, 150)
+    times = [t for t, _ in pts] + [t for t, _ in markers] + ([vline] if vline else [])
+    if not times:
+        return ""
+    pad = 6
+    t0, t1 = min(times), max(times)
+    span = (t1 - t0).total_seconds() or 1.0
+    w, h = width - 2 * pad, height - 2 * pad
+
+    def x(t: datetime) -> float:
+        return pad + (t - t0).total_seconds() / span * w
+
+    def y(p: float) -> float:
+        return pad + (1 - max(0.0, min(1.0, p))) * h
+
+    out = [f'<svg class="spark" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(label)}">']
+    out.append(f'<line class="spark-top" x1="{pad}" x2="{width - pad}" y1="{y(1):.1f}" y2="{y(1):.1f}"/>')
+    if pts:
+        line = " ".join(f"{x(t):.1f},{y(p):.1f}" for t, p in pts)
+        out.append(f'<polyline class="spark-line" points="{line}"/>')
+    if vline:
+        out.append(f'<line class="spark-vline" x1="{x(vline):.1f}" x2="{x(vline):.1f}" y1="{pad}" y2="{height - pad}"/>')
+    for t, p in markers:
+        out.append(f'<circle class="spark-dot" cx="{x(t):.1f}" cy="{y(p):.1f}" r="4.5"/>')
+    out.append("</svg>")
+    return "".join(out)

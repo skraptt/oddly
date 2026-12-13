@@ -117,8 +117,14 @@ pseudonyms unless `--no-mask` is given:
 
 ```bash
 uv run pmad export-site --sample surprise=data/surprise.duckdb \
-  --sample control=data/control.duckdb --out site --top 150
+  --sample control=data/control.duckdb --out site --top 150 \
+  --story docs/demo/story.yaml
 ```
+
+The site opens on a visual landing page: headline numbers and findings from
+the story file, and swipeable cards for the most striking alerts (one per
+market, with a sparkline of the price around the flagged trades). The full,
+filterable list is `alerts.html`.
 
 ## Rules
 

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ story.title or "Polymarket Anomaly Detector" }}</title>
+<meta name="description" content="{{ story.subhead or 'Flagged Polymarket activity, explained.' }}">
+<meta property="og:title" content="{{ story.headline or 'Polymarket Anomaly Detector' }}">
+<meta property="og:description" content="{{ story.subhead or '' }}">
+<style>
+  :root { --bg:#0f1012; --card:#191a1d; --line:#2a2c31; --fg:#efefef; --muted:#9c9c9c;
+          --accent:#338ced; --dot:#e76624; --good:#0aac23; --warn:#f1d7b6; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color:inherit; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  nav { display:flex; flex-wrap:wrap; gap:6px 20px; align-items:center; padding:18px 0; font-size:14px; }
+  nav a { white-space:nowrap; }
+  nav .brand { font-weight:700; text-decoration:none; margin-right:auto; }
+  nav a:not(.brand) { color:var(--muted); text-decoration:none; } nav a:hover { color:var(--fg); }
+  .hero { padding:56px 0 32px; }
+  .hero h1 { font-size:clamp(40px, 8vw, 84px); line-height:1.02; letter-spacing:-.03em; margin:0 0 20px; max-width:14ch; }
+  .hero p { font-size:clamp(18px, 2.4vw, 22px); color:var(--muted); max-width:44ch; margin:0 0 28px; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:999px; font-weight:600; text-decoration:none; margin:0 8px 8px 0; }
+  .btn.primary { background:var(--fg); color:var(--bg); } .btn.ghost { border:1px solid var(--line); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(200px, 42vw), 1fr)); gap:10px; margin:24px 0 56px; }
+  .stat { background:var(--card); border-radius:16px; padding:20px; }
+  .stat b { display:block; font-size:clamp(32px, 5vw, 44px); letter-spacing:-.02em; line-height:1.1; }
+  .stat span { color:var(--muted); font-size:14px; }
+  h2 { font-size:clamp(26px, 4vw, 36px); letter-spacing:-.02em; margin:0 0 6px; }
+  .lede { color:var(--muted); margin:0 0 20px; }
+  .railhead { display:flex; justify-content:space-between; align-items:end; gap:12px; }
+  .arrows { display:flex; gap:8px; margin-bottom:14px; }
+  .arrows button { width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--fg); font-size:18px; cursor:pointer; }
+  .arrows button:hover { border-color:#4a4d55; }
+  .rail { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 20px 18px;
+          margin:0 -20px; scrollbar-width:thin; }
+  .card { flex:0 0 min(84vw, 330px); scroll-snap-align:start; background:var(--card); border:1px solid var(--line);
+          border-radius:20px; padding:18px; display:flex; flex-direction:column; gap:10px; text-decoration:none; }
+  .card:hover { border-color:#4a4d55; }
+  .chip { align-self:flex-start; font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 10px; }
+  .q { font-weight:600; line-height:1.3; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; min-height:3.9em; }
+  .big { font-size:30px; font-weight:700; letter-spacing:-.02em; line-height:1.1; }
+  .big small { font-size:15px; font-weight:500; color:var(--muted); letter-spacing:0; }
+  .won { color:var(--good); }
+  .facts { display:flex; gap:16px; font-size:13px; color:var(--muted); flex-wrap:wrap; }
+  .facts b { color:var(--fg); font-size:15px; display:block; }
+  .more { margin-top:auto; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; }
+  .more span:last-child { color:var(--fg); }
+  svg.spark { width:100%; height:auto; display:block; }
+  .spark-top { stroke:var(--line); stroke-dasharray:3 4; }
+  .spark-line { fill:none; stroke:var(--accent); stroke-width:2; stroke-linejoin:round; }
+  .spark-vline { stroke:var(--muted); stroke-dasharray:3 3; }
+  .spark-dot { fill:var(--dot); stroke:var(--card); stroke-width:2; }
+  .legend { font-size:13px; color:var(--muted); display:flex; gap:16px; flex-wrap:wrap; margin:-8px 0 14px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--dot); margin-right:6px; vertical-align:-1px; }
+  .legend i.line { width:16px; height:2px; border-radius:1px; background:var(--accent); vertical-align:3px; }
+  .legend i.dash { width:0; height:12px; border-left:1.5px dashed var(--muted); border-radius:0; background:none; vertical-align:-2px; }
+  section { margin:0 0 64px; }
+  .findings { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; }
+  .finding { background:var(--card); border-radius:16px; padding:20px; }
+  .finding b { font-size:34px; letter-spacing:-.02em; display:block; line-height:1.1; margin-bottom:8px; }
+  .finding h3 { margin:0 0 6px; font-size:17px; } .finding p { margin:0; color:var(--muted); font-size:15px; }
+  figure { margin:16px 0 0; } figure img { width:100%; border-radius:16px; background:#fff; display:block; }
+  figcaption { color:var(--muted); font-size:13px; margin-top:8px; }
+  .note { border:1px solid #5a4630; background:#1f1912; color:var(--warn); border-radius:14px; padding:14px 16px; font-size:14px; }
+  @media (max-width:600px) {
+    nav .brand { flex-basis:100%; }
+    .hero { padding:24px 0 8px; }
+    .stat { padding:14px; } .stat span { font-size:13px; }
+    section { margin-bottom:48px; }
+    .arrows { display:none; } .legend { font-size:12px; gap:4px 12px; }
+  }
+  footer { color:var(--muted); font-size:13px; padding:24px 0 48px; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="{{ url_home() }}">Polymarket Anomaly Detector</a>
+  <a href="{{ url_alerts() }}">All {{ n_alerts }} alerts</a>
+  {% for name, href in links.items() %}<a href="{{ href }}">{{ name }}</a>{% endfor %}
+</nav>
+
+<header class="hero">
+  <h1>{{ story.headline or "Flagged Polymarket activity, explained." }}</h1>
+  {% if story.subhead %}<p>{{ story.subhead }}</p>{% endif %}
+  <a class="btn primary" href="#cards">See flagged trades</a>
+  <a class="btn ghost" href="#findings">What the data says</a>
+</header>
+
+{% if story.stats %}<div class="stats">
+  {% for s in story.stats %}<div class="stat"><b>{{ s.value }}</b><span>{{ s.label }}</span></div>{% endfor %}
+</div>{% endif %}
+
+<section id="cards">
+  <h2>{{ story.cards_title or "Flagged for review" }}</h2>
+  <p class="lede">{{ story.cards_lede or "The highest-scoring alerts, one per market. Tap a card to see every trade, threshold and score factor." }}</p>
+  <div class="railhead"><div class="legend"><span><i class="line"></i>price of the outcome bought</span><span><i></i>the flagged trades</span>
+    <span><i class="dash"></i>outcome became clear</span><span>top line = 100¢</span></div>
+    <div class="arrows"><button type="button" aria-label="Previous cards" data-dir="-1">←</button><button type="button" aria-label="Next cards" data-dir="1">→</button></div></div>
+  <div class="rail">
+  {% for c in cards %}
+    <a class="card" href="{{ url_alert(c.alert_id) }}">
+      <span class="chip">{{ (c.risk_category or "other") | replace("_", " ") }}</span>
+      <div class="q">{{ c.question }}</div>
+      {% if c.rule_id == "pre_resolution_concentration" %}
+        <div class="big">{{ c.outcome }} at {{ c.cents }}¢ <small>→</small> {% if c.won %}<span class="won">won ✓</span>{% else %}lost{% endif %}</div>
+        {{ c.spark | safe }}
+        <div class="facts"><span><b>{{ c.usdc | compact }}</b>USDC in</span><span><b>{{ c.payout | compact }}</b>paid out</span>
+          <span><b>{{ c.hours | hours }}</b>before it was clear</span></div>
+      {% else %}
+        <div class="big">{{ c.n_wallets }} wallets <small>moving together</small></div>
+        {{ c.spark | safe }}
+        <div class="facts"><span><b>{{ c.shared_markets }}</b>markets in sync</span><span><b>{% if (c.gap or 0) < 1 %}&lt;1s{% else %}{{ "%.0f"|format(c.gap) }}s{% endif %}</b>median gap</span>
+          <span><b>{{ c.usdc | compact }}</b>USDC</span></div>
+      {% endif %}
+      <div class="more"><span>score {{ "%.2f"|format(c.score) }} · needs review</span><span>Why flagged →</span></div>
+    </a>
+  {% endfor %}
+  </div>
+  <p class="note">A flag is a pattern that needs human review, not proof of anything. Luck, reading public news fast and hedging
+    elsewhere all look the same.{% if masked %} Wallets are shown as pseudonyms (w-…); the tool never tries to find out who is behind them.{% endif %}</p>
+</section>
+
+{% if story.findings %}<section id="findings">
+  <h2>{{ story.findings_title or "What the data says" }}</h2>
+  {% if story.findings_lede %}<p class="lede">{{ story.findings_lede }}</p>{% endif %}
+  <div class="findings">
+  {% for f in story.findings %}<div class="finding"><b>{{ f.big }}</b><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>{% endfor %}
+  </div>
+  {% if story.chart and story.chart.href %}<figure><img src="{{ story.chart.href }}" alt="{{ story.chart.alt }}" loading="lazy">
+    {% if story.chart.caption %}<figcaption>{{ story.chart.caption }}</figcaption>{% endif %}</figure>{% endif %}
+</section>{% endif %}
+
+<footer>
+  {{ story.footer or "" }}
+  <p>{{ DISCLAIMER }}</p>
+  <p><a href="{{ url_alerts() }}">All alerts</a>{% for name, href in links.items() %} · <a href="{{ href }}">{{ name }}</a>{% endfor %}</p>
+</footer>
+</div>
+<script>
+  const rail = document.querySelector(".rail");
+  document.querySelectorAll(".arrows button").forEach(b => b.addEventListener("click", () =>
+    rail.scrollBy({ left: b.dataset.dir * (rail.querySelector(".card").offsetWidth + 14), behavior: "smooth" })));
+</script>
+</body>
+</html>

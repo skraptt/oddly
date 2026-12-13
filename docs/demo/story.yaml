@@ -1,0 +1,35 @@
+# Landing page of the static demo: `pmad export-site --story docs/demo/story.yaml`.
+# Numbers come from the stratified backtest in docs/methodology.md (rules config
+# 311b345971c4ceb8); update them together with that document.
+title: Did someone know? · Polymarket Anomaly Detector
+headline: Did someone know the outcome?
+subhead: >-
+  Some Polymarket trades look like it. I tested 3.8 million trades to see which
+  of those signals actually hold up, and built an open tool that flags the rest
+  for review.
+stats:
+  - {value: "3.8M", label: "trades analysed"}
+  - {value: "6,000", label: "markets sampled, out of 34k"}
+  - {value: "12.3%", label: "late long shots that won (12.1% expected)"}
+  - {value: "0.27×", label: "last-hour long shots win vs what their price says"}
+findings_title: What the data says
+findings_lede: >-
+  Lift = how often a group wins compared with what its prices implied. 1× means
+  priced exactly right.
+findings:
+  - big: "12× → 0.8×"
+    title: Big bets weren't a tell
+    text: Positions over 10k USDC looked 12× better than priced. With five times more data, they lost like everyone else.
+  - big: "0.27×"
+    title: Last-minute long shots lose
+    text: Underdogs bought in the final hour before the outcome was clear win about a quarter as often as priced.
+  - big: "7 → 0"
+    title: Hot streaks were an illusion
+    text: Seven wallets with "impossible" win streaks looked ordinary once their full trading histories were loaded.
+  - big: "1.01×"
+    title: In sync ≠ in the know
+    text: Wallets that trade together within seconds exist. They win exactly as often as their prices say.
+chart:
+  src: ../img/lift.png
+  alt: Lift by feature with 300 and with 1,500 control markets, with 90% intervals
+  caption: Hollow = small sample (300 control markets), filled = 1,500 control markets with a 90% interval. Log scale.

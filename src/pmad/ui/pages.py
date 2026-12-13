@@ -47,8 +47,29 @@ def pretty(v: Any) -> str:
     return json.dumps(v, indent=2, default=str, ensure_ascii=False)
 
 
+def compact(v: Any) -> str:
+    """12,345 -> 12.3k, 1,234,567 -> 1.2M."""
+    if v is None:
+        return ""
+    v = float(v)
+    for div, suffix in ((1e6, "M"), (1e3, "k")):
+        if abs(v) >= div:
+            return f"{v / div:.1f}".rstrip("0").rstrip(".") + suffix
+    return f"{v:,.0f}"
+
+
+def hours(v: Any) -> str:
+    """Hours as a short duration: 45 min, 3.4 h, 2.1 days."""
+    if v is None:
+        return ""
+    v = float(v)
+    if v < 1:
+        return f"{max(1, round(v * 60))} min"
+    return f"{v:.1f} h" if v < 48 else f"{v / 24:.1f} days"
+
+
 def setup_env(env: Environment, *, static: bool, exported_markets: set[str] | None = None) -> Environment:
-    env.filters.update(short=short, usd=usd, pct=pct, dt=dt, pretty=pretty)
+    env.filters.update(short=short, usd=usd, pct=pct, dt=dt, pretty=pretty, compact=compact, hours=hours)
     env.globals["DISCLAIMER"] = DISCLAIMER
     install_urls(env, static=static, exported_markets=exported_markets)
     return env

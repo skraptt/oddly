@@ -2,7 +2,7 @@
 {% block title %}Alert {{ a.alert_id }}{% endblock %}
 {% block content %}
 {% from "_macros.html" import mlink with context %}
-<p><a href="{{ url_home() }}">← all alerts</a></p>
+<p><a href="{{ url_alerts() }}">← all alerts</a></p>
 <div class="notice">{{ DISCLAIMER }}</div>
 <div class="card">
   <div style="display:flex; gap:32px; align-items:baseline; flex-wrap:wrap">

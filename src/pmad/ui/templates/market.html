@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ m.question or m.condition_id }}{% endblock %}
 {% block content %}
-<p><a href="{{ url_home() }}">← all alerts</a></p>
+<p><a href="{{ url_alerts() }}">← all alerts</a></p>
 <div class="card">
   <h2 style="font-size:18px">{{ m.question or m.condition_id }}</h2>
   <p class="muted mono">{{ m.condition_id }}{% if m.slug %} · {{ m.slug }}{% endif %}</p>
