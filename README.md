@@ -9,9 +9,10 @@ A flag is not a finding of wrongdoing. Plenty of flagged activity has an innocen
 explanation (luck, public information read quickly, hedging elsewhere). Wallets
 stay pseudonymous addresses: the tool does not try to link them to people.
 
-**Status:** milestone 2 of 5. Ingestion, rules 1 and 2, and the backtest
-runner are in place. Rules 3 and 4, the market outcome-risk score and the
-dashboard are not built yet.
+**Status:** milestone 3 of 5. Ingestion, all four rules, the market
+outcome-risk score and the backtest tools are in place. The dashboard is not
+built yet. How the thresholds were chosen, and what the backtests found, is in
+[`docs/methodology.md`](docs/methodology.md).
 
 ## Quick start
 
@@ -26,8 +27,9 @@ uv run pytest
 # Market metadata (Gamma) + resolution time + all taker-side trades (Data API)
 uv run pmad ingest-market 0x<condition_id>
 
-# A wallet's full trade history (needed for "first seen" and breadth)
-uv run pmad ingest-wallet 0x<wallet>
+# A wallet's full trade history (needed for "first seen" and breadth); with
+# --with-markets also the metadata of every market it traded (rule 3 needs it)
+uv run pmad ingest-wallet 0x<wallet> --with-markets
 
 # Historical fills from the Envio dataset (whole months between the two dates)
 uv run pmad backfill --from 2024-10-01 --to 2024-11-30
@@ -76,12 +78,18 @@ factors and each trade involved.
 | Rule | Flags | Status |
 |---|---|---|
 | `fresh_wallet_single_market` | a wallet's first trade was days before a large position, it trades only one or two markets, and the position is many times the market's median trade | done |
-| `pre_resolution_concentration` | large buys of a low-priced outcome shortly before the outcome became known, where that outcome won. "Became known" is read from the price (the start of the winner's final unbroken run at >= 0.90), because formal resolution often comes days later; it can be overridden per market | done |
-| improbable accuracy | repeated long-shot wins across markets | milestone 3 |
-| coordinated wallets | shared funding or near-simultaneous entries | milestone 3 |
+| `pre_resolution_concentration` | large buys of a low-priced outcome shortly before the outcome became known, where that outcome won. "Became known" is read from the price (the start of the winner's final unbroken run at >= 0.90), because formal resolution often comes days later; it can be overridden per market. Wallets with late long-shot wins in other markets score higher | done |
+| `improbable_accuracy` | a wallet whose long-shot positions won far more often than their prices imply (exact Poisson-binomial p-value; only wallets whose full history and markets are loaded) | done |
+| `coordinated_wallets` | wallets that keep buying the same outcome within seconds of each other, in markets that are most of what they trade. Shared funding is not checked: it needs chain data the public APIs do not serve | done (entries only) |
 
-Each rule scores 0 to 1 as the mean of named factors (see each rule's module
-docstring in `src/pmad/rules/`). The report compares flagged positions with a
+Each rule scores 0 to 1 as a weighted mean of named factors (see each rule's
+module docstring in `src/pmad/rules/`; weights in `rules.yaml`). The final
+alert score is that times the market's **outcome-risk score**: high where a
+few people know or decide the outcome (what a speaker says, appointments,
+company announcements, awards), low where it is decided in public (games,
+weather, prices, published statistics). The risk score is a keyword
+heuristic in the `market_risk` section of `rules.yaml`; each alert records the
+category and the text that matched, and any market can be overridden. The report compares flagged positions with a
 baseline: positions bought at price *p* should win about *p* of the time, so a
 rule whose flagged positions win far more often than their prices imply is
 surfacing activity that requires review. There is no ground truth, so the report
