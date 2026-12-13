@@ -38,7 +38,7 @@
       <td class="mono">{% for w in r.wallets[:3] %}<a href="{{ url_wallet(w) }}">{{ w | short }}</a><br>{% endfor %}
         {% if r.wallets|length > 3 %}<span class="muted">+{{ r.wallets|length - 3 }} more</span>{% endif %}</td>
       <td>{{ r.risk_category or "" }}</td>
-      <td class="muted">{{ (r.summary or "")[:220] }}</td>
+      <td class="muted">{{ (r.summary or "") | truncate(220, end="…") }}</td>
     </tr>
   {% endfor %}
   </tbody>
@@ -57,7 +57,8 @@
         && parseFloat(d.score) >= min && (!q || d.text.includes(q)) && (!w || d.wallets.split(" ").includes(w));
       r.hidden = !ok; n += ok;
     }
-    document.getElementById("count").textContent = n + " of " + rows.length + " alerts, highest score first.";
+    document.getElementById("count").textContent = n + " of " + rows.length + " alerts, highest score first." +
+      (n === 0 && w ? " This demo holds only the top " + rows.length + " alerts; none of them involves this wallet." : "");
   }
   form.addEventListener("input", apply); apply();
 })();

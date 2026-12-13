@@ -14,7 +14,7 @@
       <td class="mono">{% for w in r.wallets[:3] %}<a href="{{ url_wallet(w, f.run_id) }}">{{ w | short }}</a><br>{% endfor %}
         {% if r.wallets|length > 3 %}<span class="muted">+{{ r.wallets|length - 3 }} more</span>{% endif %}</td>
       <td>{{ r.risk_category or "" }}</td>
-      <td class="muted">{{ (r.summary or "")[:220] }}</td>
+      <td class="muted">{{ (r.summary or "") | truncate(220, end="…") }}</td>
     </tr>
   {% else %}
     <tr><td colspan="6" class="muted">No alerts match these filters.</td></tr>
