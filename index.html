@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Did someone know? · Polymarket Anomaly Detector</title>
+<title>Oddly · Did someone know the outcome?</title>
 <meta name="description" content="Some Polymarket trades look like it. I tested 3.8 million trades to see which of those signals actually hold up, and built an open tool that flags the rest for review.">
 <meta property="og:title" content="Did someone know the outcome?">
 <meta property="og:description" content="Some Polymarket trades look like it. I tested 3.8 million trades to see which of those signals actually hold up, and built an open tool that flags the rest for review.">
 <script>
   (function () {
     const q = new URLSearchParams(location.search).get("simple");
-    if (q !== null) localStorage.setItem("pmad-simple", q === "0" ? "0" : "1");
-    if (localStorage.getItem("pmad-simple") === "1") document.documentElement.dataset.mode = "simple";
+    if (q !== null) localStorage.setItem("oddly-simple", q === "0" ? "0" : "1");
+    if (localStorage.getItem("oddly-simple") === "1") document.documentElement.dataset.mode = "simple";
   })();
 </script>
 <style>
@@ -24,7 +24,7 @@
   .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
   nav { display:flex; flex-wrap:wrap; gap:6px 20px; align-items:center; padding:18px 0; font-size:14px; }
   nav a { white-space:nowrap; }
-  nav .brand { font-weight:700; text-decoration:none; margin-right:auto; }
+  nav .brand { font-weight:800; font-size:20px; letter-spacing:-.02em; text-decoration:none; margin-right:auto; }
   nav .toggle { order:9; }
   nav a:not(.brand) { color:var(--muted); text-decoration:none; } nav a:hover { color:var(--fg); }
   .hero { padding:56px 0 32px; }
@@ -109,7 +109,7 @@
 <body>
 <div class="wrap">
 <nav>
-  <a class="brand" href="index.html">Polymarket Anomaly Detector</a>
+  <a class="brand" href="index.html">Oddly</a>
   <button class="toggle" type="button" aria-pressed="false" title="Show only the essentials"><span class="knob"></span>Simple view</button>
   <a href="alerts.html">All 150 alerts</a>
   <a href="https://github.com/skraptt/polymarket-anomaly-detector/blob/main/docs/writeup.md">Write-up</a><a href="https://github.com/skraptt/polymarket-anomaly-detector">GitHub</a>
@@ -318,6 +318,7 @@
 <footer>
   
   <p>Flagged activity is a pattern that requires human review, not a finding of wrongdoing. Luck, fast reading of public news and hedging elsewhere produce the same patterns. Wallets are pseudonymous addresses; no attempt is made to identify who controls them.</p>
+  <p>Oddly is an independent open-source project, not affiliated with Polymarket.</p>
   <p><a href="alerts.html">All alerts</a> · <a href="https://github.com/skraptt/polymarket-anomaly-detector/blob/main/docs/writeup.md">Write-up</a> · <a href="https://github.com/skraptt/polymarket-anomaly-detector">GitHub</a></p>
 </footer>
 </div>
@@ -326,7 +327,7 @@
   const sync = () => toggle.setAttribute("aria-pressed", root.dataset.mode === "simple");
   toggle.addEventListener("click", () => {
     if (root.dataset.mode === "simple") delete root.dataset.mode; else root.dataset.mode = "simple";
-    localStorage.setItem("pmad-simple", root.dataset.mode === "simple" ? "1" : "0"); sync();
+    localStorage.setItem("oddly-simple", root.dataset.mode === "simple" ? "1" : "0"); sync();
   });
   sync();
   const rail = document.querySelector(".rail");
