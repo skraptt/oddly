@@ -118,11 +118,25 @@ def main(argv: list[str] | None = None) -> None:
     cs.add_argument("--reps", type=int, default=1000, help="bootstrap repetitions")
     cs.add_argument("--seed", type=int, default=0, help="bootstrap seed")
 
+    sv = sub.add_parser("serve", help="read-only dashboard: alert list, alert detail, market view")
+    sv.add_argument("--rules", default=None, help="rules.yaml for the market view's risk score (default config/rules.yaml)")
+    sv.add_argument("--host", default="127.0.0.1")
+    sv.add_argument("--port", type=int, default=8000)
+
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING)
     cfg = load_sources(args.config) if args.config else load_sources()
     if args.cmd == "compare-strata":
         _compare_strata(args, p)
+        return
+    if args.cmd == "serve":  # read-only: opens the DB without the schema/write connection
+        import uvicorn
+
+        from pmad.ui.app import create_app
+
+        path = args.db or _resolve(cfg.database.path)
+        print(f"serving {path} at http://{args.host}:{args.port}")
+        uvicorn.run(create_app(path, args.rules), host=args.host, port=args.port, log_level="warning")
         return
     con = db.connect(args.db or _resolve(cfg.database.path))
 

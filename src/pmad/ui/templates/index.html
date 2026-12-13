@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="notice">{{ DISCLAIMER }}</div>
+<form class="filters" hx-get="/alerts" hx-target="#results" hx-push-url="true"
+      hx-trigger="change, keyup changed delay:300ms from:input[type=search]">
+  <label>Run
+    <select name="run_id">
+      <option value="" {% if not f.run_id %}selected{% endif %}>all runs</option>
+      {% for r in runs %}<option value="{{ r.run_id }}" {% if r.run_id == f.run_id %}selected{% endif %}>
+        {{ r.started_at | dt }} · {{ r.n_alerts }} alerts · {{ r.run_id }}</option>{% endfor %}
+    </select></label>
+  <label>Rule
+    <select name="rule_id">
+      <option value="">all rules</option>
+      {% for r in rule_ids %}<option value="{{ r }}" {% if r == f.rule_id %}selected{% endif %}>{{ r }}</option>{% endfor %}
+    </select></label>
+  <label>Min score <input type="number" name="min_score" step="0.05" min="0" max="1" value="{{ f.min_score }}"></label>
+  <label>Market <input type="search" name="q" placeholder="question or condition id" value="{{ f.q }}"></label>
+  <label>Wallet <input type="search" name="wallet" placeholder="0x…" value="{{ f.wallet }}"></label>
+</form>
+<div id="results">{% include "_rows.html" %}</div>
+{% endblock %}

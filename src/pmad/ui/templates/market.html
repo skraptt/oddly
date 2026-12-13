@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ m.question or m.condition_id }}{% endblock %}
+{% block content %}
+<p><a href="/">← all alerts</a></p>
+<div class="card">
+  <h2 style="font-size:18px">{{ m.question or m.condition_id }}</h2>
+  <p class="muted mono">{{ m.condition_id }}{% if m.slug %} · {{ m.slug }}{% endif %}</p>
+  <table><tbody>
+    <tr><td>Outcomes</td><td>{{ m.outcomes | join(" / ") }}</td></tr>
+    <tr><td>Result</td><td>{% if m.winning_outcome %}{{ m.winning_outcome }} (resolved {{ m.resolved_at | dt }}){% else %}not resolved{% endif %}</td></tr>
+    <tr><td>Created / ends</td><td>{{ m.created_at | dt }} / {{ m.end_date | dt }}</td></tr>
+    <tr><td>Stored trades</td><td>{{ stats.trades }} trades by {{ stats.wallets }} wallets, {{ stats.usdc | usd }} USDC ({{ stats.first_trade | dt }} – {{ stats.last_trade | dt }})
+      {% if not complete %}<br><span class="muted">Only some wallets' trades are loaded for this market (from their histories), so the chart and buyers are partial and rules 1 and 2 skip it.</span>{% endif %}</td></tr>
+    {% if risk %}<tr><td>Outcome risk</td><td><b>{{ "%.2f"|format(risk.score) }}</b>
+      {% if risk.source == "category" %}{{ risk.category }} (the {{ risk.field }} contains <code title="pattern: {{ risk.pattern }}">{{ risk.matched_text }}</code>){% elif risk.source == "override" %}override: {{ risk.reason }}{% else %}default{% endif %}</td></tr>{% endif %}
+  </tbody></table>
+</div>
+<div class="card">{{ chart | safe }}</div>
+<div class="card"><h2>Alerts on this market ({{ total }})</h2>
+  <table><thead><tr><th class="num">Score</th><th>Rule</th><th>Wallets</th><th>Summary</th></tr></thead><tbody>
+  {% for r in rows %}<tr><td class="num"><a href="/alerts/{{ r.alert_id }}">{{ "%.3f"|format(r.score) }}</a></td><td><span class="pill">{{ r.rule_id }}</span></td>
+    <td class="mono">{% for w in r.wallets[:3] %}{{ w | short }}<br>{% endfor %}</td><td class="muted">{{ (r.summary or "")[:220] }}</td></tr>
+  {% else %}<tr><td colspan="4" class="muted">No alerts.</td></tr>{% endfor %}
+  </tbody></table></div>
+<div class="card"><h2>Largest buyers (stored trades)</h2>
+  <table><thead><tr><th>Wallet</th><th>Outcome</th><th class="num">USDC</th><th class="num">Avg price</th><th class="num">Trades</th><th>First / last buy</th></tr></thead><tbody>
+  {% for b in buyers %}<tr><td class="mono"><a href="/alerts?wallet={{ b.wallet }}&run_id=">{{ b.wallet | short }}</a></td><td>{{ b.outcome }}</td>
+    <td class="num">{{ b.usdc | usd }}</td><td class="num">{{ "%.3f"|format(b.avg_price) }}</td><td class="num">{{ b.trades }}</td>
+    <td>{{ b.first_buy | dt }} / {{ b.last_buy | dt }}</td></tr>{% endfor %}
+  </tbody></table>
+  <p class="muted">Wallets are pseudonymous addresses. This tool does not try to identify who controls them.</p></div>
+{% endblock %}

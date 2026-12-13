@@ -68,6 +68,19 @@ Data goes to `data/` (gitignored): `data/raw/` holds every raw API response,
 gzipped with the request that produced it; `data/pmad.duckdb` holds the
 normalized tables. Settings live in `config/sources.yaml`.
 
+## Dashboard
+
+```bash
+uv run pmad serve            # http://127.0.0.1:8000, reads the configured database
+uv run pmad --db data/surprise.duckdb serve --port 8765
+```
+
+A thin, read-only FastAPI + HTMX app (htmx is vendored; no external calls, no
+JavaScript build). It shows the alert list (filter by run, rule, score,
+market and wallet), each alert's detail (why it scored as it did, the market
+risk reason, thresholds, every trade, and a price chart around the trades)
+and a market view (price history, alerts, largest buyers).
+
 ## Rules
 
 All thresholds live in [`config/rules.yaml`](config/rules.yaml); a copy of the
