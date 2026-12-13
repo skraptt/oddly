@@ -145,4 +145,11 @@ need locally and pass `--source`.
 
 ## Licence
 
-To be chosen before the first public release (milestone 5).
+The code is released under the [MIT licence](LICENSE).
+
+- Data you download with it keeps its own terms: the historical backfill
+  dataset is CC-BY-4.0 (see "Backfill dataset and licence" above), and the
+  Polymarket APIs have their own terms of use.
+- The dashboard vendors [htmx](https://htmx.org) 2.0.11
+  (`src/pmad/ui/static/htmx.min.js`), licensed under the Zero-Clause BSD
+  licence.

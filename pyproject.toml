@@ -3,6 +3,8 @@ name = "pmad"
 version = "0.1.0"
 description = "Explainable, rule-based anomaly detection on public Polymarket trading data"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
     "duckdb>=1.3",
