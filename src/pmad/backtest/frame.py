@@ -23,6 +23,7 @@ import json
 import re
 from collections import Counter
 from collections.abc import Iterable, Iterator
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -135,17 +136,25 @@ def build_frame(
     return frame
 
 
-def cached_listing(cache_dir: Path | str, base_url: str) -> Iterator[dict[str, Any]]:
-    """Every market row in the cached `/markets/keyset` pages, in file order.
+def cached_listing(cache_dir: Path | str, base_url: str, workers: int = 32) -> Iterator[dict[str, Any]]:
+    """Every market row in the cached `/markets/keyset` pages, in file-name order.
 
     Gamma's cursors change between runs, so a fresh listing never hits the
     cache; the stored pages are the record of what was listed. Rows can repeat
-    across passes; `build_frame` counts each market id once.
+    across passes; `build_frame` counts each market id once. Files are read by
+    a thread pool, since reading thousands of small files is latency bound.
     """
     host = urlsplit(base_url).netloc
-    for path in sorted((Path(cache_dir) / host / "markets_keyset").glob("*.json.gz")):
+    paths = sorted((Path(cache_dir) / host / "markets_keyset").glob("*.json.gz"))
+
+    def read(path: Path) -> list[dict[str, Any]]:
         with gzip.open(path, "rt") as f:
-            yield from (json.load(f)["body"] or {}).get("markets") or []
+            return (json.load(f)["body"] or {}).get("markets") or []
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for i in range(0, len(paths), 4 * workers):
+            for rows in pool.map(read, paths[i : i + 4 * workers]):
+                yield from rows
 
 
 def save_sample(path: Path | str, sample: list[str], meta: dict[str, Any]) -> None:
