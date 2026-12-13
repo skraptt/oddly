@@ -81,3 +81,27 @@ about 0.046 alerts per market.
 - The repeat factor depends on which markets are loaded: the same position
   can score differently in a small and a large database. The evidence lists
   what was counted, so the score can always be re-derived.
+
+## Rule 3: improbable accuracy
+
+A wallet's *long-shot positions* are its held positions (at most half the
+shares sold back) in resolved markets, bought at an average price below
+`max_entry_price`. If every entry price were a fair estimate, the wallet's
+number of wins would follow a Poisson-binomial distribution with those
+prices as probabilities. The rule computes the exact chance of at least the
+observed number of wins (the p-value) and flags wallets that clear
+`min_positions`, `min_wins`, `min_lift` and `max_p_value`.
+
+- **Multiple testing.** Thousands of wallets are tested; at p ≤ 0.001 about
+  one in a thousand crosses the line by luck. The p-value is not corrected,
+  but every alert reports how many wallets were tested in the same run.
+- **Complete histories only.** Wins mean nothing without the losses. A
+  database built from surprising markets would show a wallet's wins there and
+  hide its losses elsewhere, so by default only wallets whose full trade
+  history is loaded are tested.
+- **Which market.** An alert covers many markets; it is attached to the
+  market of the wallet's most recent winning long shot, and its evidence
+  lists every position, won and lost.
+- **Not independent.** Positions on related markets (the same event in
+  several markets) win or lose together, which makes streaks likelier than
+  the p-value assumes. Review the listed positions with that in mind.

@@ -102,6 +102,23 @@ def calibration_for_rule(con, loaded: LoadedRules, rule_id: str, result: RunResu
             if keys else Calibration(0, 0, 0.0, 0.0)
         )
         baseline_label = f"all resolved-market positions >= {c.min_position_usdc:,.0f} USDC"
+    elif rule_id == "improbable_accuracy":  # all long-shot positions vs those of flagged wallets
+        ps = [p for p in rule.positions(con) if p["history_complete"] or not c.require_complete_history]
+        flagged_wallets = {a.wallets[0] for a in alerts}
+
+        def calib(rows: list[dict]) -> Calibration:
+            return Calibration(
+                len(rows), sum(1 for p in rows if p["won"]),
+                sum(p["avg_price"] for p in rows), sum(p["usdc"] for p in rows),
+            )  # fmt: skip
+
+        baseline = calib(ps)
+        flagged = calib([p for p in ps if p["wallet"] in flagged_wallets])
+        baseline_label = (
+            f"all held long-shot positions (average entry < {c.max_entry_price}, >= "
+            f"{c.min_position_usdc:,.0f} USDC"
+            + (", wallets with complete history only)" if c.require_complete_history else ")")
+        )
     else:  # pre_resolution_concentration: same deciding times, window and price filter, either outcome
         table = rule.build_deciding_times(con)
         where, params = window_sql(result.window, "d.deciding_time", "m.condition_id")
@@ -246,6 +263,9 @@ def render_markdown(report: dict[str, Any]) -> str:
             )
         if rule_id == "pre_resolution_concentration":
             out += ["", "Every flagged position won by construction; compare the baseline's win rate."]
+        if rule_id == "improbable_accuracy":
+            out += ["", "Flagged wallets were chosen for their high win rate, so their lift is high by "
+                    "construction; the question is how many there are and how they look on review."]
         out.append("")
     out += [
         "## Top flagged markets",

@@ -6,7 +6,7 @@ import yaml
 
 from pmad import db
 from pmad.backtest import build_report, render_markdown, run_rules, write_report
-from pmad.rules import DEFAULT_RULES, RunWindow, load_rules
+from pmad.rules import DEFAULT_RULES, REGISTRY, RunWindow, load_rules
 from tests.rule_fixtures import background, market, trade, wallet
 
 A, B = "0x" + "a1" * 32, "0x" + "b2" * 32
@@ -33,7 +33,7 @@ def scenario(con):
 
 def test_shipped_rules_config_loads():
     loaded = load_rules()
-    assert {r.rule_id for r in loaded.rules} == {"fresh_wallet_single_market", "pre_resolution_concentration"}
+    assert {r.rule_id for r in loaded.rules} == set(REGISTRY)
     assert len(loaded.config_hash) == 16
 
 
@@ -55,13 +55,15 @@ def test_disabled_rules_are_skipped(tmp_path):
     spec["rules"]["pre_resolution_concentration"]["enabled"] = False
     path = tmp_path / "rules.yaml"
     path.write_text(yaml.safe_dump(spec))
-    assert [r.rule_id for r in load_rules(path).rules] == ["fresh_wallet_single_market"]
+    assert "pre_resolution_concentration" not in [r.rule_id for r in load_rules(path).rules]
 
 
 def test_run_stores_alerts_and_config(scenario):
     loaded = load_rules()
     result = run_rules(scenario, loaded, RunWindow())
-    assert result.per_rule == {"fresh_wallet_single_market": 1, "pre_resolution_concentration": 1}
+    assert result.per_rule == {
+        "fresh_wallet_single_market": 1, "pre_resolution_concentration": 1, "improbable_accuracy": 0,
+    }  # fmt: skip
     stored = scenario.execute("SELECT rule_id, wallets, evidence FROM alerts ORDER BY rule_id").fetchall()
     assert [(r[0], r[1]) for r in stored] == [
         ("fresh_wallet_single_market", [wallet("fresh")]),

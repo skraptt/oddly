@@ -68,3 +68,33 @@ rules:
     # The repeat factor is 1 once the wallet has this many late long-shot wins
     # in other loaded markets.
     repeat_saturate_wins: 2
+
+  improbable_accuracy:
+    enabled: true
+    version: "1.0"
+    # A long-shot position: all of a wallet's buys of one outcome of a resolved
+    # market, averaging below this price ...
+    max_entry_price: 0.35
+    # ... at least this much USDC ...
+    min_position_usdc: 100
+    # ... and mostly held: shares sold back are at most 1 - this of those bought.
+    min_held_fraction: 0.5
+    # Test a wallet only with at least this many long-shot positions ...
+    min_positions: 5
+    # ... and flag it with at least this many wins ...
+    min_wins: 3
+    # ... at least this multiple of the wins its entry prices imply ...
+    min_lift: 2.0
+    saturate_lift: 6.0
+    # ... and a chance of at most this of doing that well with no edge
+    # (exact Poisson-binomial tail; not corrected for the number of wallets
+    # tested, which every alert reports).
+    max_p_value: 0.001
+    saturate_p_value: 1.0e-8
+    # Size factor: USDC in winning long shots, 1 at this amount.
+    saturate_won_usdc: 50000
+    # Only test wallets whose whole history is loaded: otherwise a database of
+    # surprising markets shows their wins and hides their losses.
+    require_complete_history: true
+    history_start_month: "2022-11"
+    score_weights: {significance: 1, lift: 1, size: 1}
