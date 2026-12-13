@@ -31,10 +31,20 @@ it heavily just before the outcome became known, and being right, is what this
 rule surfaces. It is not by itself evidence of anything: late news and luck
 produce the same pattern.
 
-Score = mean of three factors in [0, 1]:
+Score = weighted mean of four factors in [0, 1], weights in `score_weights`:
   size    log-scaled position USDC, 0 at min_position_usdc, 1 at saturation
   price   1 - avg entry price / max_entry_price (cheaper = less expected)
   timing  1 - hours before deciding time (of the last buy) / window_hours
+  repeat  the wallet's late long-shot wins in *other* loaded markets (positions
+          meeting the same thresholds), / repeat_saturate_wins, capped at 1
+
+All four factors are always reported in the evidence, whatever their weight.
+The default weights come from the stratified backtest (docs/methodology.md):
+long shots bought in the last hour won far less often than their price implied
+(lift 0.24), so timing carries no weight; wallets that had also won a late long
+shot elsewhere did better than the rest (lift 1.65 vs 0.72, not yet
+significant), so repeat does. The repeat factor depends on which markets are
+loaded: the evidence lists the other markets it counted.
 """
 
 from __future__ import annotations
@@ -43,6 +53,7 @@ from datetime import datetime
 from typing import Literal
 
 import duckdb
+from pydantic import Field, field_validator
 
 from pmad.ingest.normalize import to_utc_naive
 from pmad.models import Alert
@@ -69,6 +80,17 @@ class PreResolutionConfig(RuleConfig):
     price_min_trade_usdc: float = 10.0
     use_end_date_if_unresolved: bool = False
     deciding_time_overrides: dict[str, datetime] = {}
+    score_weights: dict[Literal["size", "price", "timing", "repeat"], float] = {
+        "size": 1.0, "price": 1.0, "timing": 1.0, "repeat": 0.0,
+    }  # fmt: skip
+    repeat_saturate_wins: int = Field(2, ge=1)
+
+    @field_validator("score_weights")
+    @classmethod
+    def _positive_total(cls, w: dict[str, float]) -> dict[str, float]:
+        if any(v < 0 for v in w.values()) or sum(w.values()) <= 0:
+            raise ValueError("score_weights must be >= 0 and not all 0")
+        return w
 
 
 class PreResolutionConcentration(Rule):
@@ -178,24 +200,63 @@ class PreResolutionConcentration(Rule):
             [*params, c.max_entry_price, c.window_hours, c.min_position_usdc],
         )
         cols = [d[0] for d in rows.description]
-        return [self._alert(con, dict(zip(cols, r, strict=True))) for r in rows.fetchall()]
+        found = [dict(zip(cols, r, strict=True)) for r in rows.fetchall()]
+        history = self._late_longshot_history(con, table, sorted({r["wallet"] for r in found}))
+        return [self._alert(con, r, history.get(r["wallet"], [])) for r in found]
 
-    def _alert(self, con: duckdb.DuckDBPyConnection, r: dict) -> Alert:
+    def _late_longshot_history(
+        self, con: duckdb.DuckDBPyConnection, table: str, wallets: list[str]
+    ) -> dict[str, list[dict]]:
+        """Every late long-shot position (either outcome, same thresholds) of
+        these wallets in all loaded resolved markets, whatever the run window."""
+        if not wallets:
+            return {}
+        c = self.config
+        rows = con.execute(
+            f"""
+            SELECT t.wallet, t.condition_id,
+                   t.token_id = m.token_ids[m.winning_outcome_index + 1] AS won,
+                   sum(t.size * t.price) AS usdc
+            FROM trades t JOIN markets m USING (condition_id) JOIN {table} d USING (condition_id)
+            WHERE t.wallet IN (SELECT unnest(?)) AND t.side = 'BUY'
+              AND m.winning_outcome_index IS NOT NULL AND d.deciding_time IS NOT NULL
+              AND t.price < ? AND t.timestamp < d.deciding_time
+              AND t.timestamp >= d.deciding_time - to_seconds(CAST(? * 3600 AS BIGINT))
+            GROUP BY ALL HAVING sum(t.size * t.price) >= ?
+            ORDER BY t.wallet, t.condition_id, won
+            """,
+            [wallets, c.max_entry_price, c.window_hours, c.min_position_usdc],
+        )
+        out: dict[str, list[dict]] = {}
+        for w, cid, won, usdc in rows.fetchall():
+            out.setdefault(w, []).append({"condition_id": cid, "won": won, "position_usdc": round(usdc, 2)})
+        return out
+
+    def _alert(self, con: duckdb.DuckDBPyConnection, r: dict, history: list[dict]) -> Alert:
         c = self.config
         avg_price = r["notional"] / r["shares"]
         payout = r["shares"]  # each winning share redeems for 1 USDC
+        elsewhere = [h for h in history if h["condition_id"] != r["condition_id"]]
+        wins_elsewhere = len({h["condition_id"] for h in elsewhere if h["won"]})
         factors = {
             "size": round(log_scale(r["notional"], c.min_position_usdc, c.saturate_position_usdc), 4),
             "price": round(linear_down(avg_price, c.max_entry_price), 4),
             "timing": round(linear_down(r["hours_before_last"], c.window_hours), 4),
+            "repeat": round(min(1.0, wins_elsewhere / max(c.repeat_saturate_wins, 1)), 4),
         }
-        score = sum(factors.values()) / len(factors)
+        weights = {k: c.score_weights.get(k, 0.0) for k in factors}
+        score = sum(factors[k] * weights[k] for k in factors) / sum(weights.values())
         summary = (
             f"Bought {r['notional']:,.0f} USDC of '{r['winning_outcome']}' at an average "
             f"{avg_price:.3f} (implied {avg_price:.1%}) between {r['hours_before_first']:.1f}h and "
             f"{r['hours_before_last']:.1f}h before the deciding time ({r['deciding_time_source']}); "
             f"that outcome won (payout {payout:,.0f} USDC)."
         )
+        if elsewhere:
+            summary += (
+                f" The wallet also has {len(elsewhere)} late long-shot position(s) in other loaded markets,"
+                f" {wins_elsewhere} of them won."
+            )
         return self.make_alert(
             market_id=r["condition_id"],
             wallets=[r["wallet"]],
@@ -220,7 +281,9 @@ class PreResolutionConcentration(Rule):
                     "hours_before_first_buy": round(r["hours_before_first"], 2),
                     "hours_before_last_buy": round(r["hours_before_last"], 2),
                 },
+                "late_longshots_elsewhere": elsewhere,
                 "score_factors": factors,
+                "score_weights": weights,
                 "trades": trades_evidence(con, r["trade_ids"]),
             },
         )

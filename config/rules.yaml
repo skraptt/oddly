@@ -33,7 +33,7 @@ rules:
 
   pre_resolution_concentration:
     enabled: true
-    version: "1.1"
+    version: "1.2"
     # Buys priced below this (USDC per share, i.e. the implied probability).
     max_entry_price: 0.20
     # ... made within this many hours before the deciding time ...
@@ -58,3 +58,13 @@ rules:
     # Per-market deciding time, overriding everything above. Use it when the
     # announcement time is known. Condition id -> ISO-8601 UTC time.
     deciding_time_overrides: {}
+    # Score = weighted mean of the factors (each in [0, 1]); all four are
+    # reported in every alert. From the stratified backtest of 6,000 markets
+    # (docs/methodology.md): last-hour long-shot buys won far less often than
+    # their price implied, so timing gets no weight; wallets that had also won a
+    # late long shot in another market did better than the rest (not yet
+    # significant), so repeat counts as much as size and price.
+    score_weights: {size: 1, price: 1, timing: 0, repeat: 1}
+    # The repeat factor is 1 once the wallet has this many late long-shot wins
+    # in other loaded markets.
+    repeat_saturate_wins: 2

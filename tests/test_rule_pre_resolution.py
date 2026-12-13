@@ -171,3 +171,36 @@ def test_report_baseline_uses_the_same_deciding_time(announced):
     assert cal["flagged"]["positions"] == 1
     assert cal["baseline"]["positions"] == 1 and cal["baseline"]["wins"] == 1
     assert "same deciding time (price)" in cal["baseline_label"]
+
+
+# --- score weights and the repeat factor -------------------------------------
+
+M2, M3 = "0x" + "a1" * 32, "0x" + "a2" * 32
+
+
+def test_repeat_factor_counts_late_longshot_wins_in_other_markets(scenario):
+    # w1 also won a late long shot in M2 and lost one in M3.
+    market(scenario, M2, winner=0, resolved_at=R + timedelta(days=30))
+    trade(scenario, M2, wallet("w1"), R + timedelta(days=30, hours=-3), usdc=600, price=0.1)
+    market(scenario, M3, winner=1, resolved_at=R + timedelta(days=40))
+    trade(scenario, M3, wallet("w1"), R + timedelta(days=40, hours=-3), usdc=600, price=0.15)
+    weights = {"size": 1, "price": 1, "timing": 0, "repeat": 1}
+    alerts = rule(score_weights=weights, repeat_saturate_wins=2).run(scenario, RunWindow(condition_ids=(M,)))
+    a = alerts[0]
+    f = a.evidence["score_factors"]
+    assert f["repeat"] == 0.5  # one win elsewhere of two needed
+    assert a.score == pytest.approx((f["size"] + f["price"] + f["repeat"]) / 3, abs=1e-4)
+    assert {(h["condition_id"], h["won"]) for h in a.evidence["late_longshots_elsewhere"]} == {(M2, True), (M3, False)}
+    assert "2 late long-shot position(s) in other loaded markets, 1 of them won" in a.evidence["summary"]
+
+
+def test_no_history_gives_zero_repeat_and_timing_can_be_switched_off(scenario):
+    a = rule(score_weights={"size": 1, "price": 1, "timing": 0, "repeat": 1}).run(scenario, RunWindow())[0]
+    f = a.evidence["score_factors"]
+    assert f["repeat"] == 0 and a.evidence["late_longshots_elsewhere"] == []
+    assert a.score == pytest.approx((f["size"] + f["price"]) / 3, abs=1e-4)
+
+
+def test_weights_must_not_all_be_zero():
+    with pytest.raises(ValueError):
+        rule(score_weights={"size": 0, "price": 0, "timing": 0, "repeat": 0})
