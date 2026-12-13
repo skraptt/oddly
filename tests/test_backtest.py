@@ -62,7 +62,8 @@ def test_run_stores_alerts_and_config(scenario):
     loaded = load_rules()
     result = run_rules(scenario, loaded, RunWindow())
     assert result.per_rule == {
-        "fresh_wallet_single_market": 1, "pre_resolution_concentration": 1, "improbable_accuracy": 0,
+        "fresh_wallet_single_market": 1, "pre_resolution_concentration": 1,
+        "improbable_accuracy": 0, "coordinated_wallets": 0,
     }  # fmt: skip
     stored = scenario.execute("SELECT rule_id, wallets, evidence FROM alerts ORDER BY rule_id").fetchall()
     assert [(r[0], r[1]) for r in stored] == [

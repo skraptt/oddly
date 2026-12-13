@@ -99,6 +99,28 @@ rules:
     history_start_month: "2022-11"
     score_weights: {significance: 1, lift: 1, size: 1}
 
+  coordinated_wallets:
+    enabled: true
+    version: "1.0"
+    # Two wallets co-enter a market when they buy the same outcome within this
+    # many seconds of each other ...
+    max_gap_seconds: 60
+    # ... each buy (a single trade) at least this much USDC ...
+    min_trade_usdc: 100
+    # ... and only taker trades count (makers filled by one order trade at the
+    # same moment without choosing to).
+    taker_only: true
+    # A pair qualifies when it co-enters in at least this many markets ...
+    min_shared_markets: 3
+    saturate_shared_markets: 10
+    # ... that make up at least this share of the markets the more active of
+    # the two wallets bought in, so both trade mostly together (filters wallets
+    # that are in every market).
+    min_overlap_share: 0.5
+    # Size factor: USDC the group spent in its shared entries, 1 at this amount.
+    saturate_group_usdc: 50000
+    score_weights: {repetition: 1, overlap: 1, tightness: 1, size: 1}
+
 # Market outcome-risk score: how plausible it is that a small group knows or
 # decides the outcome early. Final alert score = rule score x this score.
 # Categories are tried in order against the question, slug and event slug

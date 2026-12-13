@@ -138,3 +138,27 @@ On the 264 surprise markets of the backtest sample, 10% fell to the default.
 The patterns will misfire on some questions; every alert names the category,
 the field and the text that matched, and any market can be overridden by
 condition id or slug with a stated reason.
+
+## Rule 4: coordinated wallets
+
+Two wallets *co-enter* a market when they buy the same outcome within
+`max_gap_seconds` of each other, in separate transactions, as takers (makers
+filled by one order trade at the same moment without choosing to). A pair
+qualifies when it co-enters in at least `min_shared_markets` markets and those
+markets are at least `min_overlap_share` of the markets the *more* active of
+the two bought in. Qualifying pairs are joined into groups.
+
+- **Why the overlap share.** News makes many wallets buy at once, and
+  high-frequency wallets are in every market, so they meet everyone by chance.
+  Requiring the shared markets to be most of what *both* wallets trade leaves
+  wallets that act as a unit.
+- **Loaded markets only.** The overlap is measured over the markets in the
+  database. Without the wallets' full histories, every wallet looks more
+  focused than it is; the alert text says "loaded markets" for that reason.
+- **Shared funding is not checked.** The brief also names wallets funded from
+  the same source. That needs Polygon chain data (USDC transfers), which the
+  public Polymarket APIs do not serve. Every alert states
+  `funding_checked: false`.
+
+On the 264 surprise markets (577,000 trades) the rule raised 7 group alerts
+in about a second.

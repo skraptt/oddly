@@ -102,6 +102,24 @@ def calibration_for_rule(con, loaded: LoadedRules, rule_id: str, result: RunResu
             if keys else Calibration(0, 0, 0.0, 0.0)
         )
         baseline_label = f"all resolved-market positions >= {c.min_position_usdc:,.0f} USDC"
+    elif rule_id == "coordinated_wallets":  # the group's positions in its shared markets vs all positions
+        where, params = window_sql(result.window, "first_buy", "condition_id")
+        baseline_sql = f"SELECT * FROM ({_POSITIONS.format(extra='', join='')}) WHERE usdc >= ? {where}"
+        baseline = _calibration(con, baseline_sql, [c.min_trade_usdc, *params])
+        keys = sorted({
+            (w, e["condition_id"], e["token_id"])
+            for a in alerts for e in a.evidence["entries"] for w in (e["wallet_a"], e["wallet_b"])
+        })  # fmt: skip
+        flagged_sql = (
+            f"SELECT p.* FROM ({_POSITIONS.format(extra='', join='')}) p "
+            "JOIN (SELECT unnest(?::STRUCT(w VARCHAR, c VARCHAR, t VARCHAR)[], recursive := true)) k "
+            "ON p.wallet = k.w AND p.condition_id = k.c AND p.token_id = k.t"
+        )
+        flagged = (
+            _calibration(con, flagged_sql, [[{"w": w, "c": m, "t": t} for w, m, t in keys]])
+            if keys else Calibration(0, 0, 0.0, 0.0)
+        )  # fmt: skip
+        baseline_label = f"all resolved-market positions >= {c.min_trade_usdc:,.0f} USDC"
     elif rule_id == "improbable_accuracy":  # all long-shot positions vs those of flagged wallets
         ps = [p for p in rule.positions(con) if p["history_complete"] or not c.require_complete_history]
         flagged_wallets = {a.wallets[0] for a in alerts}

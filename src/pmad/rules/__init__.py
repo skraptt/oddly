@@ -9,6 +9,7 @@ import yaml
 
 from pmad.config import PROJECT_ROOT
 from pmad.rules.base import Rule, RuleConfig, RunWindow
+from pmad.rules.coordinated import CoordinatedWallets
 from pmad.rules.fresh_wallet import FreshWalletSingleMarket
 from pmad.rules.improbable_accuracy import ImprobableAccuracy
 from pmad.rules.pre_resolution import PreResolutionConcentration
@@ -17,7 +18,7 @@ from pmad.scoring.market_risk import MarketRiskConfig
 DEFAULT_RULES = PROJECT_ROOT / "config" / "rules.yaml"
 
 REGISTRY: dict[str, type[Rule]] = {
-    r.rule_id: r for r in (FreshWalletSingleMarket, PreResolutionConcentration, ImprobableAccuracy)
+    r.rule_id: r for r in (FreshWalletSingleMarket, PreResolutionConcentration, ImprobableAccuracy, CoordinatedWallets)
 }
 
 
