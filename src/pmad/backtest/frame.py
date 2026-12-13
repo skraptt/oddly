@@ -18,13 +18,15 @@ created after `end_to`, the listing is stopped instead of read to the end.
 
 from __future__ import annotations
 
+import gzip
 import json
 import re
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 from pydantic import BaseModel, ConfigDict
@@ -76,6 +78,22 @@ class Frame:
     counts: Counter = field(default_factory=Counter)
 
 
+def classify(row: dict[str, Any], *, end_from: str, end_to: str, cfg: FrameConfig) -> tuple[str, str | None]:
+    """(outcome, condition id): outcome is "in frame" or why the market is not in it."""
+    end = (row.get("endDate") or "")[:10]
+    if not end or not end_from <= end <= end_to:
+        return "end date outside range", None
+    if (row.get("volumeNum") or 0) < cfg.min_volume_shares:
+        return "volume below minimum", None
+    market = market_from_gamma(row)
+    if market.winning_outcome_index is None or len(market.token_ids) != 2:
+        return "not a resolved binary market", None
+    reason = exclusion_reason(row, cfg)
+    if reason:
+        return f"excluded: {reason}", None
+    return "in frame", market.condition_id
+
+
 def build_frame(
     rows: Iterable[dict[str, Any]],
     *,
@@ -84,39 +102,50 @@ def build_frame(
     cfg: FrameConfig,
     stop_after_created_past: int | None = 1000,
 ) -> Frame:
-    """Filter Gamma market rows into the frame. `end_to` is inclusive (YYYY-MM-DD)."""
+    """Filter Gamma market rows into the frame. `end_to` is inclusive (YYYY-MM-DD).
+
+    Rows are counted once per Gamma market id, so overlapping listings (e.g.
+    several cached passes) give the same frame as one clean pass.
+    """
     frame = Frame()
+    seen_rows: set[Any] = set()
     seen: set[str] = set()
     created_past = 0
     for row in rows:
-        frame.counts["listed"] += 1
         created = (row.get("createdAt") or "")[:10]
         created_past = created_past + 1 if created > end_to else 0
         if stop_after_created_past and created_past >= stop_after_created_past:
             frame.counts["stopped: listing past the range"] = 1
             break
-        end = (row.get("endDate") or "")[:10]
-        if not end or not end_from <= end <= end_to:
-            frame.counts["end date outside range"] += 1
+        rid = row.get("id") or row.get("conditionId")
+        if rid in seen_rows:
             continue
-        if (row.get("volumeNum") or 0) < cfg.min_volume_shares:
-            frame.counts["volume below minimum"] += 1
+        seen_rows.add(rid)
+        frame.counts["listed"] += 1
+        outcome, cid = classify(row, end_from=end_from, end_to=end_to, cfg=cfg)
+        if cid is None:
+            frame.counts[outcome] += 1
             continue
-        market = market_from_gamma(row)
-        if market.winning_outcome_index is None or len(market.token_ids) != 2:
-            frame.counts["not a resolved binary market"] += 1
+        if cid in seen:
+            frame.counts["duplicate condition id"] += 1
             continue
-        reason = exclusion_reason(row, cfg)
-        if reason:
-            frame.counts[f"excluded: {reason}"] += 1
-            continue
-        if market.condition_id in seen:
-            frame.counts["duplicate"] += 1
-            continue
-        seen.add(market.condition_id)
-        frame.condition_ids.append(market.condition_id)
+        seen.add(cid)
+        frame.condition_ids.append(cid)
     frame.counts["in frame"] = len(frame.condition_ids)
     return frame
+
+
+def cached_listing(cache_dir: Path | str, base_url: str) -> Iterator[dict[str, Any]]:
+    """Every market row in the cached `/markets/keyset` pages, in file order.
+
+    Gamma's cursors change between runs, so a fresh listing never hits the
+    cache; the stored pages are the record of what was listed. Rows can repeat
+    across passes; `build_frame` counts each market id once.
+    """
+    host = urlsplit(base_url).netloc
+    for path in sorted((Path(cache_dir) / host / "markets_keyset").glob("*.json.gz")):
+        with gzip.open(path, "rt") as f:
+            yield from (json.load(f)["body"] or {}).get("markets") or []
 
 
 def save_sample(path: Path | str, sample: list[str], meta: dict[str, Any]) -> None:

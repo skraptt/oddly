@@ -93,6 +93,10 @@ def main(argv: list[str] | None = None) -> None:
     bf.add_argument("--sample", type=int, required=True, help="sample size")
     bf.add_argument("--seed", type=int, default=0)
     bf.add_argument("--save", required=True, help="write the sampled ids here (+ .json with frame counts)")
+    bf.add_argument(
+        "--from-cache", action="store_true",
+        help="build the frame from the stored /markets/keyset pages instead of listing Gamma again",
+    )  # fmt: skip
 
     cs = sub.add_parser(
         "compare-strata",
@@ -240,7 +244,7 @@ def _find_surprises(args, cfg, cache, data_api, stack) -> None:
 
 
 def _build_frame(args, cfg, cache, stack) -> None:
-    from pmad.backtest.frame import build_frame, load_frame_config, save_sample
+    from pmad.backtest.frame import build_frame, cached_listing, load_frame_config, save_sample
     from pmad.backtest.surprises import sample_controls
 
     frame_cfg, frame_yaml = load_frame_config(args.frame_config) if args.frame_config else load_frame_config()
@@ -249,11 +253,17 @@ def _build_frame(args, cfg, cache, stack) -> None:
         min_interval_seconds=cfg.gamma_api.min_interval_seconds, max_retries=cfg.gamma_api.max_retries,
     ))  # fmt: skip
     gamma = GammaClient(gamma_http, cfg.gamma_api.page_size, cfg.gamma_api.condition_ids_per_request)
-    rows = gamma.iter_markets(closed=True, end_date_min=args.end_from, end_date_max=args.end_to)
-    frame = build_frame(rows, end_from=args.end_from, end_to=args.end_to, cfg=frame_cfg)
+    if args.from_cache:
+        rows = cached_listing(_resolve(cfg.cache.raw_dir), cfg.gamma_api.base_url)
+        frame = build_frame(rows, end_from=args.end_from, end_to=args.end_to, cfg=frame_cfg,
+                            stop_after_created_past=None)  # fmt: skip
+    else:
+        rows = gamma.iter_markets(closed=True, end_date_min=args.end_from, end_date_max=args.end_to)
+        frame = build_frame(rows, end_from=args.end_from, end_to=args.end_to, cfg=frame_cfg)
     sample = sample_controls(frame.condition_ids, args.sample, args.seed)
     save_sample(args.save, sample, {
         "end_from": args.end_from, "end_to": args.end_to, "seed": args.seed,
+        "listing": "cached /markets/keyset pages" if args.from_cache else "live /markets/keyset",
         "frame_size": len(frame.condition_ids), "sampled": len(sample),
         "counts": dict(frame.counts), "frame_config": frame_yaml,
     })  # fmt: skip

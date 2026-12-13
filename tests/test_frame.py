@@ -42,10 +42,10 @@ def test_build_frame_counts_every_drop():
     ]  # fmt: skip
     f = build_frame(rows, end_from="2025-05-01", end_to="2025-05-31", cfg=CFG)
     assert f.condition_ids == [row(1)["conditionId"], row(6)["conditionId"]]
-    assert f.counts["listed"] == 7 and f.counts["in frame"] == 2
+    assert f.counts["in frame"] == 2
     assert f.counts["end date outside range"] == 1 and f.counts["volume below minimum"] == 1
     assert f.counts["not a resolved binary market"] == 1 and f.counts["excluded: sports"] == 1
-    assert f.counts["duplicate"] == 1
+    assert f.counts["listed"] == 6  # the repeated row is counted once
 
 
 def test_sample_is_seeded():
@@ -70,3 +70,19 @@ def test_listing_stops_once_rows_are_created_past_the_range():
     f = build_frame(rows(), end_from="2025-05-01", end_to="2025-05-31", cfg=CFG, stop_after_created_past=3)
     assert f.condition_ids == [row(1)["conditionId"], row(3)["conditionId"]]
     assert f.counts["stopped: listing past the range"] == 1
+
+
+def test_cached_listing_and_repeated_passes_count_once(tmp_path):
+    from pmad.backtest.frame import cached_listing
+    from pmad.ingest.cache import RawCache
+
+    cache = RawCache(tmp_path)
+    url = "https://gamma.test/markets/keyset"
+    a = [dict(row(1), id="1"), dict(row(2), id="2")]
+    cache.put(url, {"after_cursor": "x"}, {"markets": a, "next_cursor": "y"})
+    cache.put(url, {"after_cursor": "z"}, {"markets": [a[1], dict(row(3), id="3")]})  # second pass overlaps
+    rows = list(cached_listing(tmp_path, "https://gamma.test"))
+    assert len(rows) == 4
+    f = build_frame(rows, end_from="2025-05-01", end_to="2025-05-31", cfg=CFG, stop_after_created_past=None)
+    assert sorted(f.condition_ids) == sorted(row(n)["conditionId"] for n in (1, 2, 3))
+    assert f.counts["listed"] == 3
