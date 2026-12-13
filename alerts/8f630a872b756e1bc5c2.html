@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert 8f630a872b756e1bc5c2 · Polymarket Anomaly Detector</title>
+
+<style>
+  :root { --fg:#1d2330; --muted:#6b7385; --line:#e3e6ec; --bg:#fafbfc; --accent:#2f5bd3; --warn:#b4541a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  header { padding:12px 24px; border-bottom:1px solid var(--line); background:#fff; display:flex; gap:24px; align-items:baseline; }
+  header a.brand { font-weight:600; color:var(--fg); text-decoration:none; }
+  header a:not(.brand) { font-size:13px; }
+  main { padding:16px 24px 48px; max-width:1280px; }
+  a { color:var(--accent); }
+  .notice { background:#fff7ec; border:1px solid #f1d7b6; color:#6b3f12; padding:8px 12px; border-radius:6px; margin-bottom:16px; }
+  .muted { color:var(--muted); }
+  table { border-collapse:collapse; width:100%; background:#fff; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; overflow-wrap:anywhere; }
+  .mono a, td.mono { white-space:nowrap; }
+  details > summary { cursor:pointer; }
+  form.filters { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:12px; }
+  form.filters label { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:2px; }
+  input, select { font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:4px; background:#fff; }
+  .grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:16px; }
+  .card h2 { font-size:15px; margin:0 0 8px; }
+  .score { font-size:28px; font-weight:600; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; background:#eef1f8; font-size:12px; }
+  .bar { height:6px; background:#eef1f8; border-radius:3px; overflow:hidden; min-width:80px; }
+  .bar > span { display:block; height:100%; background:var(--accent); }
+  pre { background:#f4f5f8; padding:10px; border-radius:6px; overflow:auto; max-height:420px; }
+  svg.chart { width:100%; height:auto; background:#fff; }
+  svg .grid { stroke:#eef0f4; } svg .axis, svg .vlabel { fill:var(--muted); font-size:11px; }
+  svg .ctitle { fill:var(--fg); font-size:12px; font-weight:600; }
+  svg .price { fill:none; stroke:var(--accent); stroke-width:1.4; }
+  svg .marker { fill:var(--warn); stroke:#fff; stroke-width:1; }
+  svg .vline { stroke:#8a93a6; stroke-dasharray:4 3; } svg .vline.deciding_time { stroke:var(--warn); }
+  .pager { display:flex; gap:12px; align-items:center; margin-top:10px; }
+  .htmx-request { opacity:.6; transition:opacity .2s; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">Polymarket Anomaly Detector</a>
+  <span class="muted">Flagged activity requires review. It is not a finding of wrongdoing.</span>
+  <a href="https://github.com/skraptt/polymarket-anomaly-detector/blob/main/docs/writeup.md">Write-up</a><a href="https://github.com/skraptt/polymarket-anomaly-detector">GitHub</a>
+</header>
+<main>
+
+
+<p><a href="../index.html">← all alerts</a></p>
+<div class="notice">Flagged activity is a pattern that requires human review, not a finding of wrongdoing. Luck, fast reading of public news and hedging elsewhere produce the same patterns. Wallets are pseudonymous addresses; no attempt is made to identify who controls them.</div>
+<div class="card">
+  <div style="display:flex; gap:32px; align-items:baseline; flex-wrap:wrap">
+    <div><div class="muted">Score</div><div class="score">0.203</div>
+      <div class="muted">rule 0.290 × market risk 0.70</div></div>
+    <div><div class="muted">Rule</div><div><span class="pill">pre_resolution_concentration</span> v1.3</div></div>
+    <div><div class="muted">Market</div><div><a href="../markets/0x4c5701bcde0b8fb7d7f48c8e9d20245a6caa58c61a77f981fad98f2bfa0b1bc7.html">US x Iran ceasefire by April 7?</a></div>
+      <div class="muted">resolved: Yes 2026-04-11 00:28:39</div></div>
+  </div>
+  <p>Bought 500 USDC of &#39;Yes&#39; at an average 0.026 (implied 2.6%) between 27.1h and 24.6h before the deciding time (price: winner traded &gt;= 0.9 from here until resolution); that outcome won (payout 19,300 USDC).</p>
+  <p class="muted mono">alert 8f630a872b756e1bc5c2 · run 0419c265e561ffe9 · config e6e46dae436f5b1a · created 2026-12-13 19:04:07</p>
+</div>
+
+<div class="card"><svg class="chart" viewBox="0 0 900 280" role="img" aria-label="Price of &#x27;Yes&#x27; (dots: trades in this alert)" xmlns="http://www.w3.org/2000/svg"><text x="44" y="14" class="ctitle">Price of &#x27;Yes&#x27; (dots: trades in this alert)</text><line x1="44" x2="888" y1="252.0" y2="252.0" class="grid"/><text x="38" y="256.0" class="axis" text-anchor="end">0</text><line x1="44" x2="888" y1="194.5" y2="194.5" class="grid"/><text x="38" y="198.5" class="axis" text-anchor="end">0.25</text><line x1="44" x2="888" y1="137.0" y2="137.0" class="grid"/><text x="38" y="141.0" class="axis" text-anchor="end">0.5</text><line x1="44" x2="888" y1="79.5" y2="79.5" class="grid"/><text x="38" y="83.5" class="axis" text-anchor="end">0.75</text><line x1="44" x2="888" y1="22.0" y2="22.0" class="grid"/><text x="38" y="26.0" class="axis" text-anchor="end">1</text><text x="44.0" y="272" class="axis" text-anchor="start">2026-04-03 20:08</text><text x="888.0" y="272" class="axis" text-anchor="end">2026-04-10 23:11</text><line x1="532.8" x2="532.8" y1="22" y2="252" class="vline deciding_time"><title>deciding time</title></line><text x="536.8" y="32" class="vlabel" text-anchor="start">deciding time</text><polyline points="44.0,249.2 44.1,249.5 46.4,249.0 46.7,249.0 47.7,249.2 48.5,249.0 50.6,249.0 52.6,249.2 53.5,249.2 54.3,249.2 55.7,249.0 57.1,249.0 59.9,249.4 59.9,249.5 59.9,249.0 63.0,249.2 63.6,249.2 66.0,249.9 66.3,249.7 66.6,249.9 68.4,249.7 69.6,249.9 72.1,249.7 72.5,249.7 73.2,249.7 73.5,249.9 74.5,249.5 75.3,249.9 76.0,249.9 76.2,249.7 77.9,249.9 79.7,249.9 81.6,249.3 81.9,249.7 82.9,249.5 83.3,249.7 84.6,249.2 87.2,249.2 88.2,249.5 88.9,249.5 89.3,249.7 90.5,249.7 92.0,249.5 92.0,249.7 94.7,249.5 94.8,249.5 97.7,249.9 98.2,249.7 98.2,249.9 98.7,249.7 101.4,249.7 101.5,249.7 102.0,249.9 103.3,249.9 104.6,249.9 106.0,249.6 107.5,249.7 108.4,249.5 109.5,249.7 110.2,249.7 110.7,249.5 110.9,249.7 113.0,249.7 113.8,249.5 114.8,249.7 116.3,249.7 117.0,249.7 117.7,249.7 119.4,249.2 120.0,249.5 120.7,249.5 122.6,249.7 122.7,249.2 123.3,249.7 123.7,249.7 124.2,249.7 124.2,249.0 126.3,249.7 126.9,249.1 127.2,249.0 127.4,249.9 129.7,249.5 129.8,249.5 129.9,249.9 131.5,249.2 132.3,249.5 134.6,249.5 135.0,248.8 135.8,249.2 136.1,249.0 137.4,248.8 138.0,249.2 138.4,248.8 139.2,249.0 139.9,247.8 142.1,249.5 142.3,249.5 142.4,249.2 143.5,249.5 145.1,249.0 145.7,249.2 146.0,249.2 148.2,247.9 149.0,248.3 149.1,249.1 149.5,248.1 150.8,249.0 152.6,249.0 153.6,249.2 154.7,249.0 155.5,249.0 156.5,248.8 157.8,249.2 157.8,249.0 158.2,249.2 159.8,249.2 161.1,248.8 161.8,249.0 162.6,248.8 163.1,248.8 164.8,248.8 167.5,249.0 167.8,248.8 169.1,249.0 170.3,248.8 172.2,249.0 173.6,249.2 174.8,249.2 176.1,249.6 177.2,249.5 177.3,249.7 180.2,249.1 180.9,249.2 181.3,249.0 183.3,249.7 183.5,249.5 183.6,249.5 184.5,249.2 185.5,249.9 187.1,249.9 188.4,249.6 189.3,249.9 190.8,249.9 190.8,249.7 192.4,249.9 193.1,249.9 194.0,249.9 195.5,249.7 196.3,249.7 197.3,249.7 199.0,249.7 200.3,249.9 202.1,249.7 202.8,249.9 203.0,249.7 204.6,249.9 205.5,249.7 205.9,249.9 206.6,249.9 208.5,249.6 209.6,249.7 212.0,249.3 212.1,249.5 212.2,249.5 214.1,249.9 214.7,249.9 215.7,249.9 216.3,249.2 218.4,250.1 218.7,250.2 219.0,249.9 221.7,249.9 222.6,250.2 223.9,250.2 224.5,250.2 225.7,250.2 226.3,249.9 227.9,249.9 228.7,249.9 228.8,250.2 231.1,249.8 231.3,249.7 231.4,250.2 233.0,249.7 233.7,249.7 236.4,249.9 237.6,249.7 237.7,249.9 240.6,249.9 241.3,249.7 242.6,249.9 243.2,249.7 244.5,249.5 244.5,249.8 246.7,249.7 247.1,249.7 247.2,249.7 250.1,245.9 250.2,246.2 250.2,246.2 252.5,250.0 253.4,243.3 253.4,243.7 253.5,243.7 253.5,240.4 253.9,246.2 256.6,245.1 256.7,244.4 257.2,242.8 259.4,247.2 259.5,246.0 260.0,245.2 260.7,241.3 262.6,246.9 262.9,246.8 263.0,246.7 264.3,246.9 265.1,244.6 266.1,246.0 266.3,246.0 267.8,247.2 268.0,243.5 269.2,245.3 269.3,244.8 269.8,243.5 272.2,243.9 272.5,244.6 272.9,244.4 275.4,246.2 275.6,245.8 275.9,245.8 276.3,244.6 277.5,245.8 278.6,245.3 278.9,245.1 278.9,245.8 281.7,244.6 281.7,245.1 282.8,245.1 283.0,244.8 284.9,246.0 285.1,246.0 285.4,246.0 286.4,245.6 288.0,246.2 288.3,246.2 288.3,245.8 290.8,246.5 291.3,246.0 292.1,246.2 294.3,246.7 294.4,246.3 295.0,246.5 295.5,246.0 297.6,246.5 297.9,246.5 299.4,247.2 300.7,247.2 301.2,247.2 303.0,247.9 303.9,246.7 304.3,246.7 304.3,247.2 305.8,243.0 307.2,244.4 307.4,245.1 309.7,245.4 310.0,243.1 310.5,243.5 310.5,244.6 312.1,237.4 313.7,239.8 313.7,239.8 314.0,240.0 314.1,237.7 316.7,239.6 316.9,239.6 318.0,238.7 319.2,243.0 320.0,242.4 320.1,242.7 320.3,243.0 320.6,236.2 323.2,241.3 323.6,240.6 325.5,242.8 325.7,240.6 326.3,241.0 326.7,241.6 327.6,241.4 328.4,243.7 329.3,243.0 329.9,243.0 330.1,243.7 330.1,241.4 332.7,242.6 332.8,242.6 333.6,244.8 335.8,238.2 335.9,238.2 335.9,237.9 336.6,242.3 337.6,197.4 339.1,234.8 339.1,234.8 339.5,233.1 341.7,242.8 342.2,239.1 342.3,240.3 343.0,241.4 345.0,237.2 345.4,238.9 345.5,238.9 345.9,236.6 347.7,243.9 348.4,239.1 348.6,239.2 348.6,237.8 349.1,243.5 351.8,241.9 351.8,242.3 354.0,242.8 354.6,241.4 354.9,242.1 355.0,241.1 355.2,240.7 358.0,245.4 358.1,244.6 358.2,244.9 358.2,243.0 361.2,243.1 361.4,243.0 362.3,241.6 363.1,244.0 364.4,243.5 364.5,243.3 366.2,243.7 366.9,242.6 367.6,242.6 367.7,242.5 370.3,241.3 370.5,243.0 370.6,243.0 370.8,242.8 370.9,242.3 373.3,247.4 374.0,246.0 374.0,246.0 375.4,246.7 376.5,233.8 377.1,244.2 377.2,244.6 378.5,245.1 379.1,241.2 380.2,243.9 380.4,244.6 381.4,243.9 382.4,246.3 383.4,245.6 383.5,245.3 384.1,245.1 384.6,246.2 386.7,245.3 386.7,245.6 387.9,246.9 389.8,246.7 389.9,246.1 390.1,246.2 391.3,244.6 393.0,245.6 393.2,245.6 393.6,244.6 396.2,246.4 396.2,244.3 396.9,246.1 396.9,243.7 399.3,245.6 399.4,246.0 399.5,245.3 401.8,247.4 402.5,246.5 402.6,246.2 404.2,244.7 404.2,247.4 405.6,246.7 405.9,246.7 407.6,246.0 408.6,247.4 408.9,246.9 409.0,247.4 409.0,246.8 409.7,247.9 412.0,247.6 412.2,247.4 413.5,247.4 413.8,246.5 415.1,247.2 415.3,247.2 415.4,247.4 417.0,245.8 418.2,246.7 418.6,246.9 419.1,246.9 420.4,245.9 421.6,246.5 421.6,246.5 421.7,246.7 424.3,245.8 424.6,246.2 424.8,245.6 426.4,243.5 427.3,246.9 427.9,246.9 428.0,246.9 428.7,245.9 429.9,247.4 430.9,247.2 431.1,246.9 432.2,246.2 433.8,247.4 434.2,247.4 434.3,247.2 435.9,246.2 436.6,247.6 437.1,247.4 437.5,247.6 438.2,247.9 438.8,247.2 440.3,247.2 440.6,247.6 442.5,247.2 443.7,247.2 443.8,247.2 443.8,247.4 446.6,245.9 446.9,246.0 447.0,245.8 447.6,246.5 447.7,242.8 450.0,245.6 450.2,245.8 451.0,246.5 452.7,243.3 453.2,243.8 453.5,244.2 456.3,246.5 456.4,246.0 456.6,246.2 458.9,247.0 459.3,241.8 459.6,242.0 459.7,244.2 460.1,240.5 460.1,247.4 462.8,243.3 462.9,243.5 463.0,243.5 465.2,239.4 465.8,242.5 466.0,241.8 467.8,238.3 469.1,244.9 469.1,244.6 469.2,244.4 469.6,242.0 472.3,246.9 472.4,246.7 472.5,247.4 475.2,246.2 475.5,246.9 475.5,246.7 477.3,246.2 478.1,247.6 478.7,246.5 478.7,246.5 481.6,243.6 481.9,244.6 481.9,245.2 482.6,246.5 483.6,242.1 485.0,243.5 485.1,244.1 485.1,244.2 488.1,241.2 488.1,242.5 488.3,242.4 489.6,241.7 489.9,244.3 491.4,243.9 491.4,243.3 491.9,243.3 493.5,246.2 494.5,244.4 494.6,244.4 494.7,244.6 497.4,238.4 497.7,241.9 497.8,241.6 497.8,243.3 498.2,235.9 500.9,238.7 500.9,239.7 500.9,238.2 504.1,243.3 504.1,243.5 504.1,244.0 504.6,240.4 507.2,243.0 507.2,243.7 507.4,243.7 509.6,238.7 510.3,239.9 510.5,239.8 510.8,238.8 511.6,242.3 513.6,241.6 513.6,241.9 513.7,242.3 515.9,173.8 516.8,224.7 516.8,226.7 517.1,229.5 518.2,137.0 519.9,213.8 519.9,218.9 520.3,219.8 521.6,164.6 523.1,198.5 523.1,198.4 523.8,214.3 525.8,155.4 526.3,181.9 526.3,178.4 526.4,148.8 529.0,182.8 529.5,173.5 529.5,172.7 529.9,197.6 531.8,29.1 532.6,45.0 532.6,48.8 532.6,49.6 533.9,24.3 535.8,25.7 535.8,26.4 535.9,26.6 538.7,23.4 539.0,23.6 539.0,23.4 539.8,24.4 541.7,23.2 542.1,23.2 542.2,23.2 542.2,23.4 542.4,22.5 545.3,22.7 545.3,22.7 545.7,22.5 546.1,22.9 548.4,22.7 548.6,22.9 548.8,22.7 551.1,23.2 551.6,23.2 551.7,23.2 552.8,22.7 554.8,22.9 554.9,22.9 554.9,22.7 558.0,22.9 558.1,22.9 558.6,23.2 560.0,22.7 561.2,23.2 561.3,23.2 562.5,22.7 564.4,22.9 564.4,22.7 564.4,22.9 567.5,22.9 567.6,22.9 567.7,22.7 568.6,23.2 570.7,22.9 570.8,22.9 570.9,22.7 571.7,23.2 573.8,22.9 573.9,22.9 574.8,22.7 575.0,23.2 577.0,22.9 577.1,22.9 578.1,22.7 580.2,22.9 580.3,22.9 580.7,22.7 583.3,22.7 583.4,22.9 583.6,22.7 586.4,22.7 586.6,22.9 586.6,22.7 589.7,22.9 589.8,22.9 590.0,22.7 592.9,22.9 592.9,22.9 594.0,22.7 596.0,22.9 596.2,22.9 596.5,22.7 599.3,22.9 599.3,22.9 599.4,22.7 602.4,22.9 602.4,22.9 602.9,22.7 605.6,22.9 605.7,22.9 605.8,22.7 608.8,22.9 608.9,22.9 609.0,22.7 609.2,23.2 611.9,23.2 612.0,23.2 612.0,22.9 615.1,23.2 615.2,23.2 615.5,22.9 617.5,23.6 618.3,23.6 618.3,23.6 620.3,23.1 621.4,23.4 621.5,23.4 624.1,22.9 624.6,22.9 624.8,23.2 625.4,22.9 627.8,23.2 627.9,23.2 628.0,22.9 629.3,23.8 631.0,23.4 631.0,23.4 631.3,23.6 631.3,23.2 634.2,23.4 634.2,23.4 634.4,23.2 634.9,23.6 637.3,23.4 637.5,23.6 638.3,23.2 638.5,42.3 640.5,24.1 640.5,24.1 640.9,24.3 643.5,23.4 643.6,23.8 643.7,23.6 643.7,23.8 643.8,23.4 646.7,23.6 647.1,23.6 648.2,23.2 650.0,23.4 650.1,23.4 650.3,23.2 653.2,23.2 653.2,23.2 653.2,23.4 656.3,22.9 656.4,23.2 657.8,22.5 659.5,22.5 659.5,22.5 659.6,22.7 662.6,22.7 663.0,22.5 663.0,22.7 663.1,22.5 665.9,22.5 666.0,22.7 666.0,22.5 669.0,22.7 669.1,22.5 669.2,22.7 672.2,22.7 672.4,22.7 673.8,22.2 675.4,22.2 675.4,22.5 675.9,22.7 678.0,22.4 678.3,22.5 678.7,22.5 678.7,22.2 679.8,22.7 681.7,22.2 681.8,22.5 684.1,22.2 684.8,22.5 685.0,22.5 685.9,22.2 688.1,22.5 688.2,22.5 688.2,22.2 691.2,22.5 691.3,22.5 691.7,22.2 694.3,22.2 694.5,22.5 694.9,22.2 697.2,22.2 697.8,22.2 697.9,22.5 700.7,22.2 701.3,22.5 701.9,22.2 703.6,22.7 703.7,22.5 704.0,22.5 704.1,22.7 707.0,22.7 707.3,22.5 707.3,22.7 710.3,22.5 710.4,22.7 710.5,22.5 713.5,22.5 713.5,22.5 713.6,22.2 716.7,22.5 716.8,22.5 717.0,22.2 719.8,22.5 719.8,22.2 719.9,22.5 722.9,22.2 723.1,22.2 723.5,22.5 726.1,22.5 726.2,22.5 726.4,22.2 729.3,22.2 729.4,22.5 729.4,22.2 732.5,22.5 732.6,22.2 732.6,22.5 735.6,22.5 735.8,22.2 736.0,22.5 738.8,22.5 738.9,22.2 739.0,22.5 742.0,22.2 742.0,22.2 742.1,22.5 745.2,22.5 745.4,22.5 746.0,22.2 748.2,22.2 748.6,22.2 748.7,22.5 751.5,22.2 751.6,22.2 754.6,22.2 754.8,22.2 756.8,22.5 757.7,22.2 757.9,22.2 758.4,22.5 761.0,22.2 761.2,22.2 763.7,22.2 764.3,22.2 767.3,22.2 767.7,22.2 770.6,22.2 770.6,22.2 773.5,22.2 774.1,22.2 776.9,22.2 777.2,22.2 779.9,22.2 780.2,22.2 783.2,22.2 783.4,22.2 785.8,22.2 786.8,22.2 789.6,22.2 790.2,22.2 792.8,22.2 792.8,22.2 795.6,22.2 796.0,22.2 798.5,22.2 799.3,22.2 802.1,22.2 803.3,22.2 805.3,22.2 805.7,22.2 808.0,22.2 808.7,22.2 811.7,22.2 812.1,22.2 814.1,22.2 815.1,22.2 818.0,22.2 818.6,22.2 821.1,22.2 821.6,22.2 824.5,22.2 824.7,22.2 827.1,22.2 827.8,22.2 830.9,22.2 831.0,22.2 833.8,22.2 834.1,22.2 837.1,22.2 837.3,22.2 840.4,22.2 840.4,22.2 843.3,22.2 843.8,22.2 846.6,22.2 846.9,22.2 849.2,22.2 850.2,22.2 853.1,22.2 853.1,22.2 856.3,22.2 856.5,22.2 859.4,22.2 859.7,22.2 861.8,22.2 862.8,22.2 865.3,22.2 866.1,22.2 868.9,22.2 869.2,22.2 872.1,22.2 872.4,22.2 875.1,22.2 875.6,22.2 878.3,22.2 878.7,22.2 881.6,22.2 882.0,22.2 884.4,22.2 884.8,22.2 888.0,22.2" class="price"/><circle cx="399.0" cy="244.9" r="4" class="marker flagged"><title>BUY 307 USDC of Yes @ 0.031 (w-9507aa00, 2026-04-06 20:04:35)</title></circle><circle cx="409.0" cy="246.8" r="4" class="marker flagged"><title>BUY 46 USDC of Yes @ 0.023 (w-9507aa00, 2026-04-06 22:06:49)</title></circle><circle cx="411.1" cy="247.4" r="4" class="marker flagged"><title>BUY 148 USDC of Yes @ 0.020 (w-9507aa00, 2026-04-06 22:32:29)</title></circle></svg>
+  <p class="muted">Line: price of the market's first outcome from its trades (dust under 10 USDC left out). Dots: trades in this alert, at the first outcome's price.
+  </p></div>
+
+<div class="grid2">
+  <div class="card"><h2>Why this score</h2>
+    <table><thead><tr><th>Factor</th><th class="num">Value</th><th></th><th class="num">Weight</th></tr></thead><tbody>
+    
+      <tr><td>size</td><td class="num">0.000</td>
+        <td><div class="bar"><span style="width:0.0%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>price</td><td class="num">0.870</td>
+        <td><div class="bar"><span style="width:87.0%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>timing</td><td class="num">0.486</td>
+        <td><div class="bar"><span style="width:48.6%"></span></div></td>
+        <td class="num">0.0</td></tr>
+    
+      <tr><td>repeat</td><td class="num">0.000</td>
+        <td><div class="bar"><span style="width:0.0%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+    </tbody></table>
+    <p class="muted">The rule score is the weighted mean of these factors. See the rule's description in docs/methodology.md.</p>
+  </div>
+  
+  <div class="card"><h2>Market outcome risk: 0.70</h2>
+    
+    <p>Category <b>government_decisions</b>: the question contains <code title="pattern: \b(pardon|executive order|signs?|veto|tariffs?|sanctions?|ceasefire|invade|capture|deport|indicted|sentenced|verdict|ruling|supreme court|fed|fomc|rate cut|rate hike|interest rates?|emergency|strikes?|seize|recapture|enter|target|airspace|military|missile|nuclear test|diplomatic|agrees?|deal|bill|enacted|arrested|rescind|ban)\b">ceasefire</code>.</p>
+    
+    <p class="muted">How plausible it is that a few people know or decide this outcome early. Config version 1.0.</p>
+  </div>
+  
+  <div class="card"><h2>Measured</h2>
+    <table><tbody>
+      <tr><td>wallet</td><td class="mono">w-9507aa00</td></tr>
+      <tr><td>deciding_time</td><td class="mono">2026-04-07 23:11:21</td></tr>
+      <tr><td>deciding_time_source</td><td class="mono">price: winner traded &gt;= 0.9 from here until resolution</td></tr>
+      <tr><td>resolved_at</td><td class="mono">2026-04-11 00:28:39</td></tr>
+      <tr><td>position_usdc</td><td class="mono">500.27</td></tr>
+      <tr><td>position_shares</td><td class="mono">19299.89</td></tr>
+      <tr><td>avg_entry_price</td><td class="mono">0.0259</td></tr>
+      <tr><td>payout_usdc</td><td class="mono">19299.89</td></tr>
+      <tr><td>profit_usdc</td><td class="mono">18799.62</td></tr>
+      <tr><td>hours_before_first_buy</td><td class="mono">27.11</td></tr>
+      <tr><td>hours_before_last_buy</td><td class="mono">24.65</td></tr></tbody></table>
+  </div>
+  <div class="card"><h2>Thresholds (rule config)</h2>
+    <table><tbody>
+      <tr><td>max_entry_price</td><td class="mono">0.2</td></tr>
+      <tr><td>window_hours</td><td class="mono">48.0</td></tr>
+      <tr><td>min_position_usdc</td><td class="mono">500.0</td></tr>
+      <tr><td>saturate_position_usdc</td><td class="mono">25000.0</td></tr>
+      <tr><td>deciding_time_method</td><td class="mono">price</td></tr>
+      <tr><td>price_decided_threshold</td><td class="mono">0.9</td></tr>
+      <tr><td>price_min_trade_usdc</td><td class="mono">10.0</td></tr>
+      <tr><td>use_end_date_if_unresolved</td><td class="mono">False</td></tr>
+      <tr><td>require_complete_market</td><td class="mono">True</td></tr>
+      <tr><td>history_start_month</td><td class="mono">2022-11</td></tr>
+      <tr><td>score_weights</td><td class="mono">{&#39;size&#39;: 1.0, &#39;price&#39;: 1.0, &#39;timing&#39;: 0.0, &#39;repeat&#39;: 1.0}</td></tr>
+      <tr><td>repeat_saturate_wins</td><td class="mono">2</td></tr></tbody></table>
+  </div>
+</div>
+
+
+
+
+
+
+
+<div class="card"><h2>Trades (3)</h2>
+  <table><thead><tr><th>Time (UTC)</th><th>Wallet</th><th>Side</th><th>Outcome</th><th class="num">Price</th><th class="num">USDC</th><th>Role</th><th>Market</th><th>Tx</th></tr></thead><tbody>
+  <tr><td>2026-04-06 20:04:35</td><td class="mono">w-9507aa00</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.031</td><td class="num">307</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-85355754</td></tr><tr><td>2026-04-06 22:06:49</td><td class="mono">w-9507aa00</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.023</td><td class="num">46</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-6901e141</td></tr><tr><td>2026-04-06 22:32:29</td><td class="mono">w-9507aa00</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.020</td><td class="num">148</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-904febf0</td></tr>
+  </tbody></table></div>
+
+<details class="card"><summary>Full evidence (JSON)</summary><pre>{
+  &#34;rule_id&#34;: &#34;pre_resolution_concentration&#34;,
+  &#34;rule_version&#34;: &#34;1.3&#34;,
+  &#34;thresholds&#34;: {
+    &#34;max_entry_price&#34;: 0.2,
+    &#34;window_hours&#34;: 48.0,
+    &#34;min_position_usdc&#34;: 500.0,
+    &#34;saturate_position_usdc&#34;: 25000.0,
+    &#34;deciding_time_method&#34;: &#34;price&#34;,
+    &#34;price_decided_threshold&#34;: 0.9,
+    &#34;price_min_trade_usdc&#34;: 10.0,
+    &#34;use_end_date_if_unresolved&#34;: false,
+    &#34;deciding_time_overrides&#34;: {},
+    &#34;require_complete_market&#34;: true,
+    &#34;history_start_month&#34;: &#34;2022-11&#34;,
+    &#34;score_weights&#34;: {
+      &#34;size&#34;: 1.0,
+      &#34;price&#34;: 1.0,
+      &#34;timing&#34;: 0.0,
+      &#34;repeat&#34;: 1.0
+    },
+    &#34;repeat_saturate_wins&#34;: 2
+  },
+  &#34;summary&#34;: &#34;Bought 500 USDC of &#39;Yes&#39; at an average 0.026 (implied 2.6%) between 27.1h and 24.6h before the deciding time (price: winner traded &gt;= 0.9 from here until resolution); that outcome won (payout 19,300 USDC).&#34;,
+  &#34;market&#34;: {
+    &#34;condition_id&#34;: &#34;0x4c5701bcde0b8fb7d7f48c8e9d20245a6caa58c61a77f981fad98f2bfa0b1bc7&#34;,
+    &#34;question&#34;: &#34;US x Iran ceasefire by April 7?&#34;,
+    &#34;slug&#34;: &#34;us-x-iran-ceasefire-by-april-7&#34;,
+    &#34;winning_outcome&#34;: &#34;Yes&#34;
+  },
+  &#34;measured&#34;: {
+    &#34;wallet&#34;: &#34;w-9507aa00&#34;,
+    &#34;deciding_time&#34;: &#34;2026-04-07 23:11:21&#34;,
+    &#34;deciding_time_source&#34;: &#34;price: winner traded &gt;= 0.9 from here until resolution&#34;,
+    &#34;resolved_at&#34;: &#34;2026-04-11 00:28:39&#34;,
+    &#34;position_usdc&#34;: 500.27,
+    &#34;position_shares&#34;: 19299.89,
+    &#34;avg_entry_price&#34;: 0.0259,
+    &#34;payout_usdc&#34;: 19299.89,
+    &#34;profit_usdc&#34;: 18799.62,
+    &#34;hours_before_first_buy&#34;: 27.11,
+    &#34;hours_before_last_buy&#34;: 24.65
+  },
+  &#34;late_longshots_elsewhere&#34;: [],
+  &#34;score_factors&#34;: {
+    &#34;size&#34;: 0.0001,
+    &#34;price&#34;: 0.8704,
+    &#34;timing&#34;: 0.4865,
+    &#34;repeat&#34;: 0.0
+  },
+  &#34;score_weights&#34;: {
+    &#34;size&#34;: 1.0,
+    &#34;price&#34;: 1.0,
+    &#34;timing&#34;: 0.0,
+    &#34;repeat&#34;: 1.0
+  },
+  &#34;trades&#34;: [
+    {
+      &#34;trade_id&#34;: &#34;t-00fbe639&#34;,
+      &#34;tx_hash&#34;: &#34;tx-85355754&#34;,
+      &#34;timestamp&#34;: &#34;2026-04-06 20:04:35&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;82855088893985825781350466813737280564000275725006328179621744619327480699369&#34;,
+      &#34;price&#34;: 0.031,
+      &#34;size&#34;: 9888.29,
+      &#34;notional_usdc&#34;: 306.54,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-6b0abf43&#34;,
+      &#34;tx_hash&#34;: &#34;tx-6901e141&#34;,
+      &#34;timestamp&#34;: &#34;2026-04-06 22:06:49&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;82855088893985825781350466813737280564000275725006328179621744619327480699369&#34;,
+      &#34;price&#34;: 0.022752285,
+      &#34;size&#34;: 2000.0,
+      &#34;notional_usdc&#34;: 45.5,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-01c712b9&#34;,
+      &#34;tx_hash&#34;: &#34;tx-904febf0&#34;,
+      &#34;timestamp&#34;: &#34;2026-04-06 22:32:29&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;82855088893985825781350466813737280564000275725006328179621744619327480699369&#34;,
+      &#34;price&#34;: 0.02,
+      &#34;size&#34;: 7411.6,
+      &#34;notional_usdc&#34;: 148.23,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    }
+  ],
+  &#34;run_id&#34;: &#34;0419c265e561ffe9&#34;,
+  &#34;config_hash&#34;: &#34;e6e46dae436f5b1a&#34;,
+  &#34;anomaly_score&#34;: 0.2902,
+  &#34;market_risk&#34;: {
+    &#34;score&#34;: 0.7,
+    &#34;source&#34;: &#34;category&#34;,
+    &#34;category&#34;: &#34;government_decisions&#34;,
+    &#34;pattern&#34;: &#34;\\b(pardon|executive order|signs?|veto|tariffs?|sanctions?|ceasefire|invade|capture|deport|indicted|sentenced|verdict|ruling|supreme court|fed|fomc|rate cut|rate hike|interest rates?|emergency|strikes?|seize|recapture|enter|target|airspace|military|missile|nuclear test|diplomatic|agrees?|deal|bill|enacted|arrested|rescind|ban)\\b&#34;,
+    &#34;field&#34;: &#34;question&#34;,
+    &#34;matched_text&#34;: &#34;ceasefire&#34;,
+    &#34;version&#34;: &#34;1.0&#34;
+  }
+}</pre>
+  <p class="muted">Re-derive this alert from the stored trades with the config stored for run 0419c265e561ffe9 (table <code>rule_runs</code>, config hash e6e46dae436f5b1a).</p></details>
+
+</main>
+</body>
+</html>

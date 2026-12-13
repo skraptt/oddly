@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert 17e23d6b11e787857361 · Polymarket Anomaly Detector</title>
+
+<style>
+  :root { --fg:#1d2330; --muted:#6b7385; --line:#e3e6ec; --bg:#fafbfc; --accent:#2f5bd3; --warn:#b4541a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  header { padding:12px 24px; border-bottom:1px solid var(--line); background:#fff; display:flex; gap:24px; align-items:baseline; }
+  header a.brand { font-weight:600; color:var(--fg); text-decoration:none; }
+  header a:not(.brand) { font-size:13px; }
+  main { padding:16px 24px 48px; max-width:1280px; }
+  a { color:var(--accent); }
+  .notice { background:#fff7ec; border:1px solid #f1d7b6; color:#6b3f12; padding:8px 12px; border-radius:6px; margin-bottom:16px; }
+  .muted { color:var(--muted); }
+  table { border-collapse:collapse; width:100%; background:#fff; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; overflow-wrap:anywhere; }
+  .mono a, td.mono { white-space:nowrap; }
+  details > summary { cursor:pointer; }
+  form.filters { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:12px; }
+  form.filters label { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:2px; }
+  input, select { font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:4px; background:#fff; }
+  .grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:16px; }
+  .card h2 { font-size:15px; margin:0 0 8px; }
+  .score { font-size:28px; font-weight:600; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; background:#eef1f8; font-size:12px; }
+  .bar { height:6px; background:#eef1f8; border-radius:3px; overflow:hidden; min-width:80px; }
+  .bar > span { display:block; height:100%; background:var(--accent); }
+  pre { background:#f4f5f8; padding:10px; border-radius:6px; overflow:auto; max-height:420px; }
+  svg.chart { width:100%; height:auto; background:#fff; }
+  svg .grid { stroke:#eef0f4; } svg .axis, svg .vlabel { fill:var(--muted); font-size:11px; }
+  svg .ctitle { fill:var(--fg); font-size:12px; font-weight:600; }
+  svg .price { fill:none; stroke:var(--accent); stroke-width:1.4; }
+  svg .marker { fill:var(--warn); stroke:#fff; stroke-width:1; }
+  svg .vline { stroke:#8a93a6; stroke-dasharray:4 3; } svg .vline.deciding_time { stroke:var(--warn); }
+  .pager { display:flex; gap:12px; align-items:center; margin-top:10px; }
+  .htmx-request { opacity:.6; transition:opacity .2s; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">Polymarket Anomaly Detector</a>
+  <span class="muted">Flagged activity requires review. It is not a finding of wrongdoing.</span>
+  <a href="https://github.com/skraptt/polymarket-anomaly-detector/blob/main/docs/writeup.md">Write-up</a><a href="https://github.com/skraptt/polymarket-anomaly-detector">GitHub</a>
+</header>
+<main>
+
+
+<p><a href="../index.html">← all alerts</a></p>
+<div class="notice">Flagged activity is a pattern that requires human review, not a finding of wrongdoing. Luck, fast reading of public news and hedging elsewhere produce the same patterns. Wallets are pseudonymous addresses; no attempt is made to identify who controls them.</div>
+<div class="card">
+  <div style="display:flex; gap:32px; align-items:baseline; flex-wrap:wrap">
+    <div><div class="muted">Score</div><div class="score">0.325</div>
+      <div class="muted">rule 0.649 × market risk 0.50</div></div>
+    <div><div class="muted">Rule</div><div><span class="pill">coordinated_wallets</span> v1.0</div></div>
+    <div><div class="muted">Market</div><div><a href="../markets/0x09d7e2f0e3a0e3df610dd375c1681127e73fc37bfc758a93d040c953ddc32740.html">Will 50-74 ships transit the Strait of Hormuz between July 20-July 26?</a></div>
+      <div class="muted">resolved: No 2026-08-04 20:25:57</div></div>
+  </div>
+  <p>3 wallets bought the same outcome within 60s of each other in 5 market(s); the closest pair did so in 5 markets, 62% of the loaded markets the more active of the two bought in (median gap 1s, 14,040 USDC in these entries). Shared funding was not checked.</p>
+  <p class="muted mono">alert 17e23d6b11e787857361 · run 0419c265e561ffe9 · config e6e46dae436f5b1a · created 2026-12-13 19:04:09</p>
+</div>
+
+<div class="card"><svg class="chart" viewBox="0 0 900 280" role="img" aria-label="Price of &#x27;Yes&#x27; (dots: trades in this alert)" xmlns="http://www.w3.org/2000/svg"><text x="44" y="14" class="ctitle">Price of &#x27;Yes&#x27; (dots: trades in this alert)</text><line x1="44" x2="888" y1="252.0" y2="252.0" class="grid"/><text x="38" y="256.0" class="axis" text-anchor="end">0</text><line x1="44" x2="888" y1="194.5" y2="194.5" class="grid"/><text x="38" y="198.5" class="axis" text-anchor="end">0.25</text><line x1="44" x2="888" y1="137.0" y2="137.0" class="grid"/><text x="38" y="141.0" class="axis" text-anchor="end">0.5</text><line x1="44" x2="888" y1="79.5" y2="79.5" class="grid"/><text x="38" y="83.5" class="axis" text-anchor="end">0.75</text><line x1="44" x2="888" y1="22.0" y2="22.0" class="grid"/><text x="38" y="26.0" class="axis" text-anchor="end">1</text><text x="44.0" y="272" class="axis" text-anchor="start">2026-08-02 01:31</text><text x="888.0" y="272" class="axis" text-anchor="end">2026-08-04 20:25</text><line x1="888.0" x2="888.0" y1="22" y2="252" class="vline resolved_at"><title>resolved</title></line><text x="884.0" y="32" class="vlabel" text-anchor="end">resolved</text><polyline points="44.0,42.7 127.6,42.7 127.7,42.7 140.0,42.7 194.2,42.7 209.7,38.1 210.5,35.8 273.3,35.8 440.9,38.1 492.1,42.0 493.3,58.8 494.1,56.5 526.4,49.6 576.2,49.6 585.4,56.5 585.6,56.5 585.8,56.5 669.0,56.5 719.7,61.1 771.7,96.4 772.8,57.8 787.4,65.7 787.4,65.7 790.8,54.2 811.2,49.6 817.9,49.6 819.9,49.6 820.2,51.9 820.4,51.9 820.6,51.9 823.5,134.6 823.5,158.9 823.5,160.4 823.5,160.0 823.5,164.6 823.5,164.6 823.6,163.9 823.6,164.6 823.6,164.6 823.6,164.6 823.6,164.6 823.6,164.6 824.8,171.8 824.9,176.1 825.2,176.1 825.4,176.1 825.4,176.1 825.4,127.8 825.5,176.1 826.1,176.1 826.1,184.2 826.1,173.1 826.1,185.3 826.3,180.7 826.3,180.7 826.5,181.1 826.5,183.0 826.5,183.0 826.6,185.3 826.7,185.3 826.7,190.6 826.7,185.3 826.8,196.8 826.8,196.8 826.9,196.8 826.9,196.8 826.9,196.8 826.9,196.8 827.0,196.8 827.0,205.9 827.0,208.3 827.0,208.3 827.0,208.3 827.0,208.3 827.0,208.3 827.1,208.3 827.1,208.3 827.1,208.3 827.3,208.3 827.3,208.3 827.3,208.3 827.3,208.3 827.3,208.3 827.3,215.9 827.3,229.0 827.3,229.0 827.3,229.0 827.3,229.0 827.4,229.0 827.7,226.7 827.8,226.7 828.0,217.5 828.3,215.2 828.4,217.5 828.5,222.1 828.6,226.0 829.5,222.1 829.5,220.4 829.6,222.1 829.9,222.1 829.9,224.4 829.9,223.0 829.9,224.4 829.9,224.4 829.9,217.5 829.9,215.9 830.0,224.4 830.0,224.4 830.0,226.7 830.0,226.7 830.1,226.7 830.1,226.7 830.2,226.7 830.2,226.7 830.2,226.7 830.2,229.0 830.2,226.7 830.2,227.4 830.2,229.0 830.5,229.0 830.5,229.0 830.5,229.0 830.5,229.0 830.5,233.9 830.6,238.2 830.9,238.2 830.9,238.2 830.9,238.2 830.9,238.2 830.9,238.2 830.9,238.2 830.9,238.2 830.9,238.2 831.0,238.2 831.0,238.2 833.0,249.0 833.1,249.5 833.1,249.5 833.2,249.7 833.2,249.7 833.2,240.6 833.4,251.1 833.5,251.0 833.5,245.3 834.7,251.3 834.8,251.3 834.8,251.3 834.8,251.3 834.8,251.3 834.8,251.3 834.8,251.3 834.8,251.3 834.8,251.3 834.8,251.3 834.8,251.3 834.8,251.3 834.8,251.3 834.8,251.3 834.8,251.3 839.2,247.9 845.1,250.8 847.1,250.8 867.8,251.6 888.0,251.8" class="price"/><circle cx="827.0" cy="208.3" r="4" class="marker flagged"><title>BUY 138 USDC of No @ 0.810 (w-06588e7b, 2026-08-04 15:35:36)</title></circle><circle cx="827.1" cy="208.3" r="4" class="marker flagged"><title>BUY 121 USDC of No @ 0.810 (w-0e545501, 2026-08-04 15:36:15)</title></circle><circle cx="829.9" cy="224.4" r="4" class="marker flagged"><title>BUY 194 USDC of No @ 0.880 (w-06588e7b, 2026-08-04 15:49:36)</title></circle><circle cx="829.9" cy="224.4" r="4" class="marker flagged"><title>BUY 283 USDC of No @ 0.880 (w-b677a9ba, 2026-08-04 15:49:38)</title></circle><circle cx="830.0" cy="226.7" r="4" class="marker flagged"><title>BUY 193 USDC of No @ 0.890 (w-b677a9ba, 2026-08-04 15:50:11)</title></circle></svg>
+  <p class="muted">Line: price of the market's first outcome from its trades (dust under 10 USDC left out). Dots: trades in this alert, at the first outcome's price.
+  This alert spans several markets; the chart shows the one it is attached to.</p></div>
+
+<div class="grid2">
+  <div class="card"><h2>Why this score</h2>
+    <table><thead><tr><th>Factor</th><th class="num">Value</th><th></th><th class="num">Weight</th></tr></thead><tbody>
+    
+      <tr><td>repetition</td><td class="num">0.569</td>
+        <td><div class="bar"><span style="width:56.9%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>overlap</td><td class="num">0.250</td>
+        <td><div class="bar"><span style="width:25.0%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>tightness</td><td class="num">0.983</td>
+        <td><div class="bar"><span style="width:98.3%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>size</td><td class="num">0.796</td>
+        <td><div class="bar"><span style="width:79.6%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+    </tbody></table>
+    <p class="muted">The rule score is the weighted mean of these factors. See the rule's description in docs/methodology.md.</p>
+  </div>
+  
+  <div class="card"><h2>Market outcome risk: 0.50</h2>
+    
+    <p>No category matched; the default applies.</p>
+    <p class="muted">How plausible it is that a few people know or decide this outcome early. Config version 1.0.</p>
+  </div>
+  
+  <div class="card"><h2>Measured</h2>
+    <table><tbody>
+      <tr><td>shared_markets</td><td class="mono">5</td></tr>
+      <tr><td>median_gap_seconds</td><td class="mono">1.0</td></tr>
+      <tr><td>group_usdc</td><td class="mono">14039.68</td></tr>
+      <tr><td>attached_market</td><td class="mono">most recent shared entry</td></tr>
+      <tr><td>funding_checked</td><td class="mono">False</td></tr></tbody></table>
+  </div>
+  <div class="card"><h2>Thresholds (rule config)</h2>
+    <table><tbody>
+      <tr><td>max_gap_seconds</td><td class="mono">60.0</td></tr>
+      <tr><td>min_trade_usdc</td><td class="mono">100.0</td></tr>
+      <tr><td>min_shared_markets</td><td class="mono">3</td></tr>
+      <tr><td>saturate_shared_markets</td><td class="mono">10</td></tr>
+      <tr><td>min_overlap_share</td><td class="mono">0.5</td></tr>
+      <tr><td>saturate_group_usdc</td><td class="mono">50000.0</td></tr>
+      <tr><td>taker_only</td><td class="mono">True</td></tr>
+      <tr><td>score_weights</td><td class="mono">{&#39;repetition&#39;: 1.0, &#39;overlap&#39;: 1.0, &#39;tightness&#39;: 1.0, &#39;size&#39;: 1.0}</td></tr></tbody></table>
+  </div>
+</div>
+
+
+
+
+
+
+<div class="card"><h2>Wallet pairs (2)</h2>
+  <table><thead><tr><th>Wallets</th><th class="num">Overlap</th><th>Shared markets</th></tr></thead><tbody>
+  <tr><td class="mono">w-06588e7b<br>w-0e545501</td><td class="num">57.1%</td>
+    <td><a href="../markets/0x09d7e2f0e3a0e3df610dd375c1681127e73fc37bfc758a93d040c953ddc32740.html">Will 50-74 ships transit the Strait of Hormuz between July 20-July 26?</a><br><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">Will Apple be the largest company in the world by market cap on July 3</a><br><a href="../markets/0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62.html">Will Rodri win the Golden Ball at the 2026 FIFA World Cup?</a><br><a href="../markets/0xf60b64942f0cfbc3916aba1678929924c209c312a1daba7fbfb7f712d916a675.html">Will NVIDIA be the second-largest company in the world by market cap o</a><br></td></tr><tr><td class="mono">w-06588e7b<br>w-b677a9ba</td><td class="num">62.5%</td>
+    <td><a href="../markets/0x09d7e2f0e3a0e3df610dd375c1681127e73fc37bfc758a93d040c953ddc32740.html">Will 50-74 ships transit the Strait of Hormuz between July 20-July 26?</a><br><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">Will Apple be the largest company in the world by market cap on July 3</a><br><a href="../markets/0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62.html">Will Rodri win the Golden Ball at the 2026 FIFA World Cup?</a><br><a href="../markets/0xf60b64942f0cfbc3916aba1678929924c209c312a1daba7fbfb7f712d916a675.html">Will NVIDIA be the second-largest company in the world by market cap o</a><br><a href="../markets/0xf68bb83e31f4911b06b9c179a1b9a04a13579794e387d173e8fe11c00b645121.html">Will there be fewer than 1 North Korea test in June 2026?</a><br></td></tr>
+  </tbody></table>
+  <p class="muted">Shared funding was not checked: it needs chain data the public APIs do not serve.</p></div>
+
+
+<div class="card"><h2>Trades (51)</h2>
+  <table><thead><tr><th>Time (UTC)</th><th>Wallet</th><th>Side</th><th>Outcome</th><th class="num">Price</th><th class="num">USDC</th><th>Role</th><th>Market</th><th>Tx</th></tr></thead><tbody>
+  <tr><td>2026-07-01 15:43:56</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.994</td><td class="num">199</td><td>taker</td>
+    <td><a href="../markets/0xf68bb83e31f4911b06b9c179a1b9a04a13579794e387d173e8fe11c00b645121.html">0xf68bb8…645121</a></td>
+    <td class="mono">tx-9606ad51</td></tr><tr><td>2026-07-01 15:43:56</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.994</td><td class="num">497</td><td>taker</td>
+    <td><a href="../markets/0xf68bb83e31f4911b06b9c179a1b9a04a13579794e387d173e8fe11c00b645121.html">0xf68bb8…645121</a></td>
+    <td class="mono">tx-3f144b09</td></tr><tr><td>2026-07-01 15:43:56</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.994</td><td class="num">248</td><td>taker</td>
+    <td><a href="../markets/0xf68bb83e31f4911b06b9c179a1b9a04a13579794e387d173e8fe11c00b645121.html">0xf68bb8…645121</a></td>
+    <td class="mono">tx-6da58250</td></tr><tr><td>2026-07-11 17:36:01</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.940</td><td class="num">439</td><td>taker</td>
+    <td><a href="../markets/0xf60b64942f0cfbc3916aba1678929924c209c312a1daba7fbfb7f712d916a675.html">0xf60b64…16a675</a></td>
+    <td class="mono">tx-cb4aa122</td></tr><tr><td>2026-07-11 17:36:01</td><td class="mono">w-0e545501</td><td>BUY</td><td>No</td>
+    <td class="num">0.940</td><td class="num">141</td><td>taker</td>
+    <td><a href="../markets/0xf60b64942f0cfbc3916aba1678929924c209c312a1daba7fbfb7f712d916a675.html">0xf60b64…16a675</a></td>
+    <td class="mono">tx-64f94236</td></tr><tr><td>2026-07-11 17:36:04</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.940</td><td class="num">235</td><td>taker</td>
+    <td><a href="../markets/0xf60b64942f0cfbc3916aba1678929924c209c312a1daba7fbfb7f712d916a675.html">0xf60b64…16a675</a></td>
+    <td class="mono">tx-a972aacd</td></tr><tr><td>2026-07-11 17:36:14</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.940</td><td class="num">142</td><td>taker</td>
+    <td><a href="../markets/0xf60b64942f0cfbc3916aba1678929924c209c312a1daba7fbfb7f712d916a675.html">0xf60b64…16a675</a></td>
+    <td class="mono">tx-800dcaf7</td></tr><tr><td>2026-07-15 21:10:44</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.896</td><td class="num">172</td><td>taker</td>
+    <td><a href="../markets/0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62.html">0xb934f7…d13b62</a></td>
+    <td class="mono">tx-09c6eb5d</td></tr><tr><td>2026-07-15 21:10:47</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.905</td><td class="num">143</td><td>taker</td>
+    <td><a href="../markets/0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62.html">0xb934f7…d13b62</a></td>
+    <td class="mono">tx-6589ee9c</td></tr><tr><td>2026-07-18 19:33:40</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.935</td><td class="num">225</td><td>taker</td>
+    <td><a href="../markets/0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62.html">0xb934f7…d13b62</a></td>
+    <td class="mono">tx-c688ee4d</td></tr><tr><td>2026-07-18 19:33:40</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.935</td><td class="num">271</td><td>taker</td>
+    <td><a href="../markets/0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62.html">0xb934f7…d13b62</a></td>
+    <td class="mono">tx-47121939</td></tr><tr><td>2026-07-18 22:46:54</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.958</td><td class="num">182</td><td>taker</td>
+    <td><a href="../markets/0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62.html">0xb934f7…d13b62</a></td>
+    <td class="mono">tx-95a33d7e</td></tr><tr><td>2026-07-18 22:46:54</td><td class="mono">w-0e545501</td><td>BUY</td><td>No</td>
+    <td class="num">0.959</td><td class="num">144</td><td>taker</td>
+    <td><a href="../markets/0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62.html">0xb934f7…d13b62</a></td>
+    <td class="mono">tx-bc727699</td></tr><tr><td>2026-07-18 22:47:01</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.955</td><td class="num">152</td><td>taker</td>
+    <td><a href="../markets/0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62.html">0xb934f7…d13b62</a></td>
+    <td class="mono">tx-b9a5e307</td></tr><tr><td>2026-07-19 19:36:21</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.968</td><td class="num">136</td><td>taker</td>
+    <td><a href="../markets/0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62.html">0xb934f7…d13b62</a></td>
+    <td class="mono">tx-1f2ce82c</td></tr><tr><td>2026-07-19 19:37:13</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.978</td><td class="num">147</td><td>taker</td>
+    <td><a href="../markets/0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62.html">0xb934f7…d13b62</a></td>
+    <td class="mono">tx-125dbd39</td></tr><tr><td>2026-07-19 19:37:13</td><td class="mono">w-0e545501</td><td>BUY</td><td>No</td>
+    <td class="num">0.978</td><td class="num">110</td><td>taker</td>
+    <td><a href="../markets/0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62.html">0xb934f7…d13b62</a></td>
+    <td class="mono">tx-970969fe</td></tr><tr><td>2026-07-19 22:29:07</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.880</td><td class="num">176</td><td>taker</td>
+    <td><a href="../markets/0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62.html">0xb934f7…d13b62</a></td>
+    <td class="mono">tx-6914f493</td></tr><tr><td>2026-07-19 22:29:10</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.880</td><td class="num">354</td><td>taker</td>
+    <td><a href="../markets/0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62.html">0xb934f7…d13b62</a></td>
+    <td class="mono">tx-58c5efa8</td></tr><tr><td>2026-07-22 13:57:03</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.732</td><td class="num">366</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-d1605b0a</td></tr><tr><td>2026-07-22 13:57:03</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.730</td><td class="num">256</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-355a3363</td></tr><tr><td>2026-07-22 13:57:04</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.732</td><td class="num">366</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-3f4330d8</td></tr><tr><td>2026-07-22 15:06:22</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.788</td><td class="num">127</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-f4f63a27</td></tr><tr><td>2026-07-22 15:06:22</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.900</td><td class="num">450</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-e708c1ff</td></tr><tr><td>2026-07-25 08:16:07</td><td class="mono">w-0e545501</td><td>BUY</td><td>No</td>
+    <td class="num">0.724</td><td class="num">147</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-614c8f10</td></tr><tr><td>2026-07-25 08:16:07</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.725</td><td class="num">101</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-58b14d06</td></tr><tr><td>2026-07-25 08:16:07</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.730</td><td class="num">229</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-bc6bb1fa</td></tr><tr><td>2026-07-25 08:16:10</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.734</td><td class="num">260</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-10169140</td></tr><tr><td>2026-07-25 08:16:10</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.734</td><td class="num">106</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-ba7c10dc</td></tr><tr><td>2026-07-26 14:12:33</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.764</td><td class="num">214</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-5fe259b5</td></tr><tr><td>2026-07-26 14:12:33</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.764</td><td class="num">458</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-9358674e</td></tr><tr><td>2026-07-26 14:12:33</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.763</td><td class="num">305</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-73bdd154</td></tr><tr><td>2026-07-26 14:12:34</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.772</td><td class="num">632</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-a01d0bb2</td></tr><tr><td>2026-07-26 14:23:55</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.782</td><td class="num">154</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-cb1b82f5</td></tr><tr><td>2026-07-26 14:23:55</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.782</td><td class="num">391</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-61dbd1f8</td></tr><tr><td>2026-07-26 14:23:55</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.782</td><td class="num">469</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-d9191052</td></tr><tr><td>2026-07-26 14:25:22</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.782</td><td class="num">145</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-ba00177d</td></tr><tr><td>2026-07-26 14:25:24</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.782</td><td class="num">391</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-785ef2fa</td></tr><tr><td>2026-07-31 13:20:44</td><td class="mono">w-0e545501</td><td>BUY</td><td>No</td>
+    <td class="num">0.924</td><td class="num">139</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-57a8e4df</td></tr><tr><td>2026-07-31 13:20:45</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.925</td><td class="num">231</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-aaf3e537</td></tr><tr><td>2026-07-31 14:37:33</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.980</td><td class="num">735</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-6628b729</td></tr><tr><td>2026-07-31 14:37:35</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.980</td><td class="num">490</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-701aa88c</td></tr><tr><td>2026-07-31 14:38:03</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.980</td><td class="num">490</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-5b084ae0</td></tr><tr><td>2026-07-31 14:38:03</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.980</td><td class="num">114</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-9f89c201</td></tr><tr><td>2026-07-31 14:45:24</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.985</td><td class="num">739</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-10017f81</td></tr><tr><td>2026-07-31 14:45:24</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.985</td><td class="num">492</td><td>taker</td>
+    <td><a href="../markets/0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97.html">0x5f0f80…a84a97</a></td>
+    <td class="mono">tx-414aff59</td></tr><tr><td>2026-08-04 15:35:36</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.810</td><td class="num">138</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-732fd79e</td></tr><tr><td>2026-08-04 15:36:15</td><td class="mono">w-0e545501</td><td>BUY</td><td>No</td>
+    <td class="num">0.810</td><td class="num">121</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-1ff2cf33</td></tr><tr><td>2026-08-04 15:49:36</td><td class="mono">w-06588e7b</td><td>BUY</td><td>No</td>
+    <td class="num">0.880</td><td class="num">194</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-e932f15c</td></tr><tr><td>2026-08-04 15:49:38</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.880</td><td class="num">283</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-2fb7174b</td></tr><tr><td>2026-08-04 15:50:11</td><td class="mono">w-b677a9ba</td><td>BUY</td><td>No</td>
+    <td class="num">0.890</td><td class="num">193</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-0b0f5987</td></tr>
+  </tbody></table></div>
+
+<details class="card"><summary>Full evidence (JSON)</summary><pre>{
+  &#34;rule_id&#34;: &#34;coordinated_wallets&#34;,
+  &#34;rule_version&#34;: &#34;1.0&#34;,
+  &#34;thresholds&#34;: {
+    &#34;max_gap_seconds&#34;: 60.0,
+    &#34;min_trade_usdc&#34;: 100.0,
+    &#34;min_shared_markets&#34;: 3,
+    &#34;saturate_shared_markets&#34;: 10,
+    &#34;min_overlap_share&#34;: 0.5,
+    &#34;saturate_group_usdc&#34;: 50000.0,
+    &#34;taker_only&#34;: true,
+    &#34;score_weights&#34;: {
+      &#34;repetition&#34;: 1.0,
+      &#34;overlap&#34;: 1.0,
+      &#34;tightness&#34;: 1.0,
+      &#34;size&#34;: 1.0
+    }
+  },
+  &#34;summary&#34;: &#34;3 wallets bought the same outcome within 60s of each other in 5 market(s); the closest pair did so in 5 markets, 62% of the loaded markets the more active of the two bought in (median gap 1s, 14,040 USDC in these entries). Shared funding was not checked.&#34;,
+  &#34;measured&#34;: {
+    &#34;wallets&#34;: [
+      &#34;w-06588e7b&#34;,
+      &#34;w-0e545501&#34;,
+      &#34;w-b677a9ba&#34;
+    ],
+    &#34;shared_markets&#34;: 5,
+    &#34;median_gap_seconds&#34;: 1.0,
+    &#34;group_usdc&#34;: 14039.68,
+    &#34;attached_market&#34;: &#34;most recent shared entry&#34;,
+    &#34;funding_checked&#34;: false
+  },
+  &#34;pairs&#34;: [
+    {
+      &#34;wallets&#34;: [
+        &#34;w-06588e7b&#34;,
+        &#34;w-0e545501&#34;
+      ],
+      &#34;shared_markets&#34;: [
+        {
+          &#34;condition_id&#34;: &#34;0x09d7e2f0e3a0e3df610dd375c1681127e73fc37bfc758a93d040c953ddc32740&#34;,
+          &#34;question&#34;: &#34;Will 50-74 ships transit the Strait of Hormuz between July 20-July 26?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+          &#34;question&#34;: &#34;Will Apple be the largest company in the world by market cap on July 31?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62&#34;,
+          &#34;question&#34;: &#34;Will Rodri win the Golden Ball at the 2026 FIFA World Cup?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0xf60b64942f0cfbc3916aba1678929924c209c312a1daba7fbfb7f712d916a675&#34;,
+          &#34;question&#34;: &#34;Will NVIDIA be the second-largest company in the world by market cap on July 31?&#34;
+        }
+      ],
+      &#34;overlap_share&#34;: 0.5714
+    },
+    {
+      &#34;wallets&#34;: [
+        &#34;w-06588e7b&#34;,
+        &#34;w-b677a9ba&#34;
+      ],
+      &#34;shared_markets&#34;: [
+        {
+          &#34;condition_id&#34;: &#34;0x09d7e2f0e3a0e3df610dd375c1681127e73fc37bfc758a93d040c953ddc32740&#34;,
+          &#34;question&#34;: &#34;Will 50-74 ships transit the Strait of Hormuz between July 20-July 26?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+          &#34;question&#34;: &#34;Will Apple be the largest company in the world by market cap on July 31?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62&#34;,
+          &#34;question&#34;: &#34;Will Rodri win the Golden Ball at the 2026 FIFA World Cup?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0xf60b64942f0cfbc3916aba1678929924c209c312a1daba7fbfb7f712d916a675&#34;,
+          &#34;question&#34;: &#34;Will NVIDIA be the second-largest company in the world by market cap on July 31?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0xf68bb83e31f4911b06b9c179a1b9a04a13579794e387d173e8fe11c00b645121&#34;,
+          &#34;question&#34;: &#34;Will there be fewer than 1 North Korea test in June 2026?&#34;
+        }
+      ],
+      &#34;overlap_share&#34;: 0.625
+    }
+  ],
+  &#34;entries&#34;: [
+    {
+      &#34;condition_id&#34;: &#34;0x09d7e2f0e3a0e3df610dd375c1681127e73fc37bfc758a93d040c953ddc32740&#34;,
+      &#34;token_id&#34;: &#34;35182217179453187648654649088109640273236622163864285803060440377236294876751&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-1de353e4&#34;,
+      &#34;time_a&#34;: &#34;2026-08-04 15:35:36&#34;,
+      &#34;wallet_b&#34;: &#34;w-0e545501&#34;,
+      &#34;trade_b&#34;: &#34;t-27d511f8&#34;,
+      &#34;time_b&#34;: &#34;2026-08-04 15:36:15&#34;,
+      &#34;gap_seconds&#34;: 39.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-9b7ad715&#34;,
+      &#34;time_a&#34;: &#34;2026-07-25 08:16:07&#34;,
+      &#34;wallet_b&#34;: &#34;w-0e545501&#34;,
+      &#34;trade_b&#34;: &#34;t-61793332&#34;,
+      &#34;time_b&#34;: &#34;2026-07-25 08:16:07&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-10416a7a&#34;,
+      &#34;time_a&#34;: &#34;2026-07-25 08:16:07&#34;,
+      &#34;wallet_b&#34;: &#34;w-0e545501&#34;,
+      &#34;trade_b&#34;: &#34;t-61793332&#34;,
+      &#34;time_b&#34;: &#34;2026-07-25 08:16:07&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-a72745ce&#34;,
+      &#34;time_a&#34;: &#34;2026-07-25 08:16:10&#34;,
+      &#34;wallet_b&#34;: &#34;w-0e545501&#34;,
+      &#34;trade_b&#34;: &#34;t-61793332&#34;,
+      &#34;time_b&#34;: &#34;2026-07-25 08:16:07&#34;,
+      &#34;gap_seconds&#34;: 3.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-656dfa75&#34;,
+      &#34;time_a&#34;: &#34;2026-07-25 08:16:10&#34;,
+      &#34;wallet_b&#34;: &#34;w-0e545501&#34;,
+      &#34;trade_b&#34;: &#34;t-61793332&#34;,
+      &#34;time_b&#34;: &#34;2026-07-25 08:16:07&#34;,
+      &#34;gap_seconds&#34;: 3.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-5eb34a89&#34;,
+      &#34;time_a&#34;: &#34;2026-07-31 13:20:45&#34;,
+      &#34;wallet_b&#34;: &#34;w-0e545501&#34;,
+      &#34;trade_b&#34;: &#34;t-d6730337&#34;,
+      &#34;time_b&#34;: &#34;2026-07-31 13:20:44&#34;,
+      &#34;gap_seconds&#34;: 1.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62&#34;,
+      &#34;token_id&#34;: &#34;52869489947740157291376289472378859002771430926745372537097524577015006645385&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-2fb81a17&#34;,
+      &#34;time_a&#34;: &#34;2026-07-18 22:46:54&#34;,
+      &#34;wallet_b&#34;: &#34;w-0e545501&#34;,
+      &#34;trade_b&#34;: &#34;t-0749b1b9&#34;,
+      &#34;time_b&#34;: &#34;2026-07-18 22:46:54&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62&#34;,
+      &#34;token_id&#34;: &#34;52869489947740157291376289472378859002771430926745372537097524577015006645385&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-c5050cef&#34;,
+      &#34;time_a&#34;: &#34;2026-07-18 22:47:01&#34;,
+      &#34;wallet_b&#34;: &#34;w-0e545501&#34;,
+      &#34;trade_b&#34;: &#34;t-0749b1b9&#34;,
+      &#34;time_b&#34;: &#34;2026-07-18 22:46:54&#34;,
+      &#34;gap_seconds&#34;: 7.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62&#34;,
+      &#34;token_id&#34;: &#34;52869489947740157291376289472378859002771430926745372537097524577015006645385&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-40c64cfb&#34;,
+      &#34;time_a&#34;: &#34;2026-07-19 19:36:21&#34;,
+      &#34;wallet_b&#34;: &#34;w-0e545501&#34;,
+      &#34;trade_b&#34;: &#34;t-43ca7904&#34;,
+      &#34;time_b&#34;: &#34;2026-07-19 19:37:13&#34;,
+      &#34;gap_seconds&#34;: 52.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62&#34;,
+      &#34;token_id&#34;: &#34;52869489947740157291376289472378859002771430926745372537097524577015006645385&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-acb303b5&#34;,
+      &#34;time_a&#34;: &#34;2026-07-19 19:37:13&#34;,
+      &#34;wallet_b&#34;: &#34;w-0e545501&#34;,
+      &#34;trade_b&#34;: &#34;t-43ca7904&#34;,
+      &#34;time_b&#34;: &#34;2026-07-19 19:37:13&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xf60b64942f0cfbc3916aba1678929924c209c312a1daba7fbfb7f712d916a675&#34;,
+      &#34;token_id&#34;: &#34;24709869777541994161985607099029324252686151170116658170228927775726765767759&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-a114dcf5&#34;,
+      &#34;time_a&#34;: &#34;2026-07-11 17:36:04&#34;,
+      &#34;wallet_b&#34;: &#34;w-0e545501&#34;,
+      &#34;trade_b&#34;: &#34;t-75bbfe46&#34;,
+      &#34;time_b&#34;: &#34;2026-07-11 17:36:01&#34;,
+      &#34;gap_seconds&#34;: 3.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x09d7e2f0e3a0e3df610dd375c1681127e73fc37bfc758a93d040c953ddc32740&#34;,
+      &#34;token_id&#34;: &#34;35182217179453187648654649088109640273236622163864285803060440377236294876751&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-2f98ae54&#34;,
+      &#34;time_a&#34;: &#34;2026-08-04 15:49:36&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-ef307d11&#34;,
+      &#34;time_b&#34;: &#34;2026-08-04 15:49:38&#34;,
+      &#34;gap_seconds&#34;: 2.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x09d7e2f0e3a0e3df610dd375c1681127e73fc37bfc758a93d040c953ddc32740&#34;,
+      &#34;token_id&#34;: &#34;35182217179453187648654649088109640273236622163864285803060440377236294876751&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-2f98ae54&#34;,
+      &#34;time_a&#34;: &#34;2026-08-04 15:49:36&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-051681b3&#34;,
+      &#34;time_b&#34;: &#34;2026-08-04 15:50:11&#34;,
+      &#34;gap_seconds&#34;: 35.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-e5378f07&#34;,
+      &#34;time_a&#34;: &#34;2026-07-22 13:57:03&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-bcaff097&#34;,
+      &#34;time_b&#34;: &#34;2026-07-22 13:57:03&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-a9055401&#34;,
+      &#34;time_a&#34;: &#34;2026-07-22 13:57:04&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-bcaff097&#34;,
+      &#34;time_b&#34;: &#34;2026-07-22 13:57:03&#34;,
+      &#34;gap_seconds&#34;: 1.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-cf97b02c&#34;,
+      &#34;time_a&#34;: &#34;2026-07-22 15:06:22&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-8d52b45b&#34;,
+      &#34;time_b&#34;: &#34;2026-07-22 15:06:22&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-2ffe2f7a&#34;,
+      &#34;time_a&#34;: &#34;2026-07-26 14:12:33&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-61e31307&#34;,
+      &#34;time_b&#34;: &#34;2026-07-26 14:12:34&#34;,
+      &#34;gap_seconds&#34;: 1.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-2ffe2f7a&#34;,
+      &#34;time_a&#34;: &#34;2026-07-26 14:12:33&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-cc66658a&#34;,
+      &#34;time_b&#34;: &#34;2026-07-26 14:12:33&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-f979a513&#34;,
+      &#34;time_a&#34;: &#34;2026-07-26 14:12:33&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-61e31307&#34;,
+      &#34;time_b&#34;: &#34;2026-07-26 14:12:34&#34;,
+      &#34;gap_seconds&#34;: 1.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-f979a513&#34;,
+      &#34;time_a&#34;: &#34;2026-07-26 14:12:33&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-cc66658a&#34;,
+      &#34;time_b&#34;: &#34;2026-07-26 14:12:33&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-2b9fb318&#34;,
+      &#34;time_a&#34;: &#34;2026-07-26 14:23:55&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-62cf29b2&#34;,
+      &#34;time_b&#34;: &#34;2026-07-26 14:23:55&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-d0f55f16&#34;,
+      &#34;time_a&#34;: &#34;2026-07-26 14:23:55&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-62cf29b2&#34;,
+      &#34;time_b&#34;: &#34;2026-07-26 14:23:55&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-755003bd&#34;,
+      &#34;time_a&#34;: &#34;2026-07-26 14:25:24&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-e5e840a4&#34;,
+      &#34;time_b&#34;: &#34;2026-07-26 14:25:22&#34;,
+      &#34;gap_seconds&#34;: 2.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-74270833&#34;,
+      &#34;time_a&#34;: &#34;2026-07-31 14:37:35&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-65fad811&#34;,
+      &#34;time_b&#34;: &#34;2026-07-31 14:37:33&#34;,
+      &#34;gap_seconds&#34;: 2.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-74270833&#34;,
+      &#34;time_a&#34;: &#34;2026-07-31 14:37:35&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-2395f25f&#34;,
+      &#34;time_b&#34;: &#34;2026-07-31 14:38:03&#34;,
+      &#34;gap_seconds&#34;: 28.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-84031705&#34;,
+      &#34;time_a&#34;: &#34;2026-07-31 14:38:03&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-65fad811&#34;,
+      &#34;time_b&#34;: &#34;2026-07-31 14:37:33&#34;,
+      &#34;gap_seconds&#34;: 30.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-84031705&#34;,
+      &#34;time_a&#34;: &#34;2026-07-31 14:38:03&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-2395f25f&#34;,
+      &#34;time_b&#34;: &#34;2026-07-31 14:38:03&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x5f0f80c1d904c0348409832375a6d36580f9a552295ae3dba2595adfcea84a97&#34;,
+      &#34;token_id&#34;: &#34;44485368873643784531862401772918820589721230664189835980509638753050855169710&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-0b652959&#34;,
+      &#34;time_a&#34;: &#34;2026-07-31 14:45:24&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-ef049fe6&#34;,
+      &#34;time_b&#34;: &#34;2026-07-31 14:45:24&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62&#34;,
+      &#34;token_id&#34;: &#34;52869489947740157291376289472378859002771430926745372537097524577015006645385&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-5e36ca33&#34;,
+      &#34;time_a&#34;: &#34;2026-07-15 21:10:47&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-bcc37852&#34;,
+      &#34;time_b&#34;: &#34;2026-07-15 21:10:44&#34;,
+      &#34;gap_seconds&#34;: 3.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62&#34;,
+      &#34;token_id&#34;: &#34;52869489947740157291376289472378859002771430926745372537097524577015006645385&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-94ff8aa3&#34;,
+      &#34;time_a&#34;: &#34;2026-07-18 19:33:40&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-7d97bffb&#34;,
+      &#34;time_b&#34;: &#34;2026-07-18 19:33:40&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xb934f70138a5a7e3e59024b2e1a1cd6da7e5c8c18e64a12851bf39955bd13b62&#34;,
+      &#34;token_id&#34;: &#34;52869489947740157291376289472378859002771430926745372537097524577015006645385&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-60e599cd&#34;,
+      &#34;time_a&#34;: &#34;2026-07-19 22:29:07&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-5e98a3fe&#34;,
+      &#34;time_b&#34;: &#34;2026-07-19 22:29:10&#34;,
+      &#34;gap_seconds&#34;: 3.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xf60b64942f0cfbc3916aba1678929924c209c312a1daba7fbfb7f712d916a675&#34;,
+      &#34;token_id&#34;: &#34;24709869777541994161985607099029324252686151170116658170228927775726765767759&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-a114dcf5&#34;,
+      &#34;time_a&#34;: &#34;2026-07-11 17:36:04&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-64382c02&#34;,
+      &#34;time_b&#34;: &#34;2026-07-11 17:36:01&#34;,
+      &#34;gap_seconds&#34;: 3.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xf60b64942f0cfbc3916aba1678929924c209c312a1daba7fbfb7f712d916a675&#34;,
+      &#34;token_id&#34;: &#34;24709869777541994161985607099029324252686151170116658170228927775726765767759&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-a114dcf5&#34;,
+      &#34;time_a&#34;: &#34;2026-07-11 17:36:04&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-c62c31b0&#34;,
+      &#34;time_b&#34;: &#34;2026-07-11 17:36:14&#34;,
+      &#34;gap_seconds&#34;: 10.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xf68bb83e31f4911b06b9c179a1b9a04a13579794e387d173e8fe11c00b645121&#34;,
+      &#34;token_id&#34;: &#34;58948630706267010671275403950696628435497756505044134480611194043704207172692&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-d0ef2dba&#34;,
+      &#34;time_a&#34;: &#34;2026-07-01 15:43:56&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-e4caca7f&#34;,
+      &#34;time_b&#34;: &#34;2026-07-01 15:43:56&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xf68bb83e31f4911b06b9c179a1b9a04a13579794e387d173e8fe11c00b645121&#34;,
+      &#34;token_id&#34;: &#34;58948630706267010671275403950696628435497756505044134480611194043704207172692&#34;,
+      &#34;wallet_a&#34;: &#34;w-06588e7b&#34;,
+      &#34;trade_a&#34;: &#34;t-414c183e&#34;,
+      &#34;time_a&#34;: &#34;2026-07-01 15:43:56&#34;,
+      &#34;wallet_b&#34;: &#34;w-b677a9ba&#34;,
+      &#34;trade_b&#34;: &#34;t-e4caca7f&#34;,
+      &#34;time_b&#34;: &#34;2026-07-01 15:43:56&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    }
+  ],
+  &#34;score_factors&#34;: {
+    &#34;repetition&#34;: 0.5693,
+    &#34;overlap&#34;: 0.25,
+    &#34;tightness&#34;: 0.9833,
+    &#34;size&#34;: 0.7956
+  },
+  &#34;score_weights&#34;: {
+    &#34;repetition&#34;: 1.0,
+    &#34;overlap&#34;: 1.0,
+    &#34;tightness&#34;: 1.0,
+    &#34;size&#34;: 1.0
+  },
+  &#34;run_id&#34;: &#34;0419c265e561ffe9&#34;,
+  &#34;config_hash&#34;: &#34;e6e46dae436f5b1a&#34;,
+  &#34;anomaly_score&#34;: 0.6495,
+  &#34;market_risk&#34;: {
+    &#34;score&#34;: 0.5,
+    &#34;source&#34;: &#34;default&#34;,
+    &#34;category&#34;: null,
+    &#34;version&#34;: &#34;1.0&#34;
+  }
+}</pre>
+  <p class="muted">Re-derive this alert from the stored trades with the config stored for run 0419c265e561ffe9 (table <code>rule_runs</code>, config hash e6e46dae436f5b1a).</p></details>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert 47ce775726917d2ee222 · Polymarket Anomaly Detector</title>
+
+<style>
+  :root { --fg:#1d2330; --muted:#6b7385; --line:#e3e6ec; --bg:#fafbfc; --accent:#2f5bd3; --warn:#b4541a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  header { padding:12px 24px; border-bottom:1px solid var(--line); background:#fff; display:flex; gap:24px; align-items:baseline; }
+  header a.brand { font-weight:600; color:var(--fg); text-decoration:none; }
+  header a:not(.brand) { font-size:13px; }
+  main { padding:16px 24px 48px; max-width:1280px; }
+  a { color:var(--accent); }
+  .notice { background:#fff7ec; border:1px solid #f1d7b6; color:#6b3f12; padding:8px 12px; border-radius:6px; margin-bottom:16px; }
+  .muted { color:var(--muted); }
+  table { border-collapse:collapse; width:100%; background:#fff; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; overflow-wrap:anywhere; }
+  .mono a, td.mono { white-space:nowrap; }
+  details > summary { cursor:pointer; }
+  form.filters { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:12px; }
+  form.filters label { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:2px; }
+  input, select { font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:4px; background:#fff; }
+  .grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:16px; }
+  .card h2 { font-size:15px; margin:0 0 8px; }
+  .score { font-size:28px; font-weight:600; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; background:#eef1f8; font-size:12px; }
+  .bar { height:6px; background:#eef1f8; border-radius:3px; overflow:hidden; min-width:80px; }
+  .bar > span { display:block; height:100%; background:var(--accent); }
+  pre { background:#f4f5f8; padding:10px; border-radius:6px; overflow:auto; max-height:420px; }
+  svg.chart { width:100%; height:auto; background:#fff; }
+  svg .grid { stroke:#eef0f4; } svg .axis, svg .vlabel { fill:var(--muted); font-size:11px; }
+  svg .ctitle { fill:var(--fg); font-size:12px; font-weight:600; }
+  svg .price { fill:none; stroke:var(--accent); stroke-width:1.4; }
+  svg .marker { fill:var(--warn); stroke:#fff; stroke-width:1; }
+  svg .vline { stroke:#8a93a6; stroke-dasharray:4 3; } svg .vline.deciding_time { stroke:var(--warn); }
+  .pager { display:flex; gap:12px; align-items:center; margin-top:10px; }
+  .htmx-request { opacity:.6; transition:opacity .2s; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">Polymarket Anomaly Detector</a>
+  <span class="muted">Flagged activity requires review. It is not a finding of wrongdoing.</span>
+  <a href="https://github.com/skraptt/polymarket-anomaly-detector/blob/main/docs/writeup.md">Write-up</a><a href="https://github.com/skraptt/polymarket-anomaly-detector">GitHub</a>
+</header>
+<main>
+
+
+<p><a href="../index.html">← all alerts</a></p>
+<div class="notice">Flagged activity is a pattern that requires human review, not a finding of wrongdoing. Luck, fast reading of public news and hedging elsewhere produce the same patterns. Wallets are pseudonymous addresses; no attempt is made to identify who controls them.</div>
+<div class="card">
+  <div style="display:flex; gap:32px; align-items:baseline; flex-wrap:wrap">
+    <div><div class="muted">Score</div><div class="score">0.547</div>
+      <div class="muted">rule 0.608 × market risk 0.90</div></div>
+    <div><div class="muted">Rule</div><div><span class="pill">coordinated_wallets</span> v1.0</div></div>
+    <div><div class="muted">Market</div><div><a href="../markets/0x640a5dd28f6978685a9055cb34ad7c2d18e55d7996faba40facdefe3e5263dbb.html">Will Elon Musk post 160-179 tweets from March 24 to March 31, 2026?</a></div>
+      <div class="muted">resolved: No 2026-03-30 09:58:04</div></div>
+  </div>
+  <p>5 wallets bought the same outcome within 60s of each other in 4 market(s); the closest pair did so in 4 markets, 100% of the loaded markets the more active of the two bought in (median gap 37s, 4,599 USDC in these entries). Shared funding was not checked.</p>
+  <p class="muted mono">alert 47ce775726917d2ee222 · run 8f232b68ec2642ab · config e6e46dae436f5b1a · created 2026-12-13 19:04:21</p>
+</div>
+
+<div class="card"><svg class="chart" viewBox="0 0 900 280" role="img" aria-label="Price of &#x27;Yes&#x27; (dots: trades in this alert)" xmlns="http://www.w3.org/2000/svg"><text x="44" y="14" class="ctitle">Price of &#x27;Yes&#x27; (dots: trades in this alert)</text><line x1="44" x2="888" y1="252.0" y2="252.0" class="grid"/><text x="38" y="256.0" class="axis" text-anchor="end">0</text><line x1="44" x2="888" y1="194.5" y2="194.5" class="grid"/><text x="38" y="198.5" class="axis" text-anchor="end">0.25</text><line x1="44" x2="888" y1="137.0" y2="137.0" class="grid"/><text x="38" y="141.0" class="axis" text-anchor="end">0.5</text><line x1="44" x2="888" y1="79.5" y2="79.5" class="grid"/><text x="38" y="83.5" class="axis" text-anchor="end">0.75</text><line x1="44" x2="888" y1="22.0" y2="22.0" class="grid"/><text x="38" y="26.0" class="axis" text-anchor="end">1</text><text x="44.0" y="272" class="axis" text-anchor="start">2026-03-27 03:54</text><text x="888.0" y="272" class="axis" text-anchor="end">2026-03-30 09:58</text><line x1="888.0" x2="888.0" y1="22" y2="252" class="vline resolved_at"><title>resolved</title></line><text x="884.0" y="32" class="vlabel" text-anchor="end">resolved</text><polyline points="44.0,251.1 45.8,251.1 45.8,251.1 45.9,251.1 46.1,251.1 46.1,251.1 46.2,251.1 46.2,251.1 46.3,251.1 46.3,251.1 46.4,251.1 48.6,251.1 48.6,251.1 84.4,251.3 115.6,251.1 115.7,251.1 115.7,251.1 122.3,251.3 133.0,251.2 165.2,250.7 166.4,251.1 166.5,251.1 166.5,251.1 166.6,251.2 166.7,251.3 166.7,251.3 166.9,251.3 167.2,251.3 169.8,251.1 170.0,251.1 170.7,251.1 170.7,251.1 170.8,251.1 170.9,251.3 170.9,251.3 171.2,251.3 171.5,250.4 190.2,251.3 190.2,251.3 191.2,251.3 194.7,251.5 194.7,251.5 194.8,251.1 194.8,251.5 194.9,251.5 194.9,251.5 195.0,251.5 195.5,251.5 195.5,251.5 195.5,251.5 227.0,251.1 227.0,251.1 227.0,251.1 227.0,251.1 227.1,251.1 227.1,251.1 227.1,251.1 227.2,251.1 227.2,251.3 227.2,251.3 228.0,251.0 229.2,250.4 236.9,250.0 238.9,250.8 239.0,251.1 239.0,251.1 239.0,251.1 239.0,251.1 239.0,251.1 239.0,251.1 257.9,250.6 258.7,251.1 258.7,251.1 258.7,251.1 270.2,251.1 282.7,250.4 282.9,251.0 288.9,251.1 289.9,251.1 293.1,250.8 299.6,250.6 305.2,250.8 306.5,250.8 307.0,250.8 307.6,250.8 308.2,250.8 308.8,250.8 309.8,250.8 311.0,250.8 311.2,250.8 312.3,250.8 314.9,250.8 316.1,250.8 316.4,250.8 318.0,250.8 318.6,250.8 318.9,250.8 319.4,250.8 319.6,250.8 319.8,250.8 323.6,250.8 325.2,250.8 329.6,251.1 330.0,251.1 330.6,251.1 333.5,251.1 333.5,251.1 333.5,251.1 333.6,251.1 336.6,251.1 336.7,251.1 336.7,251.1 337.3,251.1 347.1,251.3 350.8,251.3 351.8,251.1 358.4,251.1 365.6,251.1 368.0,250.5 370.8,250.8 377.9,250.8 378.1,251.3 381.2,251.5 381.2,251.5 381.3,251.5 383.1,251.5 383.1,251.5 384.5,251.5 385.2,251.3 385.6,251.3 385.6,251.3 385.6,251.3 385.6,251.3 385.7,251.3 385.7,251.3 385.7,251.3 385.7,251.3 385.9,251.3 385.9,251.3 385.9,251.3 385.9,251.3 385.9,251.3 386.0,251.3 386.0,251.3 386.0,251.3 386.1,251.3 386.1,251.3 386.1,251.5 386.1,251.5 386.2,251.5 386.2,251.5 386.3,251.5 386.3,251.5 386.3,251.5 386.4,251.5 386.4,251.5 386.4,251.5 388.6,251.5 389.6,251.5 390.6,251.5 391.8,251.5 394.2,251.5 397.7,251.3 416.7,251.5 420.4,251.5 425.4,251.3 428.2,251.5 430.8,251.3 432.1,251.5 433.8,251.5 433.8,251.5 433.8,251.5 435.2,251.3 435.2,251.3 435.7,251.5 437.5,251.5 437.5,251.5 437.5,251.5 437.8,251.5 437.8,251.5 438.3,251.3 441.4,251.5 443.3,251.5 450.5,251.5 452.6,251.5 453.3,251.5 454.9,251.5 458.9,251.5 466.5,251.5 466.5,251.5 468.1,251.5 468.6,251.5 468.6,251.5 468.6,251.5 468.8,251.5 469.4,251.5 469.4,251.5 469.5,251.5 469.5,251.5 469.7,251.5 506.4,251.5 509.3,251.3 509.4,251.3 514.2,251.1 517.0,251.5 517.0,251.5 517.0,251.5 517.0,251.5 527.9,251.1 546.5,250.8 550.0,250.8 552.2,250.4 557.7,250.1 566.7,249.9 567.3,249.9 571.9,249.7 574.2,249.5 575.4,249.0 579.8,248.8 582.0,248.5 582.1,248.5 586.5,248.8 586.8,249.0 586.9,249.0 587.3,249.2 588.5,250.2 588.9,250.2 590.5,250.8 591.0,250.8 601.5,251.5 602.4,251.5 604.1,251.2 611.2,251.3 620.4,251.3 627.3,251.5 627.4,251.5 627.4,251.5 627.4,251.5 627.4,251.5 627.9,251.5 628.1,251.5 628.1,251.5 631.6,251.5 631.7,251.5 631.9,251.5 637.8,250.8 639.0,250.6 639.0,251.1 639.1,251.3 639.1,251.3 639.1,251.3 639.1,251.3 639.1,251.3 639.3,251.3 639.4,251.3 642.7,250.8 645.7,251.5 646.0,251.5 658.2,251.1 659.8,250.8 665.4,250.4 665.5,250.4 665.7,250.6 666.3,250.6 666.7,250.6 667.1,250.8 667.7,250.6 672.6,250.8 672.6,250.8 673.8,250.4 674.7,250.8 680.1,250.8 682.5,250.4 682.7,250.4 684.2,250.6 685.5,250.4 686.5,249.9 688.3,247.8 688.9,248.5 689.3,248.5 690.0,248.5 691.4,248.8 691.5,247.6 691.6,248.5 691.7,247.4 692.6,246.3 692.7,246.9 693.1,247.0 693.1,247.2 693.1,247.2 693.3,247.2 693.4,247.2 693.6,247.2 694.3,245.9 694.8,247.1 695.0,246.9 695.1,247.1 695.2,247.2 695.7,247.2 695.7,247.2 695.8,246.7 696.0,246.9 696.2,246.7 696.3,246.5 697.8,246.3 698.0,246.9 700.1,245.6 700.3,245.1 701.2,243.5 701.8,244.4 704.7,243.9 704.8,241.0 704.9,241.4 705.0,242.8 705.3,241.4 705.3,241.6 705.8,239.7 706.3,241.0 706.5,238.9 706.7,238.9 707.1,239.1 708.1,239.8 708.1,239.1 709.1,239.3 709.2,239.6 710.4,238.9 710.5,239.1 710.5,239.3 710.8,239.3 710.9,239.1 711.2,238.1 711.2,238.9 711.8,238.9 712.3,238.7 713.1,238.2 713.9,236.8 713.9,236.8 714.2,236.6 714.2,238.1 717.3,239.3 718.0,239.5 719.0,237.2 719.3,239.3 719.6,236.8 720.0,236.4 720.2,238.7 720.4,238.2 721.6,238.7 722.0,238.9 722.0,238.8 722.0,238.9 722.1,241.5 722.1,242.5 722.1,242.7 722.1,240.7 722.5,243.3 722.6,244.1 722.6,242.8 723.0,244.9 723.1,242.7 723.1,244.6 723.4,242.8 724.0,242.8 724.3,235.1 724.7,237.9 724.8,237.7 725.1,238.2 725.4,238.0 725.4,236.4 725.5,233.7 725.9,234.5 726.1,239.4 726.1,240.5 726.4,239.1 726.7,238.7 726.9,238.7 727.7,239.6 727.7,239.9 728.0,240.6 728.1,242.0 729.0,242.5 729.0,242.6 729.5,243.0 729.6,245.0 729.9,245.5 730.0,246.3 730.1,244.2 730.1,244.9 730.4,245.8 730.8,245.8 731.5,246.7 731.9,246.7 732.0,246.7 732.9,245.1 733.0,246.6 734.0,246.6 734.0,247.9 734.1,250.2 735.0,247.9 735.7,246.3 735.9,247.9 738.8,247.4 740.1,247.9 740.2,248.3 740.4,249.0 741.4,249.1 741.4,249.2 741.5,249.2 741.6,249.2 741.7,249.2 742.8,249.7 743.1,249.7 743.8,249.9 743.9,249.9 744.4,250.6 749.8,248.8 750.6,249.7 751.9,249.7 753.3,249.8 753.6,249.7 753.7,250.8 753.8,251.0 754.7,250.6 757.2,251.5 757.3,251.1 758.6,251.7 763.5,251.3 767.1,251.8 767.2,251.8 769.7,251.8 770.2,251.8 770.2,251.8 779.1,251.5 780.5,251.5 781.9,251.5 782.0,251.8 785.4,251.8 796.8,251.8 796.9,251.8 797.1,251.8 797.1,251.8 797.3,251.8 797.3,251.8 797.4,251.8 797.8,251.8 797.9,251.8 799.2,251.8 800.5,251.8 800.7,251.8 800.8,251.8 801.0,251.8 801.2,251.8 801.3,251.8 801.3,251.8 801.4,251.8 801.4,251.8 803.1,251.8 805.2,251.8 805.3,251.8 805.3,251.8 805.7,251.8 807.0,251.8 807.0,251.8 807.1,251.8 807.1,251.8 807.3,251.8 807.3,251.8 807.4,251.8 807.5,251.8 807.6,251.8 807.6,251.8 807.7,251.8 808.1,251.8 808.3,251.8 808.5,251.8 808.6,251.8 808.7,251.8 808.8,251.8 808.9,251.8 809.0,251.8 809.0,251.8 809.1,251.8 809.2,251.8 811.1,251.8 812.6,251.8 813.2,251.8 813.2,251.8 813.5,251.8 814.2,251.8 821.2,251.8 822.1,251.8 822.2,251.8 822.5,251.8 822.7,251.8 823.0,251.8 823.6,251.8 826.3,251.8 827.1,251.8 829.3,251.8 829.3,251.8 829.5,251.8 833.1,251.8 833.9,251.8 835.8,251.8 835.8,251.8 840.4,251.8 845.2,251.8 856.4,251.8 856.5,251.8 856.9,251.8 861.9,251.8 862.0,251.8 863.4,251.8 863.4,251.8 865.6,251.8 865.8,251.8 868.1,251.8 870.2,251.8 870.4,251.8" class="price"/><circle cx="808.6" cy="251.8" r="4" class="marker flagged"><title>BUY 338 USDC of No @ 0.999 (w-af8db0f1, 2026-03-30 02:37:34)</title></circle><circle cx="808.7" cy="251.8" r="4" class="marker flagged"><title>BUY 346 USDC of No @ 0.999 (w-57911126, 2026-03-30 02:37:52)</title></circle><circle cx="808.8" cy="251.8" r="4" class="marker flagged"><title>BUY 329 USDC of No @ 0.999 (w-284da34b, 2026-03-30 02:38:40)</title></circle><circle cx="808.9" cy="251.8" r="4" class="marker flagged"><title>BUY 311 USDC of No @ 0.999 (w-ff1ac10f, 2026-03-30 02:38:56)</title></circle><circle cx="809.0" cy="251.8" r="4" class="marker flagged"><title>BUY 322 USDC of No @ 0.999 (w-e305d01a, 2026-03-30 02:39:28)</title></circle></svg>
+  <p class="muted">Line: price of the market's first outcome from its trades (dust under 10 USDC left out). Dots: trades in this alert, at the first outcome's price.
+  This alert spans several markets; the chart shows the one it is attached to.</p></div>
+
+<div class="grid2">
+  <div class="card"><h2>Why this score</h2>
+    <table><thead><tr><th>Factor</th><th class="num">Value</th><th></th><th class="num">Weight</th></tr></thead><tbody>
+    
+      <tr><td>repetition</td><td class="num">0.431</td>
+        <td><div class="bar"><span style="width:43.1%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>overlap</td><td class="num">1.000</td>
+        <td><div class="bar"><span style="width:100.0%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>tightness</td><td class="num">0.383</td>
+        <td><div class="bar"><span style="width:38.3%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>size</td><td class="num">0.616</td>
+        <td><div class="bar"><span style="width:61.6%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+    </tbody></table>
+    <p class="muted">The rule score is the weighted mean of these factors. See the rule's description in docs/methodology.md.</p>
+  </div>
+  
+  <div class="card"><h2>Market outcome risk: 0.90</h2>
+    
+    <p>Category <b>speaker_mentions</b>: the question contains <code title="pattern: \b(tweet|tweets|post on x|truth social post)">tweet</code>.</p>
+    
+    <p class="muted">How plausible it is that a few people know or decide this outcome early. Config version 1.0.</p>
+  </div>
+  
+  <div class="card"><h2>Measured</h2>
+    <table><tbody>
+      <tr><td>shared_markets</td><td class="mono">4</td></tr>
+      <tr><td>median_gap_seconds</td><td class="mono">37.0</td></tr>
+      <tr><td>group_usdc</td><td class="mono">4598.71</td></tr>
+      <tr><td>attached_market</td><td class="mono">most recent shared entry</td></tr>
+      <tr><td>funding_checked</td><td class="mono">False</td></tr></tbody></table>
+  </div>
+  <div class="card"><h2>Thresholds (rule config)</h2>
+    <table><tbody>
+      <tr><td>max_gap_seconds</td><td class="mono">60.0</td></tr>
+      <tr><td>min_trade_usdc</td><td class="mono">100.0</td></tr>
+      <tr><td>min_shared_markets</td><td class="mono">3</td></tr>
+      <tr><td>saturate_shared_markets</td><td class="mono">10</td></tr>
+      <tr><td>min_overlap_share</td><td class="mono">0.5</td></tr>
+      <tr><td>saturate_group_usdc</td><td class="mono">50000.0</td></tr>
+      <tr><td>taker_only</td><td class="mono">True</td></tr>
+      <tr><td>score_weights</td><td class="mono">{&#39;repetition&#39;: 1.0, &#39;overlap&#39;: 1.0, &#39;tightness&#39;: 1.0, &#39;size&#39;: 1.0}</td></tr></tbody></table>
+  </div>
+</div>
+
+
+
+
+
+
+<div class="card"><h2>Wallet pairs (4)</h2>
+  <table><thead><tr><th>Wallets</th><th class="num">Overlap</th><th>Shared markets</th></tr></thead><tbody>
+  <tr><td class="mono">w-57911126<br>w-af8db0f1</td><td class="num">75.0%</td>
+    <td><a href="../markets/0x640a5dd28f6978685a9055cb34ad7c2d18e55d7996faba40facdefe3e5263dbb.html">Will Elon Musk post 160-179 tweets from March 24 to March 31, 2026?</a><br><a href="../markets/0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f.html">Will Elon Musk post 180-199 tweets from February 20 to February 27, 20</a><br><a href="../markets/0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f.html">Will Elon Musk post 220-239 tweets from January 27 to February 3, 2026</a><br></td></tr><tr><td class="mono">w-57911126<br>w-284da34b</td><td class="num">100.0%</td>
+    <td><a href="../markets/0x640a5dd28f6978685a9055cb34ad7c2d18e55d7996faba40facdefe3e5263dbb.html">Will Elon Musk post 160-179 tweets from March 24 to March 31, 2026?</a><br><a href="../markets/0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f.html">Will Elon Musk post 180-199 tweets from February 20 to February 27, 20</a><br><a href="../markets/0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f.html">Will Elon Musk post 220-239 tweets from January 27 to February 3, 2026</a><br><a href="../markets/0xdc4696c01c081834beae55f04eb852cf46e911fe63f779440390f753e9025fe9.html">Will Elon Musk post 420-439 tweets from January 13 to January 20, 2026</a><br></td></tr><tr><td class="mono">w-ff1ac10f<br>w-e305d01a</td><td class="num">75.0%</td>
+    <td><a href="../markets/0x640a5dd28f6978685a9055cb34ad7c2d18e55d7996faba40facdefe3e5263dbb.html">Will Elon Musk post 160-179 tweets from March 24 to March 31, 2026?</a><br><a href="../markets/0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f.html">Will Elon Musk post 180-199 tweets from February 20 to February 27, 20</a><br><a href="../markets/0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f.html">Will Elon Musk post 220-239 tweets from January 27 to February 3, 2026</a><br></td></tr><tr><td class="mono">w-ff1ac10f<br>w-284da34b</td><td class="num">100.0%</td>
+    <td><a href="../markets/0x640a5dd28f6978685a9055cb34ad7c2d18e55d7996faba40facdefe3e5263dbb.html">Will Elon Musk post 160-179 tweets from March 24 to March 31, 2026?</a><br><a href="../markets/0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f.html">Will Elon Musk post 180-199 tweets from February 20 to February 27, 20</a><br><a href="../markets/0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f.html">Will Elon Musk post 220-239 tweets from January 27 to February 3, 2026</a><br><a href="../markets/0xdc4696c01c081834beae55f04eb852cf46e911fe63f779440390f753e9025fe9.html">Will Elon Musk post 420-439 tweets from January 13 to January 20, 2026</a><br></td></tr>
+  </tbody></table>
+  <p class="muted">Shared funding was not checked: it needs chain data the public APIs do not serve.</p></div>
+
+
+<div class="card"><h2>Trades (18)</h2>
+  <table><thead><tr><th>Time (UTC)</th><th>Wallet</th><th>Side</th><th>Outcome</th><th class="num">Price</th><th class="num">USDC</th><th>Role</th><th>Market</th><th>Tx</th></tr></thead><tbody>
+  <tr><td>2026-01-18 04:42:06</td><td class="mono">w-57911126</td><td>BUY</td><td>No</td>
+    <td class="num">0.998</td><td class="num">236</td><td>taker</td>
+    <td><a href="../markets/0xdc4696c01c081834beae55f04eb852cf46e911fe63f779440390f753e9025fe9.html">0xdc4696…025fe9</a></td>
+    <td class="mono">tx-a74917d9</td></tr><tr><td>2026-01-18 04:43:06</td><td class="mono">w-284da34b</td><td>BUY</td><td>No</td>
+    <td class="num">0.998</td><td class="num">226</td><td>taker</td>
+    <td><a href="../markets/0xdc4696c01c081834beae55f04eb852cf46e911fe63f779440390f753e9025fe9.html">0xdc4696…025fe9</a></td>
+    <td class="mono">tx-010ae964</td></tr><tr><td>2026-01-18 04:43:48</td><td class="mono">w-ff1ac10f</td><td>BUY</td><td>No</td>
+    <td class="num">0.998</td><td class="num">212</td><td>taker</td>
+    <td><a href="../markets/0xdc4696c01c081834beae55f04eb852cf46e911fe63f779440390f753e9025fe9.html">0xdc4696…025fe9</a></td>
+    <td class="mono">tx-13214a33</td></tr><tr><td>2026-01-30 04:49:58</td><td class="mono">w-af8db0f1</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">230</td><td>taker</td>
+    <td><a href="../markets/0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f.html">0x9ad3ec…8e071f</a></td>
+    <td class="mono">tx-bfa2e4c3</td></tr><tr><td>2026-01-30 04:50:54</td><td class="mono">w-57911126</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">237</td><td>taker</td>
+    <td><a href="../markets/0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f.html">0x9ad3ec…8e071f</a></td>
+    <td class="mono">tx-06e85026</td></tr><tr><td>2026-01-30 04:51:54</td><td class="mono">w-284da34b</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">228</td><td>taker</td>
+    <td><a href="../markets/0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f.html">0x9ad3ec…8e071f</a></td>
+    <td class="mono">tx-1b1158b5</td></tr><tr><td>2026-01-30 04:52:30</td><td class="mono">w-ff1ac10f</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">213</td><td>taker</td>
+    <td><a href="../markets/0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f.html">0x9ad3ec…8e071f</a></td>
+    <td class="mono">tx-2d26b763</td></tr><tr><td>2026-01-30 04:53:08</td><td class="mono">w-e305d01a</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">222</td><td>taker</td>
+    <td><a href="../markets/0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f.html">0x9ad3ec…8e071f</a></td>
+    <td class="mono">tx-b6c6c416</td></tr><tr><td>2026-02-24 02:54:24</td><td class="mono">w-af8db0f1</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">233</td><td>taker</td>
+    <td><a href="../markets/0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f.html">0x7c58d2…cf507f</a></td>
+    <td class="mono">tx-58fe2930</td></tr><tr><td>2026-02-24 02:54:58</td><td class="mono">w-57911126</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">241</td><td>taker</td>
+    <td><a href="../markets/0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f.html">0x7c58d2…cf507f</a></td>
+    <td class="mono">tx-0dd13f06</td></tr><tr><td>2026-02-24 02:55:48</td><td class="mono">w-284da34b</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">232</td><td>taker</td>
+    <td><a href="../markets/0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f.html">0x7c58d2…cf507f</a></td>
+    <td class="mono">tx-80478088</td></tr><tr><td>2026-02-24 02:56:20</td><td class="mono">w-ff1ac10f</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">217</td><td>taker</td>
+    <td><a href="../markets/0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f.html">0x7c58d2…cf507f</a></td>
+    <td class="mono">tx-63be4386</td></tr><tr><td>2026-02-24 02:56:50</td><td class="mono">w-e305d01a</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">226</td><td>taker</td>
+    <td><a href="../markets/0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f.html">0x7c58d2…cf507f</a></td>
+    <td class="mono">tx-322d3755</td></tr><tr><td>2026-03-30 02:37:34</td><td class="mono">w-af8db0f1</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">338</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-aaf5242d</td></tr><tr><td>2026-03-30 02:37:52</td><td class="mono">w-57911126</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">346</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-5b8e2c0a</td></tr><tr><td>2026-03-30 02:38:40</td><td class="mono">w-284da34b</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">329</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-5573a1bd</td></tr><tr><td>2026-03-30 02:38:56</td><td class="mono">w-ff1ac10f</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">311</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-d32298bf</td></tr><tr><td>2026-03-30 02:39:28</td><td class="mono">w-e305d01a</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">322</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-b2e18a3d</td></tr>
+  </tbody></table></div>
+
+<details class="card"><summary>Full evidence (JSON)</summary><pre>{
+  &#34;rule_id&#34;: &#34;coordinated_wallets&#34;,
+  &#34;rule_version&#34;: &#34;1.0&#34;,
+  &#34;thresholds&#34;: {
+    &#34;max_gap_seconds&#34;: 60.0,
+    &#34;min_trade_usdc&#34;: 100.0,
+    &#34;min_shared_markets&#34;: 3,
+    &#34;saturate_shared_markets&#34;: 10,
+    &#34;min_overlap_share&#34;: 0.5,
+    &#34;saturate_group_usdc&#34;: 50000.0,
+    &#34;taker_only&#34;: true,
+    &#34;score_weights&#34;: {
+      &#34;repetition&#34;: 1.0,
+      &#34;overlap&#34;: 1.0,
+      &#34;tightness&#34;: 1.0,
+      &#34;size&#34;: 1.0
+    }
+  },
+  &#34;summary&#34;: &#34;5 wallets bought the same outcome within 60s of each other in 4 market(s); the closest pair did so in 4 markets, 100% of the loaded markets the more active of the two bought in (median gap 37s, 4,599 USDC in these entries). Shared funding was not checked.&#34;,
+  &#34;measured&#34;: {
+    &#34;wallets&#34;: [
+      &#34;w-57911126&#34;,
+      &#34;w-ff1ac10f&#34;,
+      &#34;w-af8db0f1&#34;,
+      &#34;w-e305d01a&#34;,
+      &#34;w-284da34b&#34;
+    ],
+    &#34;shared_markets&#34;: 4,
+    &#34;median_gap_seconds&#34;: 37.0,
+    &#34;group_usdc&#34;: 4598.71,
+    &#34;attached_market&#34;: &#34;most recent shared entry&#34;,
+    &#34;funding_checked&#34;: false
+  },
+  &#34;pairs&#34;: [
+    {
+      &#34;wallets&#34;: [
+        &#34;w-57911126&#34;,
+        &#34;w-af8db0f1&#34;
+      ],
+      &#34;shared_markets&#34;: [
+        {
+          &#34;condition_id&#34;: &#34;0x640a5dd28f6978685a9055cb34ad7c2d18e55d7996faba40facdefe3e5263dbb&#34;,
+          &#34;question&#34;: &#34;Will Elon Musk post 160-179 tweets from March 24 to March 31, 2026?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f&#34;,
+          &#34;question&#34;: &#34;Will Elon Musk post 180-199 tweets from February 20 to February 27, 2026?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f&#34;,
+          &#34;question&#34;: &#34;Will Elon Musk post 220-239 tweets from January 27 to February 3, 2026?&#34;
+        }
+      ],
+      &#34;overlap_share&#34;: 0.75
+    },
+    {
+      &#34;wallets&#34;: [
+        &#34;w-57911126&#34;,
+        &#34;w-284da34b&#34;
+      ],
+      &#34;shared_markets&#34;: [
+        {
+          &#34;condition_id&#34;: &#34;0x640a5dd28f6978685a9055cb34ad7c2d18e55d7996faba40facdefe3e5263dbb&#34;,
+          &#34;question&#34;: &#34;Will Elon Musk post 160-179 tweets from March 24 to March 31, 2026?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f&#34;,
+          &#34;question&#34;: &#34;Will Elon Musk post 180-199 tweets from February 20 to February 27, 2026?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f&#34;,
+          &#34;question&#34;: &#34;Will Elon Musk post 220-239 tweets from January 27 to February 3, 2026?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0xdc4696c01c081834beae55f04eb852cf46e911fe63f779440390f753e9025fe9&#34;,
+          &#34;question&#34;: &#34;Will Elon Musk post 420-439 tweets from January 13 to January 20, 2026?&#34;
+        }
+      ],
+      &#34;overlap_share&#34;: 1.0
+    },
+    {
+      &#34;wallets&#34;: [
+        &#34;w-ff1ac10f&#34;,
+        &#34;w-e305d01a&#34;
+      ],
+      &#34;shared_markets&#34;: [
+        {
+          &#34;condition_id&#34;: &#34;0x640a5dd28f6978685a9055cb34ad7c2d18e55d7996faba40facdefe3e5263dbb&#34;,
+          &#34;question&#34;: &#34;Will Elon Musk post 160-179 tweets from March 24 to March 31, 2026?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f&#34;,
+          &#34;question&#34;: &#34;Will Elon Musk post 180-199 tweets from February 20 to February 27, 2026?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f&#34;,
+          &#34;question&#34;: &#34;Will Elon Musk post 220-239 tweets from January 27 to February 3, 2026?&#34;
+        }
+      ],
+      &#34;overlap_share&#34;: 0.75
+    },
+    {
+      &#34;wallets&#34;: [
+        &#34;w-ff1ac10f&#34;,
+        &#34;w-284da34b&#34;
+      ],
+      &#34;shared_markets&#34;: [
+        {
+          &#34;condition_id&#34;: &#34;0x640a5dd28f6978685a9055cb34ad7c2d18e55d7996faba40facdefe3e5263dbb&#34;,
+          &#34;question&#34;: &#34;Will Elon Musk post 160-179 tweets from March 24 to March 31, 2026?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f&#34;,
+          &#34;question&#34;: &#34;Will Elon Musk post 180-199 tweets from February 20 to February 27, 2026?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f&#34;,
+          &#34;question&#34;: &#34;Will Elon Musk post 220-239 tweets from January 27 to February 3, 2026?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0xdc4696c01c081834beae55f04eb852cf46e911fe63f779440390f753e9025fe9&#34;,
+          &#34;question&#34;: &#34;Will Elon Musk post 420-439 tweets from January 13 to January 20, 2026?&#34;
+        }
+      ],
+      &#34;overlap_share&#34;: 1.0
+    }
+  ],
+  &#34;entries&#34;: [
+    {
+      &#34;condition_id&#34;: &#34;0x640a5dd28f6978685a9055cb34ad7c2d18e55d7996faba40facdefe3e5263dbb&#34;,
+      &#34;token_id&#34;: &#34;99192417834028916265745007806887474089427484164345537574629796934596332701480&#34;,
+      &#34;wallet_a&#34;: &#34;w-57911126&#34;,
+      &#34;trade_a&#34;: &#34;t-a2201825&#34;,
+      &#34;time_a&#34;: &#34;2026-03-30 02:37:52&#34;,
+      &#34;wallet_b&#34;: &#34;w-af8db0f1&#34;,
+      &#34;trade_b&#34;: &#34;t-75154127&#34;,
+      &#34;time_b&#34;: &#34;2026-03-30 02:37:34&#34;,
+      &#34;gap_seconds&#34;: 18.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f&#34;,
+      &#34;token_id&#34;: &#34;76355290127548989876032327850563174305441857340520219564344529761891760009353&#34;,
+      &#34;wallet_a&#34;: &#34;w-57911126&#34;,
+      &#34;trade_a&#34;: &#34;t-0b17dbc8&#34;,
+      &#34;time_a&#34;: &#34;2026-02-24 02:54:58&#34;,
+      &#34;wallet_b&#34;: &#34;w-af8db0f1&#34;,
+      &#34;trade_b&#34;: &#34;t-7abab6af&#34;,
+      &#34;time_b&#34;: &#34;2026-02-24 02:54:24&#34;,
+      &#34;gap_seconds&#34;: 34.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f&#34;,
+      &#34;token_id&#34;: &#34;4933629321835339418711255737923049666228218086493457745139931245535562237094&#34;,
+      &#34;wallet_a&#34;: &#34;w-57911126&#34;,
+      &#34;trade_a&#34;: &#34;t-5bff1b87&#34;,
+      &#34;time_a&#34;: &#34;2026-01-30 04:50:54&#34;,
+      &#34;wallet_b&#34;: &#34;w-af8db0f1&#34;,
+      &#34;trade_b&#34;: &#34;t-7dc4d19c&#34;,
+      &#34;time_b&#34;: &#34;2026-01-30 04:49:58&#34;,
+      &#34;gap_seconds&#34;: 56.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x640a5dd28f6978685a9055cb34ad7c2d18e55d7996faba40facdefe3e5263dbb&#34;,
+      &#34;token_id&#34;: &#34;99192417834028916265745007806887474089427484164345537574629796934596332701480&#34;,
+      &#34;wallet_a&#34;: &#34;w-57911126&#34;,
+      &#34;trade_a&#34;: &#34;t-a2201825&#34;,
+      &#34;time_a&#34;: &#34;2026-03-30 02:37:52&#34;,
+      &#34;wallet_b&#34;: &#34;w-284da34b&#34;,
+      &#34;trade_b&#34;: &#34;t-fb3674eb&#34;,
+      &#34;time_b&#34;: &#34;2026-03-30 02:38:40&#34;,
+      &#34;gap_seconds&#34;: 48.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f&#34;,
+      &#34;token_id&#34;: &#34;76355290127548989876032327850563174305441857340520219564344529761891760009353&#34;,
+      &#34;wallet_a&#34;: &#34;w-57911126&#34;,
+      &#34;trade_a&#34;: &#34;t-0b17dbc8&#34;,
+      &#34;time_a&#34;: &#34;2026-02-24 02:54:58&#34;,
+      &#34;wallet_b&#34;: &#34;w-284da34b&#34;,
+      &#34;trade_b&#34;: &#34;t-6ed28825&#34;,
+      &#34;time_b&#34;: &#34;2026-02-24 02:55:48&#34;,
+      &#34;gap_seconds&#34;: 50.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f&#34;,
+      &#34;token_id&#34;: &#34;4933629321835339418711255737923049666228218086493457745139931245535562237094&#34;,
+      &#34;wallet_a&#34;: &#34;w-57911126&#34;,
+      &#34;trade_a&#34;: &#34;t-5bff1b87&#34;,
+      &#34;time_a&#34;: &#34;2026-01-30 04:50:54&#34;,
+      &#34;wallet_b&#34;: &#34;w-284da34b&#34;,
+      &#34;trade_b&#34;: &#34;t-e51e16e8&#34;,
+      &#34;time_b&#34;: &#34;2026-01-30 04:51:54&#34;,
+      &#34;gap_seconds&#34;: 60.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xdc4696c01c081834beae55f04eb852cf46e911fe63f779440390f753e9025fe9&#34;,
+      &#34;token_id&#34;: &#34;60570035455546945428303761940243025653378614653904335049458604883187151250145&#34;,
+      &#34;wallet_a&#34;: &#34;w-57911126&#34;,
+      &#34;trade_a&#34;: &#34;t-efc0e1e2&#34;,
+      &#34;time_a&#34;: &#34;2026-01-18 04:42:06&#34;,
+      &#34;wallet_b&#34;: &#34;w-284da34b&#34;,
+      &#34;trade_b&#34;: &#34;t-61e698b8&#34;,
+      &#34;time_b&#34;: &#34;2026-01-18 04:43:06&#34;,
+      &#34;gap_seconds&#34;: 60.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x640a5dd28f6978685a9055cb34ad7c2d18e55d7996faba40facdefe3e5263dbb&#34;,
+      &#34;token_id&#34;: &#34;99192417834028916265745007806887474089427484164345537574629796934596332701480&#34;,
+      &#34;wallet_a&#34;: &#34;w-ff1ac10f&#34;,
+      &#34;trade_a&#34;: &#34;t-9ef24e0f&#34;,
+      &#34;time_a&#34;: &#34;2026-03-30 02:38:56&#34;,
+      &#34;wallet_b&#34;: &#34;w-e305d01a&#34;,
+      &#34;trade_b&#34;: &#34;t-2c1040c2&#34;,
+      &#34;time_b&#34;: &#34;2026-03-30 02:39:28&#34;,
+      &#34;gap_seconds&#34;: 32.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f&#34;,
+      &#34;token_id&#34;: &#34;76355290127548989876032327850563174305441857340520219564344529761891760009353&#34;,
+      &#34;wallet_a&#34;: &#34;w-ff1ac10f&#34;,
+      &#34;trade_a&#34;: &#34;t-6481d4cc&#34;,
+      &#34;time_a&#34;: &#34;2026-02-24 02:56:20&#34;,
+      &#34;wallet_b&#34;: &#34;w-e305d01a&#34;,
+      &#34;trade_b&#34;: &#34;t-e1ee3d39&#34;,
+      &#34;time_b&#34;: &#34;2026-02-24 02:56:50&#34;,
+      &#34;gap_seconds&#34;: 30.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f&#34;,
+      &#34;token_id&#34;: &#34;4933629321835339418711255737923049666228218086493457745139931245535562237094&#34;,
+      &#34;wallet_a&#34;: &#34;w-ff1ac10f&#34;,
+      &#34;trade_a&#34;: &#34;t-b60eb84d&#34;,
+      &#34;time_a&#34;: &#34;2026-01-30 04:52:30&#34;,
+      &#34;wallet_b&#34;: &#34;w-e305d01a&#34;,
+      &#34;trade_b&#34;: &#34;t-8edca9ba&#34;,
+      &#34;time_b&#34;: &#34;2026-01-30 04:53:08&#34;,
+      &#34;gap_seconds&#34;: 38.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x640a5dd28f6978685a9055cb34ad7c2d18e55d7996faba40facdefe3e5263dbb&#34;,
+      &#34;token_id&#34;: &#34;99192417834028916265745007806887474089427484164345537574629796934596332701480&#34;,
+      &#34;wallet_a&#34;: &#34;w-ff1ac10f&#34;,
+      &#34;trade_a&#34;: &#34;t-9ef24e0f&#34;,
+      &#34;time_a&#34;: &#34;2026-03-30 02:38:56&#34;,
+      &#34;wallet_b&#34;: &#34;w-284da34b&#34;,
+      &#34;trade_b&#34;: &#34;t-fb3674eb&#34;,
+      &#34;time_b&#34;: &#34;2026-03-30 02:38:40&#34;,
+      &#34;gap_seconds&#34;: 16.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x7c58d2f847ea0ba38c3d5625a249a79dbb9fbd445118c9ab933c6e70f8cf507f&#34;,
+      &#34;token_id&#34;: &#34;76355290127548989876032327850563174305441857340520219564344529761891760009353&#34;,
+      &#34;wallet_a&#34;: &#34;w-ff1ac10f&#34;,
+      &#34;trade_a&#34;: &#34;t-6481d4cc&#34;,
+      &#34;time_a&#34;: &#34;2026-02-24 02:56:20&#34;,
+      &#34;wallet_b&#34;: &#34;w-284da34b&#34;,
+      &#34;trade_b&#34;: &#34;t-6ed28825&#34;,
+      &#34;time_b&#34;: &#34;2026-02-24 02:55:48&#34;,
+      &#34;gap_seconds&#34;: 32.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x9ad3ec212678f9bedab35a3e69912383b101e9360813e3bf4d6d12fd7a8e071f&#34;,
+      &#34;token_id&#34;: &#34;4933629321835339418711255737923049666228218086493457745139931245535562237094&#34;,
+      &#34;wallet_a&#34;: &#34;w-ff1ac10f&#34;,
+      &#34;trade_a&#34;: &#34;t-b60eb84d&#34;,
+      &#34;time_a&#34;: &#34;2026-01-30 04:52:30&#34;,
+      &#34;wallet_b&#34;: &#34;w-284da34b&#34;,
+      &#34;trade_b&#34;: &#34;t-e51e16e8&#34;,
+      &#34;time_b&#34;: &#34;2026-01-30 04:51:54&#34;,
+      &#34;gap_seconds&#34;: 36.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xdc4696c01c081834beae55f04eb852cf46e911fe63f779440390f753e9025fe9&#34;,
+      &#34;token_id&#34;: &#34;60570035455546945428303761940243025653378614653904335049458604883187151250145&#34;,
+      &#34;wallet_a&#34;: &#34;w-ff1ac10f&#34;,
+      &#34;trade_a&#34;: &#34;t-6b2f2a23&#34;,
+      &#34;time_a&#34;: &#34;2026-01-18 04:43:48&#34;,
+      &#34;wallet_b&#34;: &#34;w-284da34b&#34;,
+      &#34;trade_b&#34;: &#34;t-61e698b8&#34;,
+      &#34;time_b&#34;: &#34;2026-01-18 04:43:06&#34;,
+      &#34;gap_seconds&#34;: 42.0
+    }
+  ],
+  &#34;score_factors&#34;: {
+    &#34;repetition&#34;: 0.4307,
+    &#34;overlap&#34;: 1.0,
+    &#34;tightness&#34;: 0.3833,
+    &#34;size&#34;: 0.616
+  },
+  &#34;score_weights&#34;: {
+    &#34;repetition&#34;: 1.0,
+    &#34;overlap&#34;: 1.0,
+    &#34;tightness&#34;: 1.0,
+    &#34;size&#34;: 1.0
+  },
+  &#34;run_id&#34;: &#34;8f232b68ec2642ab&#34;,
+  &#34;config_hash&#34;: &#34;e6e46dae436f5b1a&#34;,
+  &#34;anomaly_score&#34;: 0.6075,
+  &#34;market_risk&#34;: {
+    &#34;score&#34;: 0.9,
+    &#34;source&#34;: &#34;category&#34;,
+    &#34;category&#34;: &#34;speaker_mentions&#34;,
+    &#34;pattern&#34;: &#34;\\b(tweet|tweets|post on x|truth social post)&#34;,
+    &#34;field&#34;: &#34;question&#34;,
+    &#34;matched_text&#34;: &#34;tweet&#34;,
+    &#34;version&#34;: &#34;1.0&#34;
+  }
+}</pre>
+  <p class="muted">Re-derive this alert from the stored trades with the config stored for run 8f232b68ec2642ab (table <code>rule_runs</code>, config hash e6e46dae436f5b1a).</p></details>
+
+</main>
+</body>
+</html>

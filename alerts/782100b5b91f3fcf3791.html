@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert 782100b5b91f3fcf3791 · Polymarket Anomaly Detector</title>
+
+<style>
+  :root { --fg:#1d2330; --muted:#6b7385; --line:#e3e6ec; --bg:#fafbfc; --accent:#2f5bd3; --warn:#b4541a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  header { padding:12px 24px; border-bottom:1px solid var(--line); background:#fff; display:flex; gap:24px; align-items:baseline; }
+  header a.brand { font-weight:600; color:var(--fg); text-decoration:none; }
+  header a:not(.brand) { font-size:13px; }
+  main { padding:16px 24px 48px; max-width:1280px; }
+  a { color:var(--accent); }
+  .notice { background:#fff7ec; border:1px solid #f1d7b6; color:#6b3f12; padding:8px 12px; border-radius:6px; margin-bottom:16px; }
+  .muted { color:var(--muted); }
+  table { border-collapse:collapse; width:100%; background:#fff; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; overflow-wrap:anywhere; }
+  .mono a, td.mono { white-space:nowrap; }
+  details > summary { cursor:pointer; }
+  form.filters { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:12px; }
+  form.filters label { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:2px; }
+  input, select { font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:4px; background:#fff; }
+  .grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:16px; }
+  .card h2 { font-size:15px; margin:0 0 8px; }
+  .score { font-size:28px; font-weight:600; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; background:#eef1f8; font-size:12px; }
+  .bar { height:6px; background:#eef1f8; border-radius:3px; overflow:hidden; min-width:80px; }
+  .bar > span { display:block; height:100%; background:var(--accent); }
+  pre { background:#f4f5f8; padding:10px; border-radius:6px; overflow:auto; max-height:420px; }
+  svg.chart { width:100%; height:auto; background:#fff; }
+  svg .grid { stroke:#eef0f4; } svg .axis, svg .vlabel { fill:var(--muted); font-size:11px; }
+  svg .ctitle { fill:var(--fg); font-size:12px; font-weight:600; }
+  svg .price { fill:none; stroke:var(--accent); stroke-width:1.4; }
+  svg .marker { fill:var(--warn); stroke:#fff; stroke-width:1; }
+  svg .vline { stroke:#8a93a6; stroke-dasharray:4 3; } svg .vline.deciding_time { stroke:var(--warn); }
+  .pager { display:flex; gap:12px; align-items:center; margin-top:10px; }
+  .htmx-request { opacity:.6; transition:opacity .2s; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">Polymarket Anomaly Detector</a>
+  <span class="muted">Flagged activity requires review. It is not a finding of wrongdoing.</span>
+  <a href="https://github.com/skraptt/polymarket-anomaly-detector/blob/main/docs/writeup.md">Write-up</a><a href="https://github.com/skraptt/polymarket-anomaly-detector">GitHub</a>
+</header>
+<main>
+
+
+<p><a href="../index.html">← all alerts</a></p>
+<div class="notice">Flagged activity is a pattern that requires human review, not a finding of wrongdoing. Luck, fast reading of public news and hedging elsewhere produce the same patterns. Wallets are pseudonymous addresses; no attempt is made to identify who controls them.</div>
+<div class="card">
+  <div style="display:flex; gap:32px; align-items:baseline; flex-wrap:wrap">
+    <div><div class="muted">Score</div><div class="score">0.283</div>
+      <div class="muted">rule 0.707 × market risk 0.40</div></div>
+    <div><div class="muted">Rule</div><div><span class="pill">coordinated_wallets</span> v1.0</div></div>
+    <div><div class="muted">Market</div><div><a href="../markets/0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81.html">Will SOCDEM win the most seats in the next Czech parliamentary election?</a></div>
+      <div class="muted">resolved: No 2025-10-05 08:34:53</div></div>
+  </div>
+  <p>4 wallets bought the same outcome within 60s of each other in 3 market(s); the closest pair did so in 3 markets, 100% of the loaded markets the more active of the two bought in (median gap 1s, 3,967 USDC in these entries). Shared funding was not checked.</p>
+  <p class="muted mono">alert 782100b5b91f3fcf3791 · run 8f232b68ec2642ab · config e6e46dae436f5b1a · created 2026-12-13 19:04:21</p>
+</div>
+
+<div class="card"><svg class="chart" viewBox="0 0 900 280" role="img" aria-label="Price of &#x27;Yes&#x27; (dots: trades in this alert)" xmlns="http://www.w3.org/2000/svg"><text x="44" y="14" class="ctitle">Price of &#x27;Yes&#x27; (dots: trades in this alert)</text><line x1="44" x2="888" y1="252.0" y2="252.0" class="grid"/><text x="38" y="256.0" class="axis" text-anchor="end">0</text><line x1="44" x2="888" y1="194.5" y2="194.5" class="grid"/><text x="38" y="198.5" class="axis" text-anchor="end">0.25</text><line x1="44" x2="888" y1="137.0" y2="137.0" class="grid"/><text x="38" y="141.0" class="axis" text-anchor="end">0.5</text><line x1="44" x2="888" y1="79.5" y2="79.5" class="grid"/><text x="38" y="83.5" class="axis" text-anchor="end">0.75</text><line x1="44" x2="888" y1="22.0" y2="22.0" class="grid"/><text x="38" y="26.0" class="axis" text-anchor="end">1</text><text x="44.0" y="272" class="axis" text-anchor="start">2025-09-25 08:43</text><text x="888.0" y="272" class="axis" text-anchor="end">2025-10-01 08:06</text><polyline points="44.0,251.8 44.0,251.5 47.0,251.5 49.5,251.8 49.6,251.5 51.3,251.8 51.4,251.5 57.9,251.8 57.9,251.5 58.6,251.5 63.5,251.8 63.6,251.5 63.6,251.5 69.0,251.8 69.0,251.5 74.6,251.8 74.7,251.5 83.9,251.8 84.0,251.5 101.1,251.8 101.1,251.5 104.1,251.8 104.6,251.5 105.5,251.8 105.5,251.5 114.3,251.8 114.4,251.5 123.8,251.5 197.6,251.8 197.7,251.5 207.9,251.8 207.9,251.5 209.2,251.8 209.3,251.5 209.3,251.5 215.1,251.8 215.1,251.5 216.4,251.8 216.5,251.5 218.5,251.5 219.0,251.8 219.1,251.5 221.6,251.5 221.7,251.8 221.8,251.5 223.7,251.5 225.5,251.8 225.7,251.5 226.1,251.5 228.1,251.8 228.3,251.5 229.2,251.5 231.5,251.8 231.6,251.5 234.2,251.5 234.8,251.8 235.0,251.5 238.5,251.8 238.7,251.5 244.2,251.8 244.3,251.5 245.2,251.5 247.2,251.8 247.3,251.5 248.3,251.5 263.9,251.8 264.4,251.5 264.8,251.5 285.6,251.8 285.7,251.5 290.8,251.8 290.9,251.5 302.9,251.8 303.0,251.5 303.1,251.5 313.5,251.8 313.8,251.8 318.7,251.8 318.8,251.5 326.2,251.8 330.9,251.8 332.7,251.8 332.8,251.8 333.0,251.5 333.3,251.8 335.9,251.8 340.2,251.8 340.2,251.5 341.5,251.8 345.5,251.8 348.1,251.8 349.9,251.8 350.7,251.8 352.4,251.8 363.6,251.8 370.4,251.5 371.9,251.8 373.5,251.5 383.3,251.8 401.7,251.8 404.2,251.8 404.2,251.5 433.0,251.8 433.1,251.5 433.8,251.5 437.6,251.8 437.6,251.5 440.2,251.5 442.7,251.8 442.8,251.5 443.0,251.5 449.6,251.8 449.7,251.5 450.1,251.5 452.6,251.8 452.6,251.5 452.6,251.5 453.7,251.8 453.8,251.5 456.2,251.5 456.7,251.5 457.7,251.8 458.3,251.5 460.3,251.8 460.4,251.5 460.7,251.5 462.9,251.8 463.0,251.5 466.0,251.5 466.1,251.8 466.1,251.5 468.5,251.5 470.4,251.8 470.4,251.5 472.0,251.5 473.4,251.8 473.5,251.5 475.2,251.5 477.5,251.8 477.6,251.5 478.6,251.8 478.7,251.5 478.8,251.8 478.9,251.5 484.4,251.8 484.5,251.5 485.0,251.5 485.6,251.8 485.9,251.5 488.1,251.5 496.5,251.8 496.5,251.5 497.7,251.5 499.0,251.8 499.0,251.5 500.9,251.5 500.9,251.5 505.7,251.8 505.7,251.5 505.7,251.5 507.5,251.8 507.5,251.5 510.1,251.5 510.9,251.8 510.9,251.5 512.8,251.8 514.7,251.8 515.0,251.5 516.8,251.5 516.8,251.8 516.8,251.5 519.5,251.5 521.7,251.8 521.8,251.5 522.4,251.5 524.1,251.8 524.2,251.5 526.2,251.8 526.3,251.5 526.3,251.8 527.2,251.5 529.5,251.8 529.5,251.5 532.6,251.8 532.7,251.5 532.8,251.8 533.8,251.5 566.4,251.8 566.4,251.5 581.3,251.8 581.3,251.5 581.4,251.5 585.9,251.8 586.0,251.5 586.3,251.5 586.7,251.8 586.8,251.5 590.9,251.8 591.0,251.5 592.2,251.5 596.7,251.8 596.8,251.5 598.7,251.5 600.2,251.8 600.2,251.5 602.3,251.5 602.8,251.8 602.9,251.5 604.9,251.5 606.2,251.8 606.3,251.5 607.9,251.5 610.3,251.8 610.4,251.5 611.6,251.5 612.8,251.8 613.3,251.5 614.5,251.5 616.9,251.8 616.9,251.5 618.2,251.8 618.8,251.5 618.9,251.8 619.5,251.5 621.5,251.8 621.6,251.5 623.0,251.5 626.7,251.8 626.8,251.5 627.1,251.5 631.1,251.8 631.1,251.5 631.9,251.5 634.4,251.5 636.1,251.8 637.2,251.5 640.5,251.8 640.8,251.5 643.6,251.5 644.8,251.5 645.2,251.8 646.8,251.8 646.9,251.5 647.1,251.8 649.8,251.8 650.2,251.5 650.4,251.8 651.4,251.5 655.9,251.8 656.8,251.8 657.0,251.5 657.0,251.8 661.3,251.5 661.7,251.8 661.8,251.5 663.0,251.8 663.0,251.5 664.0,251.5 667.3,251.8 667.4,251.5 668.0,251.8 673.2,251.8 674.7,251.5 674.9,251.8 675.5,251.8 675.6,251.5 677.7,251.8 680.5,251.8 680.5,251.5 682.3,251.8 683.4,251.8 685.4,251.8 686.9,251.5 696.5,251.8 700.9,251.8 700.9,251.8 704.9,251.8 704.9,251.5 707.6,251.8 708.1,251.8 711.5,251.8 711.5,251.8 713.7,251.8 716.5,251.8 717.3,251.8 717.4,251.5 720.6,251.8 720.6,251.5 723.1,251.8 723.4,251.5 725.6,251.8 726.4,251.8 728.4,251.5 728.6,251.8 731.3,251.8 732.4,251.5 733.6,251.8 733.7,251.5 735.1,251.5 736.5,251.8 737.5,251.5 737.8,251.5 741.1,251.8 742.2,251.5 742.8,251.8 743.9,251.8 745.5,251.8 747.3,251.5 747.7,251.8 750.3,251.5 751.0,251.8 752.1,251.8 754.9,251.8 756.6,251.5 757.3,251.8 763.7,251.8 764.0,251.8 764.3,251.8 766.9,251.8 768.3,251.8 769.8,251.8 770.6,251.8 771.0,251.8 774.3,251.8 774.3,251.5 779.6,251.8 782.2,251.8 782.3,251.5 783.2,251.5 783.4,251.8 783.8,251.5 785.7,251.5 787.1,251.8 789.8,251.8 789.9,251.5 792.8,251.5 792.8,251.5 793.8,251.8 795.9,251.8 796.1,251.5 799.6,251.8 800.0,251.5 801.9,251.5 803.1,251.8 808.6,251.8 808.6,251.5 808.7,251.8 808.7,251.5 814.7,251.8 814.8,251.5 818.6,251.8 819.9,251.5 821.1,251.8 822.2,251.8 823.0,251.5 826.1,251.5 829.2,251.8 829.3,251.5 839.8,251.8 839.9,251.5 844.7,251.5 847.8,251.8 851.8,251.8 854.1,251.8 856.6,251.8 858.0,251.5 863.7,251.8 863.9,251.8 870.2,251.8 870.3,251.8 876.5,251.8 877.5,251.5 877.7,251.8 878.5,251.8 880.2,251.5 880.5,251.5 882.9,251.8 884.1,251.8 885.8,251.8 888.0,251.8" class="price"/><circle cx="466.1" cy="251.8" r="4" class="marker flagged"><title>BUY 524 USDC of No @ 0.999 (w-5296b5aa, 2025-09-28 08:26:15)</title></circle><circle cx="466.1" cy="251.8" r="4" class="marker flagged"><title>BUY 566 USDC of No @ 0.999 (w-5e8c919a, 2025-09-28 08:26:15)</title></circle><circle cx="466.1" cy="251.8" r="4" class="marker flagged"><title>BUY 522 USDC of No @ 0.999 (w-bb623fb6, 2025-09-28 08:26:19)</title></circle><circle cx="466.1" cy="251.8" r="4" class="marker flagged"><title>BUY 556 USDC of No @ 0.999 (w-f67c4354, 2025-09-28 08:26:31)</title></circle></svg>
+  <p class="muted">Line: price of the market's first outcome from its trades (dust under 10 USDC left out). Dots: trades in this alert, at the first outcome's price.
+  This alert spans several markets; the chart shows the one it is attached to.</p></div>
+
+<div class="grid2">
+  <div class="card"><h2>Why this score</h2>
+    <table><thead><tr><th>Factor</th><th class="num">Value</th><th></th><th class="num">Weight</th></tr></thead><tbody>
+    
+      <tr><td>repetition</td><td class="num">0.252</td>
+        <td><div class="bar"><span style="width:25.2%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>overlap</td><td class="num">1.000</td>
+        <td><div class="bar"><span style="width:100.0%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>tightness</td><td class="num">0.983</td>
+        <td><div class="bar"><span style="width:98.3%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>size</td><td class="num">0.592</td>
+        <td><div class="bar"><span style="width:59.2%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+    </tbody></table>
+    <p class="muted">The rule score is the weighted mean of these factors. See the rule's description in docs/methodology.md.</p>
+  </div>
+  
+  <div class="card"><h2>Market outcome risk: 0.40</h2>
+    
+    <p>Category <b>elections_and_primaries</b>: the question contains <code title="pattern: \b(election|elections|primary|nominee|mayoral|electoral|turnout|vote share|runoff|referendum)\b">election</code>.</p>
+    
+    <p class="muted">How plausible it is that a few people know or decide this outcome early. Config version 1.0.</p>
+  </div>
+  
+  <div class="card"><h2>Measured</h2>
+    <table><tbody>
+      <tr><td>shared_markets</td><td class="mono">3</td></tr>
+      <tr><td>median_gap_seconds</td><td class="mono">1.0</td></tr>
+      <tr><td>group_usdc</td><td class="mono">3966.85</td></tr>
+      <tr><td>attached_market</td><td class="mono">most recent shared entry</td></tr>
+      <tr><td>funding_checked</td><td class="mono">False</td></tr></tbody></table>
+  </div>
+  <div class="card"><h2>Thresholds (rule config)</h2>
+    <table><tbody>
+      <tr><td>max_gap_seconds</td><td class="mono">60.0</td></tr>
+      <tr><td>min_trade_usdc</td><td class="mono">100.0</td></tr>
+      <tr><td>min_shared_markets</td><td class="mono">3</td></tr>
+      <tr><td>saturate_shared_markets</td><td class="mono">10</td></tr>
+      <tr><td>min_overlap_share</td><td class="mono">0.5</td></tr>
+      <tr><td>saturate_group_usdc</td><td class="mono">50000.0</td></tr>
+      <tr><td>taker_only</td><td class="mono">True</td></tr>
+      <tr><td>score_weights</td><td class="mono">{&#39;repetition&#39;: 1.0, &#39;overlap&#39;: 1.0, &#39;tightness&#39;: 1.0, &#39;size&#39;: 1.0}</td></tr></tbody></table>
+  </div>
+</div>
+
+
+
+
+
+
+<div class="card"><h2>Wallet pairs (6)</h2>
+  <table><thead><tr><th>Wallets</th><th class="num">Overlap</th><th>Shared markets</th></tr></thead><tbody>
+  <tr><td class="mono">w-bb623fb6<br>w-5e8c919a</td><td class="num">100.0%</td>
+    <td><a href="../markets/0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81.html">Will SOCDEM win the most seats in the next Czech parliamentary electio</a><br><a href="../markets/0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640.html">Will the Kansas City Royals win the 2025 World Series?</a><br><a href="../markets/0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b.html">Will the Chicago White Sox win the 2025 World Series?</a><br></td></tr><tr><td class="mono">w-bb623fb6<br>w-f67c4354</td><td class="num">100.0%</td>
+    <td><a href="../markets/0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81.html">Will SOCDEM win the most seats in the next Czech parliamentary electio</a><br><a href="../markets/0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640.html">Will the Kansas City Royals win the 2025 World Series?</a><br><a href="../markets/0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b.html">Will the Chicago White Sox win the 2025 World Series?</a><br></td></tr><tr><td class="mono">w-bb623fb6<br>w-5296b5aa</td><td class="num">100.0%</td>
+    <td><a href="../markets/0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81.html">Will SOCDEM win the most seats in the next Czech parliamentary electio</a><br><a href="../markets/0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640.html">Will the Kansas City Royals win the 2025 World Series?</a><br><a href="../markets/0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b.html">Will the Chicago White Sox win the 2025 World Series?</a><br></td></tr><tr><td class="mono">w-5e8c919a<br>w-f67c4354</td><td class="num">100.0%</td>
+    <td><a href="../markets/0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81.html">Will SOCDEM win the most seats in the next Czech parliamentary electio</a><br><a href="../markets/0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640.html">Will the Kansas City Royals win the 2025 World Series?</a><br><a href="../markets/0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b.html">Will the Chicago White Sox win the 2025 World Series?</a><br></td></tr><tr><td class="mono">w-5e8c919a<br>w-5296b5aa</td><td class="num">100.0%</td>
+    <td><a href="../markets/0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81.html">Will SOCDEM win the most seats in the next Czech parliamentary electio</a><br><a href="../markets/0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640.html">Will the Kansas City Royals win the 2025 World Series?</a><br><a href="../markets/0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b.html">Will the Chicago White Sox win the 2025 World Series?</a><br></td></tr><tr><td class="mono">w-f67c4354<br>w-5296b5aa</td><td class="num">100.0%</td>
+    <td><a href="../markets/0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81.html">Will SOCDEM win the most seats in the next Czech parliamentary electio</a><br><a href="../markets/0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640.html">Will the Kansas City Royals win the 2025 World Series?</a><br><a href="../markets/0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b.html">Will the Chicago White Sox win the 2025 World Series?</a><br></td></tr>
+  </tbody></table>
+  <p class="muted">Shared funding was not checked: it needs chain data the public APIs do not serve.</p></div>
+
+
+<div class="card"><h2>Trades (12)</h2>
+  <table><thead><tr><th>Time (UTC)</th><th>Wallet</th><th>Side</th><th>Outcome</th><th class="num">Price</th><th class="num">USDC</th><th>Role</th><th>Market</th><th>Tx</th></tr></thead><tbody>
+  <tr><td>2025-07-26 10:08:51</td><td class="mono">w-5e8c919a</td><td>BUY</td><td>No</td>
+    <td class="num">0.997</td><td class="num">205</td><td>taker</td>
+    <td><a href="../markets/0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b.html">0xdd0c4a…308b8b</a></td>
+    <td class="mono">tx-20374fa2</td></tr><tr><td>2025-07-26 10:08:51</td><td class="mono">w-5296b5aa</td><td>BUY</td><td>No</td>
+    <td class="num">0.997</td><td class="num">228</td><td>taker</td>
+    <td><a href="../markets/0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b.html">0xdd0c4a…308b8b</a></td>
+    <td class="mono">tx-343ab4f7</td></tr><tr><td>2025-07-26 10:08:51</td><td class="mono">w-bb623fb6</td><td>BUY</td><td>No</td>
+    <td class="num">0.997</td><td class="num">222</td><td>taker</td>
+    <td><a href="../markets/0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b.html">0xdd0c4a…308b8b</a></td>
+    <td class="mono">tx-a33f2d37</td></tr><tr><td>2025-07-26 10:08:51</td><td class="mono">w-f67c4354</td><td>BUY</td><td>No</td>
+    <td class="num">0.997</td><td class="num">245</td><td>taker</td>
+    <td><a href="../markets/0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b.html">0xdd0c4a…308b8b</a></td>
+    <td class="mono">tx-2963eb22</td></tr><tr><td>2025-07-26 10:09:45</td><td class="mono">w-bb623fb6</td><td>BUY</td><td>No</td>
+    <td class="num">0.996</td><td class="num">221</td><td>taker</td>
+    <td><a href="../markets/0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640.html">0x27990b…c66640</a></td>
+    <td class="mono">tx-2c799411</td></tr><tr><td>2025-07-26 10:09:45</td><td class="mono">w-5e8c919a</td><td>BUY</td><td>No</td>
+    <td class="num">0.996</td><td class="num">204</td><td>taker</td>
+    <td><a href="../markets/0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640.html">0x27990b…c66640</a></td>
+    <td class="mono">tx-69cee631</td></tr><tr><td>2025-07-26 10:09:47</td><td class="mono">w-f67c4354</td><td>BUY</td><td>No</td>
+    <td class="num">0.996</td><td class="num">245</td><td>taker</td>
+    <td><a href="../markets/0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640.html">0x27990b…c66640</a></td>
+    <td class="mono">tx-efdc4896</td></tr><tr><td>2025-07-26 10:09:47</td><td class="mono">w-5296b5aa</td><td>BUY</td><td>No</td>
+    <td class="num">0.996</td><td class="num">228</td><td>taker</td>
+    <td><a href="../markets/0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640.html">0x27990b…c66640</a></td>
+    <td class="mono">tx-a71cb515</td></tr><tr><td>2025-09-28 08:26:15</td><td class="mono">w-5296b5aa</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">524</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-872d3aa9</td></tr><tr><td>2025-09-28 08:26:15</td><td class="mono">w-5e8c919a</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">566</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-4a6ae88e</td></tr><tr><td>2025-09-28 08:26:19</td><td class="mono">w-bb623fb6</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">522</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-e17d7b77</td></tr><tr><td>2025-09-28 08:26:31</td><td class="mono">w-f67c4354</td><td>BUY</td><td>No</td>
+    <td class="num">0.999</td><td class="num">556</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-78e46e03</td></tr>
+  </tbody></table></div>
+
+<details class="card"><summary>Full evidence (JSON)</summary><pre>{
+  &#34;rule_id&#34;: &#34;coordinated_wallets&#34;,
+  &#34;rule_version&#34;: &#34;1.0&#34;,
+  &#34;thresholds&#34;: {
+    &#34;max_gap_seconds&#34;: 60.0,
+    &#34;min_trade_usdc&#34;: 100.0,
+    &#34;min_shared_markets&#34;: 3,
+    &#34;saturate_shared_markets&#34;: 10,
+    &#34;min_overlap_share&#34;: 0.5,
+    &#34;saturate_group_usdc&#34;: 50000.0,
+    &#34;taker_only&#34;: true,
+    &#34;score_weights&#34;: {
+      &#34;repetition&#34;: 1.0,
+      &#34;overlap&#34;: 1.0,
+      &#34;tightness&#34;: 1.0,
+      &#34;size&#34;: 1.0
+    }
+  },
+  &#34;summary&#34;: &#34;4 wallets bought the same outcome within 60s of each other in 3 market(s); the closest pair did so in 3 markets, 100% of the loaded markets the more active of the two bought in (median gap 1s, 3,967 USDC in these entries). Shared funding was not checked.&#34;,
+  &#34;measured&#34;: {
+    &#34;wallets&#34;: [
+      &#34;w-bb623fb6&#34;,
+      &#34;w-5e8c919a&#34;,
+      &#34;w-f67c4354&#34;,
+      &#34;w-5296b5aa&#34;
+    ],
+    &#34;shared_markets&#34;: 3,
+    &#34;median_gap_seconds&#34;: 1.0,
+    &#34;group_usdc&#34;: 3966.85,
+    &#34;attached_market&#34;: &#34;most recent shared entry&#34;,
+    &#34;funding_checked&#34;: false
+  },
+  &#34;pairs&#34;: [
+    {
+      &#34;wallets&#34;: [
+        &#34;w-bb623fb6&#34;,
+        &#34;w-5e8c919a&#34;
+      ],
+      &#34;shared_markets&#34;: [
+        {
+          &#34;condition_id&#34;: &#34;0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81&#34;,
+          &#34;question&#34;: &#34;Will SOCDEM win the most seats in the next Czech parliamentary election?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640&#34;,
+          &#34;question&#34;: &#34;Will the Kansas City Royals win the 2025 World Series?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b&#34;,
+          &#34;question&#34;: &#34;Will the Chicago White Sox win the 2025 World Series?&#34;
+        }
+      ],
+      &#34;overlap_share&#34;: 1.0
+    },
+    {
+      &#34;wallets&#34;: [
+        &#34;w-bb623fb6&#34;,
+        &#34;w-f67c4354&#34;
+      ],
+      &#34;shared_markets&#34;: [
+        {
+          &#34;condition_id&#34;: &#34;0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81&#34;,
+          &#34;question&#34;: &#34;Will SOCDEM win the most seats in the next Czech parliamentary election?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640&#34;,
+          &#34;question&#34;: &#34;Will the Kansas City Royals win the 2025 World Series?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b&#34;,
+          &#34;question&#34;: &#34;Will the Chicago White Sox win the 2025 World Series?&#34;
+        }
+      ],
+      &#34;overlap_share&#34;: 1.0
+    },
+    {
+      &#34;wallets&#34;: [
+        &#34;w-bb623fb6&#34;,
+        &#34;w-5296b5aa&#34;
+      ],
+      &#34;shared_markets&#34;: [
+        {
+          &#34;condition_id&#34;: &#34;0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81&#34;,
+          &#34;question&#34;: &#34;Will SOCDEM win the most seats in the next Czech parliamentary election?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640&#34;,
+          &#34;question&#34;: &#34;Will the Kansas City Royals win the 2025 World Series?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b&#34;,
+          &#34;question&#34;: &#34;Will the Chicago White Sox win the 2025 World Series?&#34;
+        }
+      ],
+      &#34;overlap_share&#34;: 1.0
+    },
+    {
+      &#34;wallets&#34;: [
+        &#34;w-5e8c919a&#34;,
+        &#34;w-f67c4354&#34;
+      ],
+      &#34;shared_markets&#34;: [
+        {
+          &#34;condition_id&#34;: &#34;0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81&#34;,
+          &#34;question&#34;: &#34;Will SOCDEM win the most seats in the next Czech parliamentary election?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640&#34;,
+          &#34;question&#34;: &#34;Will the Kansas City Royals win the 2025 World Series?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b&#34;,
+          &#34;question&#34;: &#34;Will the Chicago White Sox win the 2025 World Series?&#34;
+        }
+      ],
+      &#34;overlap_share&#34;: 1.0
+    },
+    {
+      &#34;wallets&#34;: [
+        &#34;w-5e8c919a&#34;,
+        &#34;w-5296b5aa&#34;
+      ],
+      &#34;shared_markets&#34;: [
+        {
+          &#34;condition_id&#34;: &#34;0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81&#34;,
+          &#34;question&#34;: &#34;Will SOCDEM win the most seats in the next Czech parliamentary election?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640&#34;,
+          &#34;question&#34;: &#34;Will the Kansas City Royals win the 2025 World Series?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b&#34;,
+          &#34;question&#34;: &#34;Will the Chicago White Sox win the 2025 World Series?&#34;
+        }
+      ],
+      &#34;overlap_share&#34;: 1.0
+    },
+    {
+      &#34;wallets&#34;: [
+        &#34;w-f67c4354&#34;,
+        &#34;w-5296b5aa&#34;
+      ],
+      &#34;shared_markets&#34;: [
+        {
+          &#34;condition_id&#34;: &#34;0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81&#34;,
+          &#34;question&#34;: &#34;Will SOCDEM win the most seats in the next Czech parliamentary election?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640&#34;,
+          &#34;question&#34;: &#34;Will the Kansas City Royals win the 2025 World Series?&#34;
+        },
+        {
+          &#34;condition_id&#34;: &#34;0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b&#34;,
+          &#34;question&#34;: &#34;Will the Chicago White Sox win the 2025 World Series?&#34;
+        }
+      ],
+      &#34;overlap_share&#34;: 1.0
+    }
+  ],
+  &#34;entries&#34;: [
+    {
+      &#34;condition_id&#34;: &#34;0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81&#34;,
+      &#34;token_id&#34;: &#34;90564406204722280328683589326021801050350753035849625088855490803350489848312&#34;,
+      &#34;wallet_a&#34;: &#34;w-bb623fb6&#34;,
+      &#34;trade_a&#34;: &#34;t-a6df35fc&#34;,
+      &#34;time_a&#34;: &#34;2025-09-28 08:26:19&#34;,
+      &#34;wallet_b&#34;: &#34;w-5e8c919a&#34;,
+      &#34;trade_b&#34;: &#34;t-416458d4&#34;,
+      &#34;time_b&#34;: &#34;2025-09-28 08:26:15&#34;,
+      &#34;gap_seconds&#34;: 4.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640&#34;,
+      &#34;token_id&#34;: &#34;41194506959481318025810272418358345307019105588364085202061062729917691035830&#34;,
+      &#34;wallet_a&#34;: &#34;w-bb623fb6&#34;,
+      &#34;trade_a&#34;: &#34;t-e0bd0e9d&#34;,
+      &#34;time_a&#34;: &#34;2025-07-26 10:09:45&#34;,
+      &#34;wallet_b&#34;: &#34;w-5e8c919a&#34;,
+      &#34;trade_b&#34;: &#34;t-c6db5d00&#34;,
+      &#34;time_b&#34;: &#34;2025-07-26 10:09:45&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b&#34;,
+      &#34;token_id&#34;: &#34;102407489637057062944052243341719288212549452119817378125967154867557246782331&#34;,
+      &#34;wallet_a&#34;: &#34;w-bb623fb6&#34;,
+      &#34;trade_a&#34;: &#34;t-7d4ff43c&#34;,
+      &#34;time_a&#34;: &#34;2025-07-26 10:08:51&#34;,
+      &#34;wallet_b&#34;: &#34;w-5e8c919a&#34;,
+      &#34;trade_b&#34;: &#34;t-6668ebce&#34;,
+      &#34;time_b&#34;: &#34;2025-07-26 10:08:51&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81&#34;,
+      &#34;token_id&#34;: &#34;90564406204722280328683589326021801050350753035849625088855490803350489848312&#34;,
+      &#34;wallet_a&#34;: &#34;w-bb623fb6&#34;,
+      &#34;trade_a&#34;: &#34;t-a6df35fc&#34;,
+      &#34;time_a&#34;: &#34;2025-09-28 08:26:19&#34;,
+      &#34;wallet_b&#34;: &#34;w-f67c4354&#34;,
+      &#34;trade_b&#34;: &#34;t-51271cfb&#34;,
+      &#34;time_b&#34;: &#34;2025-09-28 08:26:31&#34;,
+      &#34;gap_seconds&#34;: 12.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640&#34;,
+      &#34;token_id&#34;: &#34;41194506959481318025810272418358345307019105588364085202061062729917691035830&#34;,
+      &#34;wallet_a&#34;: &#34;w-bb623fb6&#34;,
+      &#34;trade_a&#34;: &#34;t-e0bd0e9d&#34;,
+      &#34;time_a&#34;: &#34;2025-07-26 10:09:45&#34;,
+      &#34;wallet_b&#34;: &#34;w-f67c4354&#34;,
+      &#34;trade_b&#34;: &#34;t-9f3ad301&#34;,
+      &#34;time_b&#34;: &#34;2025-07-26 10:09:47&#34;,
+      &#34;gap_seconds&#34;: 2.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b&#34;,
+      &#34;token_id&#34;: &#34;102407489637057062944052243341719288212549452119817378125967154867557246782331&#34;,
+      &#34;wallet_a&#34;: &#34;w-bb623fb6&#34;,
+      &#34;trade_a&#34;: &#34;t-7d4ff43c&#34;,
+      &#34;time_a&#34;: &#34;2025-07-26 10:08:51&#34;,
+      &#34;wallet_b&#34;: &#34;w-f67c4354&#34;,
+      &#34;trade_b&#34;: &#34;t-58f0d8e5&#34;,
+      &#34;time_b&#34;: &#34;2025-07-26 10:08:51&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81&#34;,
+      &#34;token_id&#34;: &#34;90564406204722280328683589326021801050350753035849625088855490803350489848312&#34;,
+      &#34;wallet_a&#34;: &#34;w-bb623fb6&#34;,
+      &#34;trade_a&#34;: &#34;t-a6df35fc&#34;,
+      &#34;time_a&#34;: &#34;2025-09-28 08:26:19&#34;,
+      &#34;wallet_b&#34;: &#34;w-5296b5aa&#34;,
+      &#34;trade_b&#34;: &#34;t-fbb906c3&#34;,
+      &#34;time_b&#34;: &#34;2025-09-28 08:26:15&#34;,
+      &#34;gap_seconds&#34;: 4.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640&#34;,
+      &#34;token_id&#34;: &#34;41194506959481318025810272418358345307019105588364085202061062729917691035830&#34;,
+      &#34;wallet_a&#34;: &#34;w-bb623fb6&#34;,
+      &#34;trade_a&#34;: &#34;t-e0bd0e9d&#34;,
+      &#34;time_a&#34;: &#34;2025-07-26 10:09:45&#34;,
+      &#34;wallet_b&#34;: &#34;w-5296b5aa&#34;,
+      &#34;trade_b&#34;: &#34;t-a70b0b23&#34;,
+      &#34;time_b&#34;: &#34;2025-07-26 10:09:47&#34;,
+      &#34;gap_seconds&#34;: 2.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b&#34;,
+      &#34;token_id&#34;: &#34;102407489637057062944052243341719288212549452119817378125967154867557246782331&#34;,
+      &#34;wallet_a&#34;: &#34;w-bb623fb6&#34;,
+      &#34;trade_a&#34;: &#34;t-7d4ff43c&#34;,
+      &#34;time_a&#34;: &#34;2025-07-26 10:08:51&#34;,
+      &#34;wallet_b&#34;: &#34;w-5296b5aa&#34;,
+      &#34;trade_b&#34;: &#34;t-fb6f5290&#34;,
+      &#34;time_b&#34;: &#34;2025-07-26 10:08:51&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81&#34;,
+      &#34;token_id&#34;: &#34;90564406204722280328683589326021801050350753035849625088855490803350489848312&#34;,
+      &#34;wallet_a&#34;: &#34;w-5e8c919a&#34;,
+      &#34;trade_a&#34;: &#34;t-416458d4&#34;,
+      &#34;time_a&#34;: &#34;2025-09-28 08:26:15&#34;,
+      &#34;wallet_b&#34;: &#34;w-f67c4354&#34;,
+      &#34;trade_b&#34;: &#34;t-51271cfb&#34;,
+      &#34;time_b&#34;: &#34;2025-09-28 08:26:31&#34;,
+      &#34;gap_seconds&#34;: 16.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640&#34;,
+      &#34;token_id&#34;: &#34;41194506959481318025810272418358345307019105588364085202061062729917691035830&#34;,
+      &#34;wallet_a&#34;: &#34;w-5e8c919a&#34;,
+      &#34;trade_a&#34;: &#34;t-c6db5d00&#34;,
+      &#34;time_a&#34;: &#34;2025-07-26 10:09:45&#34;,
+      &#34;wallet_b&#34;: &#34;w-f67c4354&#34;,
+      &#34;trade_b&#34;: &#34;t-9f3ad301&#34;,
+      &#34;time_b&#34;: &#34;2025-07-26 10:09:47&#34;,
+      &#34;gap_seconds&#34;: 2.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b&#34;,
+      &#34;token_id&#34;: &#34;102407489637057062944052243341719288212549452119817378125967154867557246782331&#34;,
+      &#34;wallet_a&#34;: &#34;w-5e8c919a&#34;,
+      &#34;trade_a&#34;: &#34;t-6668ebce&#34;,
+      &#34;time_a&#34;: &#34;2025-07-26 10:08:51&#34;,
+      &#34;wallet_b&#34;: &#34;w-f67c4354&#34;,
+      &#34;trade_b&#34;: &#34;t-58f0d8e5&#34;,
+      &#34;time_b&#34;: &#34;2025-07-26 10:08:51&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81&#34;,
+      &#34;token_id&#34;: &#34;90564406204722280328683589326021801050350753035849625088855490803350489848312&#34;,
+      &#34;wallet_a&#34;: &#34;w-5e8c919a&#34;,
+      &#34;trade_a&#34;: &#34;t-416458d4&#34;,
+      &#34;time_a&#34;: &#34;2025-09-28 08:26:15&#34;,
+      &#34;wallet_b&#34;: &#34;w-5296b5aa&#34;,
+      &#34;trade_b&#34;: &#34;t-fbb906c3&#34;,
+      &#34;time_b&#34;: &#34;2025-09-28 08:26:15&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640&#34;,
+      &#34;token_id&#34;: &#34;41194506959481318025810272418358345307019105588364085202061062729917691035830&#34;,
+      &#34;wallet_a&#34;: &#34;w-5e8c919a&#34;,
+      &#34;trade_a&#34;: &#34;t-c6db5d00&#34;,
+      &#34;time_a&#34;: &#34;2025-07-26 10:09:45&#34;,
+      &#34;wallet_b&#34;: &#34;w-5296b5aa&#34;,
+      &#34;trade_b&#34;: &#34;t-a70b0b23&#34;,
+      &#34;time_b&#34;: &#34;2025-07-26 10:09:47&#34;,
+      &#34;gap_seconds&#34;: 2.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b&#34;,
+      &#34;token_id&#34;: &#34;102407489637057062944052243341719288212549452119817378125967154867557246782331&#34;,
+      &#34;wallet_a&#34;: &#34;w-5e8c919a&#34;,
+      &#34;trade_a&#34;: &#34;t-6668ebce&#34;,
+      &#34;time_a&#34;: &#34;2025-07-26 10:08:51&#34;,
+      &#34;wallet_b&#34;: &#34;w-5296b5aa&#34;,
+      &#34;trade_b&#34;: &#34;t-fb6f5290&#34;,
+      &#34;time_b&#34;: &#34;2025-07-26 10:08:51&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x01ef26bf9a5179ae2528a41ade585df98b12ceda486a6d7ef0a86697d3082a81&#34;,
+      &#34;token_id&#34;: &#34;90564406204722280328683589326021801050350753035849625088855490803350489848312&#34;,
+      &#34;wallet_a&#34;: &#34;w-f67c4354&#34;,
+      &#34;trade_a&#34;: &#34;t-51271cfb&#34;,
+      &#34;time_a&#34;: &#34;2025-09-28 08:26:31&#34;,
+      &#34;wallet_b&#34;: &#34;w-5296b5aa&#34;,
+      &#34;trade_b&#34;: &#34;t-fbb906c3&#34;,
+      &#34;time_b&#34;: &#34;2025-09-28 08:26:15&#34;,
+      &#34;gap_seconds&#34;: 16.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0x27990b8ed05eff43657459120d6242b8119fe89e2c62797115588cb96ec66640&#34;,
+      &#34;token_id&#34;: &#34;41194506959481318025810272418358345307019105588364085202061062729917691035830&#34;,
+      &#34;wallet_a&#34;: &#34;w-f67c4354&#34;,
+      &#34;trade_a&#34;: &#34;t-9f3ad301&#34;,
+      &#34;time_a&#34;: &#34;2025-07-26 10:09:47&#34;,
+      &#34;wallet_b&#34;: &#34;w-5296b5aa&#34;,
+      &#34;trade_b&#34;: &#34;t-a70b0b23&#34;,
+      &#34;time_b&#34;: &#34;2025-07-26 10:09:47&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    },
+    {
+      &#34;condition_id&#34;: &#34;0xdd0c4a2c0dc2323a03096b0da84372ea8502b0f3bbfade6a5eba32ed76308b8b&#34;,
+      &#34;token_id&#34;: &#34;102407489637057062944052243341719288212549452119817378125967154867557246782331&#34;,
+      &#34;wallet_a&#34;: &#34;w-f67c4354&#34;,
+      &#34;trade_a&#34;: &#34;t-58f0d8e5&#34;,
+      &#34;time_a&#34;: &#34;2025-07-26 10:08:51&#34;,
+      &#34;wallet_b&#34;: &#34;w-5296b5aa&#34;,
+      &#34;trade_b&#34;: &#34;t-fb6f5290&#34;,
+      &#34;time_b&#34;: &#34;2025-07-26 10:08:51&#34;,
+      &#34;gap_seconds&#34;: 0.0
+    }
+  ],
+  &#34;score_factors&#34;: {
+    &#34;repetition&#34;: 0.2519,
+    &#34;overlap&#34;: 1.0,
+    &#34;tightness&#34;: 0.9833,
+    &#34;size&#34;: 0.5922
+  },
+  &#34;score_weights&#34;: {
+    &#34;repetition&#34;: 1.0,
+    &#34;overlap&#34;: 1.0,
+    &#34;tightness&#34;: 1.0,
+    &#34;size&#34;: 1.0
+  },
+  &#34;run_id&#34;: &#34;8f232b68ec2642ab&#34;,
+  &#34;config_hash&#34;: &#34;e6e46dae436f5b1a&#34;,
+  &#34;anomaly_score&#34;: 0.7068,
+  &#34;market_risk&#34;: {
+    &#34;score&#34;: 0.4,
+    &#34;source&#34;: &#34;category&#34;,
+    &#34;category&#34;: &#34;elections_and_primaries&#34;,
+    &#34;pattern&#34;: &#34;\\b(election|elections|primary|nominee|mayoral|electoral|turnout|vote share|runoff|referendum)\\b&#34;,
+    &#34;field&#34;: &#34;question&#34;,
+    &#34;matched_text&#34;: &#34;election&#34;,
+    &#34;version&#34;: &#34;1.0&#34;
+  }
+}</pre>
+  <p class="muted">Re-derive this alert from the stored trades with the config stored for run 8f232b68ec2642ab (table <code>rule_runs</code>, config hash e6e46dae436f5b1a).</p></details>
+
+</main>
+</body>
+</html>
