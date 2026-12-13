@@ -7,6 +7,13 @@
 <meta name="description" content="{{ story.subhead or 'Flagged Polymarket activity, explained.' }}">
 <meta property="og:title" content="{{ story.headline or 'Polymarket Anomaly Detector' }}">
 <meta property="og:description" content="{{ story.subhead or '' }}">
+<script>
+  (function () {
+    const q = new URLSearchParams(location.search).get("simple");
+    if (q !== null) localStorage.setItem("pmad-simple", q === "0" ? "0" : "1");
+    if (localStorage.getItem("pmad-simple") === "1") document.documentElement.dataset.mode = "simple";
+  })();
+</script>
 <style>
   :root { --bg:#0f1012; --card:#191a1d; --line:#2a2c31; --fg:#efefef; --muted:#9c9c9c;
           --accent:#338ced; --dot:#e76624; --good:#0aac23; --warn:#f1d7b6; }
@@ -18,6 +25,7 @@
   nav { display:flex; flex-wrap:wrap; gap:6px 20px; align-items:center; padding:18px 0; font-size:14px; }
   nav a { white-space:nowrap; }
   nav .brand { font-weight:700; text-decoration:none; margin-right:auto; }
+  nav .toggle { order:9; }
   nav a:not(.brand) { color:var(--muted); text-decoration:none; } nav a:hover { color:var(--fg); }
   .hero { padding:56px 0 32px; }
   .hero h1 { font-size:clamp(40px, 8vw, 84px); line-height:1.02; letter-spacing:-.03em; margin:0 0 20px; max-width:14ch; }
@@ -72,6 +80,29 @@
     section { margin-bottom:48px; }
     .arrows { display:none; } .legend { font-size:12px; gap:4px 12px; }
   }
+  .toggle { display:inline-flex; align-items:center; gap:8px; background:none; border:1px solid var(--line); color:var(--fg);
+            border-radius:999px; padding:6px 12px 6px 8px; font:inherit; font-size:14px; cursor:pointer; }
+  .toggle .knob { width:30px; height:18px; border-radius:999px; background:var(--line); position:relative; transition:background .2s; }
+  .toggle .knob::after { content:""; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:var(--fg); transition:left .2s; }
+  .plain, .simple-note { display:none; }
+  /* Simple view: headline and cards only, stacked; one plain sentence per card. */
+  [data-mode="simple"] .toggle .knob { background:var(--accent); }
+  [data-mode="simple"] .toggle .knob::after { left:14px; }
+  [data-mode="simple"] .hero p, [data-mode="simple"] .hero .btn, [data-mode="simple"] .stats,
+  [data-mode="simple"] #findings, [data-mode="simple"] .lede, [data-mode="simple"] .railhead,
+  [data-mode="simple"] .chip, [data-mode="simple"] .facts, [data-mode="simple"] .more span:first-child,
+  [data-mode="simple"] #cards > .note, [data-mode="simple"] footer p:first-of-type,
+  [data-mode="simple"] nav a:not(.brand) { display:none; }
+  [data-mode="simple"] .plain, [data-mode="simple"] .simple-note { display:block; }
+  [data-mode="simple"] .hero { padding:24px 0 8px; }
+  [data-mode="simple"] .hero h1 { font-size:clamp(36px, 7vw, 64px); margin:0 auto; }
+  [data-mode="simple"] .hero, [data-mode="simple"] #cards h2 { text-align:center; }
+  [data-mode="simple"] #cards h2 { margin-bottom:16px; }
+  [data-mode="simple"] .rail { flex-direction:column; overflow:visible; margin:0 auto; padding:0; max-width:520px; gap:16px; }
+  [data-mode="simple"] .card { flex:none; width:100%; }
+  [data-mode="simple"] .q { min-height:0; }
+  .plain { color:var(--muted); font-size:15px; margin:0; }
+  .simple-note { color:var(--muted); font-size:13px; text-align:center; max-width:520px; margin:16px auto 0; }
   footer { color:var(--muted); font-size:13px; padding:24px 0 48px; border-top:1px solid var(--line); }
 </style>
 </head>
@@ -79,6 +110,7 @@
 <div class="wrap">
 <nav>
   <a class="brand" href="{{ url_home() }}">Polymarket Anomaly Detector</a>
+  <button class="toggle" type="button" aria-pressed="false" title="Show only the essentials"><span class="knob"></span>Simple view</button>
   <a href="{{ url_alerts() }}">All {{ n_alerts }} alerts</a>
   {% for name, href in links.items() %}<a href="{{ href }}">{{ name }}</a>{% endfor %}
 </nav>
@@ -108,11 +140,14 @@
       {% if c.rule_id == "pre_resolution_concentration" %}
         <div class="big">{{ c.outcome }} at {{ c.cents }}¢ <small>→</small> {% if c.won %}<span class="won">won ✓</span>{% else %}lost{% endif %}</div>
         {{ c.spark | safe }}
+        <p class="plain">Bought {{ c.usdc | compact }} USDC of {{ c.outcome }} at {{ c.cents }}¢, {{ c.hours | hours }} before it was clear.
+          {% if c.won %}It paid out {{ c.payout | compact }}.{% endif %}</p>
         <div class="facts"><span><b>{{ c.usdc | compact }}</b>USDC in</span><span><b>{{ c.payout | compact }}</b>paid out</span>
           <span><b>{{ c.hours | hours }}</b>before it was clear</span></div>
       {% else %}
         <div class="big">{{ c.n_wallets }} wallets <small>moving together</small></div>
         {{ c.spark | safe }}
+        <p class="plain">{{ c.n_wallets }} wallets bought the same side within seconds of each other, in {{ c.shared_markets }} different markets.</p>
         <div class="facts"><span><b>{{ c.shared_markets }}</b>markets in sync</span><span><b>{% if (c.gap or 0) < 1 %}&lt;1s{% else %}{{ "%.0f"|format(c.gap) }}s{% endif %}</b>median gap</span>
           <span><b>{{ c.usdc | compact }}</b>USDC</span></div>
       {% endif %}
@@ -120,6 +155,7 @@
     </a>
   {% endfor %}
   </div>
+  <p class="simple-note">Flagged ≠ proof. It could be luck or someone reading the news fast. Tap a card for the details.</p>
   <p class="note">A flag is a pattern that needs human review, not proof of anything. Luck, reading public news fast and hedging
     elsewhere all look the same.{% if masked %} Wallets are shown as pseudonyms (w-…); the tool never tries to find out who is behind them.{% endif %}</p>
 </section>
@@ -141,6 +177,13 @@
 </footer>
 </div>
 <script>
+  const root = document.documentElement, toggle = document.querySelector(".toggle");
+  const sync = () => toggle.setAttribute("aria-pressed", root.dataset.mode === "simple");
+  toggle.addEventListener("click", () => {
+    if (root.dataset.mode === "simple") delete root.dataset.mode; else root.dataset.mode = "simple";
+    localStorage.setItem("pmad-simple", root.dataset.mode === "simple" ? "1" : "0"); sync();
+  });
+  sync();
   const rail = document.querySelector(".rail");
   document.querySelectorAll(".arrows button").forEach(b => b.addEventListener("click", () =>
     rail.scrollBy({ left: b.dataset.dir * (rail.querySelector(".card").offsetWidth + 14), behavior: "smooth" })));
