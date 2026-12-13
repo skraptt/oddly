@@ -62,6 +62,33 @@ about 0.046 alerts per market.
 | Position 10k+ USDC | 11.92 | — | 7 positions in 3 surprise markets; no control market had one, so the loss rate is unknown |
 | Entry price < 0.05 | 8.29 | 1.14–16.24 | 55 wins from only 7 markets |
 
+### Results with a larger control stratum (264 surprise + 1,500 control markets)
+
+The control stratum was enlarged fivefold (seed 2, drawn from the same
+non-surprise markets). 959 late long-shot positions, 287 won; weighted win
+rate 12.3% against 12.1% implied, **lift 1.02** (90%: 0.56–1.63). Across the
+three runs the overall estimate moved 0.27 → 0.80 → 1.02 as the losing side
+became measurable: late long shots are, on average, priced about right.
+
+| Feature | 300 controls | 1,500 controls | 90% interval | Verdict |
+|---|---:|---:|---|---|
+| Last buy < 1h before the deciding time | 0.24 | **0.27** | 0.06–0.59 | Holds in every run: last-hour long shots lose |
+| Position 10k+ USDC | 11.92 | **0.80** | 0.00–4.02 | Gone: the larger control stratum has such positions, and they lost |
+| Entry price < 0.05 | 8.29 | **6.96** | 0.83–12.61 | No longer clear of the overall lift; 55 wins from 7 markets |
+| Wallet won a late long shot elsewhere | 1.65 | **1.21** | 0.68–1.87 | Weaker; not significant |
+| Position 10–50% of the window's long-shot buying | 0.63 | **0.63** | 0.45–0.84 | Slightly below the rest |
+
+Rule 2 raises about 0.052 alerts per market (about 1,800 over the frame), and
+rule 4 about 0.021 (about 700). Positions in rule 4's flagged groups won as
+often as their prices implied (lift 1.01, mostly favourites): the rule finds
+wallets that act together, not wallets that know more.
+
+What this means: no single trade feature separates informed-looking late long
+shots from lucky ones at this sample size. The timing weight of 0 is
+supported; the repeat weight rests on a weaker signal than first measured and
+is a candidate for a lower weight. The market outcome-risk score and human
+review carry most of the weight in ranking alerts.
+
 ### Consequences for the score (rule versions 1.2 and 1.3)
 
 - **Timing gets no weight.** The old timing factor rewarded buys close to the
