@@ -190,9 +190,16 @@ The backtest fed straight back into the rules, and each change is versioned:
 - **Live mode.** The rules run on any time window. A scheduled ingest of new
   resolutions with a daily review queue is a small step from here.
 
-If you work on market integrity, surveillance or research at a prediction
-market and want to talk about any of this, I would be glad to. The best way
-to reach me is through the GitHub repository.
+Oddly is open source and looking for people to build it with:
+
+- **Prediction markets and analytics firms:** happy to run a pilot on your
+  own reviewed cases, or to adapt the rules to your data.
+- **Researchers and contributors:** issues, new rules and better controls are
+  welcome.
+- **Grants and funding:** support would go into a larger backtest, wallet
+  histories and a live review queue.
+
+The best way to reach me is through the GitHub repository.
 
 ---
 
