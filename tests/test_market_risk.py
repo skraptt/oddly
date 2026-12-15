@@ -100,3 +100,24 @@ def test_assess_markets_defaults_unknown_ids(con):
     market(con, M, winner=0, question="Lakers vs. Celtics")
     out = assess_markets(con, CFG, [M, "0xunknown"])
     assert out[M]["category"] == "sports" and out["0xunknown"]["source"] == "default"
+
+
+@pytest.mark.parametrize(
+    ("question", "category"),
+    [  # v1.1 additions
+        ("Will Jim Chalmers be the next Prime Minister of Australia after the 2025 election?", "election_outcomes"),
+        ("Will Donald J. Trump win the 2024 Republican presidential nomination?", "election_outcomes"),
+        ("Will Fernando Mendoza be the first pick of the 2026 NFL Draft?", "team_decisions"),
+        ("Will James Harden get traded to Cleveland Cavaliers?", "team_decisions"),
+        ("Will Jalen Williams win 2024-25 NBA Defensive Player of the Year?", "awards"),
+        ("Maduro out by January 31, 2026?", "appointments_and_departures"),
+        ("Will Strategy purchase Bitcoin Feb 25-Mar 3?", "corporate_and_product"),
+        ("Will Axiom be accused of insider trading?", "personal_actions"),
+        ("Trump convicted of another felony before election?", "government_decisions"),
+        ("Will Mirra Andreeva win Wimbledon 2025?", "sports"),
+        ("Will crude oil hit $100 in 2023?", "prices_and_published_data"),
+        ("Will South Korea be knocked out in the group stage?", "sports"),
+    ],
+)
+def test_v11_categories(question, category):
+    assert load_rules().market_risk.assess({"question": question})["category"] == category

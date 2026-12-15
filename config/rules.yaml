@@ -135,11 +135,24 @@ rules:
 # Gamma's category field is empty for most markets, so it is not used.
 # See docs/methodology.md for the reasoning and how to override a market.
 market_risk:
-  version: "1.0"
+  version: "1.1"
   default_score: 0.5
   categories:
+    - name: election_outcomes
+      score: 0.4
+      description: >-
+        Offices filled by an election ("next prime minister after the 2025
+        election"); same score as elections, tried first so that "next ..."
+        does not read as an appointment.
+      patterns:
+        - '\b(after|following) the (\d{4} )?.*\belections?\b'
+        - '\bpresidential nomination\b'
     - name: speaker_mentions
-      score: 0.9
+      # 0.9 in v1.0. Lowered in v1.1: late long shots in these markets won
+      # about half as often as priced (lift 0.53, 90%: 0.25-0.94, 55 markets;
+      # docs/methodology.md, Validation). The speaker decides, but tweet counts
+      # and "will X say Y" are followed live by many traders.
+      score: 0.6
       description: What one person says or posts; they decide the outcome.
       patterns:
         - '\bsays?\b.*\b(during|this week|at the|in (his|her|the) )'
@@ -150,27 +163,36 @@ market_risk:
       score: 0.85
       description: Whom a public figure meets, calls, endorses or sues; they decide.
       patterns:
-        - '\b(talk to|speak to|speaks? with|meet with|meets? with|endorse|concede|insult|public (statement|appearance)|statement|applaud|shake hands|kiss|drop out|respond to|sue)\b'
+        - '\b(talk to|speak to|speaks? with|speak at|meet with|meets? with|endorse|concede|insult|public (statement|appearance)|statement|applaud|shake hands|kiss|drop out|respond to|sue|settle with|accused of)\b'
     - name: awards
       score: 0.85
       description: Decided by a jury or committee before it is announced.
       patterns:
         - '\b(oscars|academy awards?|grammys?|emmys?|golden globes?|nobel|ballon d.or|person of the year|best (picture|actor|actress|director|album|song)|award|awards|eurovision|miss universe)\b'
+        # Season awards voted by a panel before they are announced.
+        - '\b(mvp|most valuable player|defensive player of the year|rookie of the year|coach of the year|sixth man|cy young|heisman|hart trophy|vezina|norris trophy|of the year)\b'
     - name: appointments_and_departures
       score: 0.9
       description: Hiring, firing, nominations and resignations decided by a few people.
       patterns:
         - '\b(nominat(e|es|ed|ion)|appoint|confirmed as|resign|step(s)? down|out as|leave the|fired|cabinet|chief of staff|press secretary|next (ceo|ambassador|chair|director|head|pope|prime minister|president of)|conclave)\b'
+        # "Maduro out by January 31?" (not "knocked out in the group stage").
+        - '\bout (by|before) (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|end of|20\d\d)'
+    - name: team_decisions
+      score: 0.85
+      description: Draft picks, trades and signings decided by a club's front office.
+      patterns:
+        - '\b(draft|drafted|traded to|trade to|get traded|sign with|signs with|re-sign)\b'
     - name: government_decisions
       score: 0.7
       description: Executive, court, central-bank and military decisions.
       patterns:
-        - '\b(pardon|executive order|signs?|veto|tariffs?|sanctions?|ceasefire|invade|capture|deport|indicted|sentenced|verdict|ruling|supreme court|fed|fomc|rate cut|rate hike|interest rates?|emergency|strikes?|seize|recapture|enter|target|airspace|military|missile|nuclear test|diplomatic|agrees?|deal|bill|enacted|arrested|rescind|ban)\b'
+        - '\b(pardon|executive order|signs?|veto|tariffs?|sanctions?|ceasefire|invade|capture|deport|indicted|sentenced|verdict|ruling|supreme court|fed|fomc|rate cut|rate hike|interest rates?|emergency|strikes?|seize|recapture|enter|target|airspace|military|missile|nuclear test|diplomatic|agrees?|deal|bill|enacted|arrested|rescind|ban|convicted|conviction|repeal(ed)?|shelter-in-place|lockdown|order lifted|exits?)\b'
     - name: corporate_and_product
       score: 0.85
       description: Company announcements, launches, listings and deals.
       patterns:
-        - '\b(announce|announces|announced|launch|launches|release|releases|released|unveil|listed on|list .* on|acquire|acquires|acquisition|merger|ipo|partnership|airdrop|delist|rebrand|ceo|earnings)\b'
+        - '\b(announce|announces|announced|launch|launches|release|releases|released|unveil|listed on|list .* on|acquire|acquires|acquisition|merger|ipo|partnership|airdrop|delist|rebrand|ceo|earnings|purchase|purchases)\b'
     - name: elections_and_primaries
       score: 0.4
       description: Decided by many voters; counts can leak, but rarely to a few.
@@ -181,7 +203,7 @@ market_risk:
       score: 0.15
       description: Results of games and contests played in public.
       patterns:
-        - '\b(vs\.?|nba|nfl|mlb|nhl|ufc|f1|formula 1|grand prix|premier league|champions league|uefa|fifa|atp|wta|pga|sprint race|by decision|knockout|world series|super bowl|olympics?|medal|touchdowns?|goals?|world cup|epl|eliminated|qualify|grand final|iem|esports|speedrun|fortnite|competition|poker|casino)\b'
+        - '\b(vs\.?|nba|nfl|mlb|nhl|ufc|f1|formula 1|grand prix|premier league|champions league|uefa|fifa|atp|wta|pga|wimbledon|us open|group stage|knocked out|french open|roland garros|australian open|ncaa|sprint race|by decision|knockout|world series|super bowl|olympics?|medal|touchdowns?|goals?|world cup|epl|eliminated|qualify|grand final|iem|esports|speedrun|fortnite|competition|poker|casino)\b'
         - '\bwin the .*\b(game|match|race|series|cup|championship|title|open|bowl|tournament)\b'
     - name: weather
       score: 0.1
@@ -197,7 +219,7 @@ market_risk:
       score: 0.15
       description: Market prices, scheduled statistics, polls and charts.
       patterns:
-        - '\b(cpi|inflation|gdp|unemployment|jobs report|nonfarm|payrolls|close (above|over|below|at)|settle|price of|net worth|market cap|s&p|nasdaq|dow|bitcoin|ethereum|btc|eth|approval rating|poll|box office|opening weekend|netflix|billboard|spotify|chart|rotten tomatoes|price)\b'
+        - '\b(cpi|inflation|gdp|unemployment|jobs report|nonfarm|payrolls|close (above|over|below|at)|settle|price of|net worth|market cap|s&p|nasdaq|dow|bitcoin|ethereum|btc|eth|approval rating|poll|box office|opening weekend|netflix|billboard|spotify|chart|rotten tomatoes|price|crude|oil|wti|brent|gold|gross|grossing|cases|encounters|jobs|lead by)\b'
   # Per-market overrides, by condition id or slug:
   #   0xabc...: {score: 0.2, reason: "outcome set by a public draw"}
   overrides: {}

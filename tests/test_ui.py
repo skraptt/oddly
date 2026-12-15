@@ -48,7 +48,7 @@ def test_alert_detail_explains_itself(client):
     alert_id = row.split('href="/alerts/')[1].split('"')[0]
     r = client.get(f"/alerts/{alert_id}")
     assert r.status_code == 200
-    for text in ("Why this score", "Market outcome risk: 0.90", "Thresholds", "<svg", "deciding time", "Trades (1)"):
+    for text in ("Why this score", "Market outcome risk: 0.60", "Thresholds", "<svg", "deciding time", "Trades (1)"):
         assert text in r.text
     assert "insider" not in r.text.lower()
 
