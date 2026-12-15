@@ -189,8 +189,9 @@ controls, weighted to the 33,976 markets in the frame), detailed in
 - **The market risk score points the right way, but on thin evidence.** Late
   long shots win more than priced in high-scored markets (lift 1.43) and far
   less in low-scored ones (0.26). The high tier's lift rests on one market,
-  and the top-scored category (speaker mentions) has lift 0.53. In a
-  hand-read sample of 80 markets, about one in six got a clearly wrong tier.
+  and the top-scored category (speaker mentions, lowered to 0.60 in v1.1) had
+  lift 0.53. On a fresh hand-read sample of 80 markets the keyword
+  classifier put 63 in the right category (59 before v1.1).
 
 **Known cases.** On five publicly reported cases (market level, no wallets
 named), the rules alerted on the reported outcome in four; both misses were
@@ -208,7 +209,7 @@ does not detect wrongdoing, and its alerts should be read that way.
   traded. Very active wallets take many requests; a history cut short with
   `--max-wallet-pages` stays marked incomplete and the wallet is not tested.
 - The market outcome-risk score is a keyword heuristic and will misfire on
-  some questions (about one in six in a hand-read sample); every alert shows
+  some questions (17 of 80 in a fresh hand-read sample); every alert shows
   what matched, and markets can be overridden in the config. Its validation
   is in [`docs/methodology.md`](docs/methodology.md#validation).
 - The Data API serves about three years of trades; older activity needs the

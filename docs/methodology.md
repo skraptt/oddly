@@ -213,12 +213,14 @@ Gamma's category field is empty for most markets, so it is not used.
 
 | Category | Score | Examples |
 |---|---:|---|
-| speaker_mentions | 0.90 | "Will Trump say …", tweet counts |
+| election_outcomes | 0.40 | "next prime minister after the 2025 election", presidential nominations |
+| speaker_mentions | 0.60 | "Will Trump say …", tweet counts (0.90 in v1.0) |
 | awards | 0.85 | Oscars, Grammys, Eurovision |
 | appointments_and_departures | 0.90 | nominations, resignations, next pope |
 | personal_actions | 0.85 | meets with, endorses, sues |
 | government_decisions | 0.70 | pardons, executive orders, strikes, court rulings, Fed |
-| corporate_and_product | 0.85 | launches, listings, earnings beats |
+| team_decisions | 0.85 | draft picks, trades, signings |
+| corporate_and_product | 0.85 | launches, listings, earnings beats, purchases |
 | elections_and_primaries | 0.40 | elections, primaries, turnout |
 | sports | 0.15 | games, races, tournaments, esports |
 | weather | 0.10 | temperature, storms, earthquakes, wildfires |
@@ -231,6 +233,8 @@ the field and the text that matched, and any market can be overridden by
 condition id or slug with a stated reason.
 
 ### Validation
+
+Measured on version 1.0 of the score (the changes in 1.1 follow below).
 
 The score makes a testable claim: where a few people know the outcome early,
 late long shots on the eventual winner should win more often than their
@@ -271,6 +275,39 @@ Verdict: the score's direction is supported, its size is not measured, and
 the evidence for the high tier is one market deep. Until a larger sample
 says more, treat it as a ranking aid that mainly pushes public-event markets
 down, and read the category behind every alert's score.
+
+#### Version 1.1
+
+Changes, all in `config/rules.yaml`:
+
+- `speaker_mentions` 0.90 → 0.60, for the lift of 0.53 above.
+- Two new categories, tried before the ones they would be confused with:
+  `election_outcomes` (0.40; offices filled "after the … election",
+  presidential nominations) and `team_decisions` (0.85; drafts, trades,
+  signings).
+- New patterns for misses found in hand-read samples: season awards voted by
+  a panel (MVP, Defensive Player of the Year, Cy Young …) as awards; "out by
+  <date>" as a departure; "speak at", "settle with", "accused of" as personal
+  actions; convictions, repeals and lockdown orders as government decisions;
+  "purchase" as corporate; tennis majors, "group stage" and "knocked out" as
+  sports; oil, gold, box-office gross, case counts and border encounters as
+  published data.
+
+How it was checked: patterns were written from two hand-read samples of 80
+control markets each. A third sample of 80, drawn afterwards (seed 11,
+excluding the first two) and labelled before either version was run on it,
+is the fair test: **59 of 80 correct under v1.0, 63 of 80 under v1.1**;
+markets left at the default fell from 19 to 15. Most remaining misses are
+still defaults (the Kentucky Derby, valuations, "best AI model", visits and
+attendances, an ETF approval).
+
+What not to read into it: under v1.1 the high tier's lift in the backtest
+rises to 1.90 (90%: 0.72–3.46) and high against low to p = 0.009, but that
+is circular, since speaker mentions left the high tier because of this very
+data. The high tier still rests on one market (lift 1.10 without it). The
+known cases' percentiles also rose (see [known-cases.md](known-cases.md)),
+partly because two of them were among the misses reviewed. A fair test of
+v1.1 needs markets the patterns were not written from.
 
 ## Rule 4: coordinated wallets
 

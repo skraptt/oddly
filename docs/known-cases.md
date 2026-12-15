@@ -6,8 +6,10 @@ labels, but it cannot say whether the rules catch what a reviewer would want
 caught. This page checks that on a short list of publicly reported cases.
 
 **Short version:** the rules raised an alert on the reported outcome in 4 of
-5 cases. The best rule-2 alert in those markets ranked between the 74th and
-98th percentile of rule-2 alerts in the backtest sample. Both misses are
+5 cases. The best rule-2 alert in those markets ranked between the 92nd and
+100th percentile of rule-2 alerts in the backtest sample (74th to 98th before
+the risk score's v1.1 patterns, which were partly written with two of these
+cases in view; see below). Both misses are
 explained by rule 2's 0.20 price ceiling. In the flagged markets the rules
 also flagged many other wallets, so an alert points a reviewer at a market,
 not at a culprit.
@@ -35,7 +37,7 @@ October 2026 election was left out: the reports do not identify one market.
 
 ## Results
 
-Rules config `311b345971c4ceb8`. Each case market's trades were loaded from
+Rules config `7c2bdbbe884a666c` (market risk v1.1). Each case market's trades were loaded from
 the Data API (`oddly ingest-market`), the rules were run, and
 `oddly eval-cases` ranked each case alert against the alerts of the **same
 rule** in the backtest's surprise and control samples (285 + 40 alerts,
@@ -44,12 +46,20 @@ of which 287 from rule 2).
 | Case | Market (outcome Yes) | Rule | Alerts on outcome | Best score | Percentile vs same rule |
 |---|---|---|---:|---:|---:|
 | Nobel | Machado | fresh wallet (rule 1) | 9 | 0.85 | – |
-| Nobel | Machado | pre-resolution (rule 2) | 1 | 0.36 | 94 |
-| Maduro | out by January 31 | rule 2 | 14 | 0.33 | 89 |
+| Nobel | Machado | pre-resolution (rule 2) | 1 | 0.36 | 92 |
+| Maduro | out by January 31 | rule 2 | 14 | 0.59 | 100 |
 | US strikes on Iran | by Saturday | rule 2 | 35 | 0.43 | 98 |
 | US strikes on Iran | before July | none | 0 | – | – |
 | Google Year in Search | d4vd | none | 0 | – | – |
-| Investigation | Axiom | rule 2 | 44 | 0.25 | 74 |
+| Investigation | Axiom | rule 2 | 44 | 0.42 | 97 |
+
+**Not an independent result.** Under market risk v1.0 the Maduro and Axiom
+markets fell to the default score (0.50) and ranked at the 89th and 74th
+percentile (best scores 0.33 and 0.25). Version 1.1 added the patterns "out
+by <date>" (departures, 0.90) and "accused of" (personal actions, 0.85),
+found while reviewing misclassified markets, these two among them. The
+patterns are general, but they were not written blind to these cases, so the
+rise is expected and does not show that the score works.
 
 Rule 1 has no reference: the backtest sample was loaded without wallet
 histories, so rule 1 could not fire there. Its nine alerts in the Nobel market
@@ -60,8 +70,9 @@ histories were loaded for the Nobel market only.
 ## What it shows
 
 - **The rules point at the right markets.** Four of five reported cases get
-  an alert on the reported outcome, and in three of them the best rule-2
-  alert is in the top 11% of rule-2 alerts in the backtest sample.
+  an alert on the reported outcome, and in all four the best rule-2 alert is
+  in the top 8% of rule-2 alerts in the backtest sample (in three of four
+  before v1.1 of the risk score).
 - **They do not single out a wallet.** In the flagged markets rule 2 raised
   14, 35 and 44 alerts. Many wallets bought the long shot late and won, as
   they do in any surprise market. A reviewer would get the market and a list

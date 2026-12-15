@@ -59,8 +59,10 @@ constraints from the start:
 | 4. Coordinated wallets | Wallets that buy the same outcome within 60s of each other across several markets | The shared markets must be most of what *both* wallets trade, so high-frequency wallets do not match everyone |
 
 Each alert's **final score = rule score × market outcome-risk score**. The
-risk score is a documented keyword heuristic: "Will X say …" or an award
-scores 0.85–0.90, an election 0.40, a sports game 0.15, the weather 0.10.
+risk score is a documented keyword heuristic: an appointment or an award
+scores 0.85–0.90, "Will X say …" 0.60, an election 0.40, a sports game 0.15,
+the weather 0.10. Its direction holds up in the backtest, its size does not
+yet ([validation](methodology.md#validation)).
 Every alert names the category, the field and the text that matched, and any
 market can be overridden in config with a stated reason.
 
