@@ -11,13 +11,14 @@ positions does not, the rule is picking out activity that requires review.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 import duckdb
 
 from oddly.backtest.runner import RunResult
+from oddly.backtest.stats import by_market
 from oddly.rules import LoadedRules
 from oddly.rules.base import window_sql
 
@@ -37,6 +38,8 @@ class Calibration:
     wins: int
     expected_wins: float
     usdc: float
+    # {condition_id: (wins, expected wins)}, for the market-level bootstrap.
+    by_market: dict[str, tuple[float, float]] = field(default_factory=dict)
 
     @property
     def win_rate(self) -> float | None:
@@ -59,13 +62,17 @@ class Calibration:
 
 
 def _calibration(con: duckdb.DuckDBPyConnection, sql: str, params: list[Any]) -> Calibration:
-    """`sql` yields one row per position: (won BOOLEAN, avg_price DOUBLE, usdc DOUBLE)."""
-    n, wins, expected, usdc = con.execute(
-        f"SELECT count(*), count(*) FILTER (WHERE won), coalesce(sum(avg_price), 0), "
-        f"coalesce(sum(usdc), 0) FROM ({sql})",
+    """`sql` yields one row per position: (condition_id, won BOOLEAN, avg_price DOUBLE, usdc DOUBLE)."""
+    rows = con.execute(
+        f"SELECT condition_id, count(*), count(*) FILTER (WHERE won), sum(avg_price), sum(usdc) "
+        f"FROM ({sql}) GROUP BY condition_id",
         params,
-    ).fetchone()
-    return Calibration(n, wins, expected, usdc)
+    ).fetchall()
+    return Calibration(
+        sum(r[1] for r in rows), sum(r[2] for r in rows),
+        sum(r[3] for r in rows), sum(r[4] for r in rows),
+        {r[0]: (float(r[2]), float(r[3])) for r in rows},
+    )  # fmt: skip
 
 
 _POSITIONS = """
@@ -80,7 +87,11 @@ _POSITIONS = """
 """
 
 
-def calibration_for_rule(con, loaded: LoadedRules, rule_id: str, result: RunResult) -> dict[str, Any]:
+def calibration_for_rule(
+    con, loaded: LoadedRules, rule_id: str, result: RunResult, with_markets: bool = False
+) -> dict[str, Any]:
+    """Flagged vs baseline calibration. `with_markets` adds the per-market wins and expected
+    wins ("by_market") that the stratified report bootstraps."""
     rule = next((r for r in loaded.rules if r.rule_id == rule_id), None)
     if rule is None:
         return {}
@@ -127,7 +138,7 @@ def calibration_for_rule(con, loaded: LoadedRules, rule_id: str, result: RunResu
         def calib(rows: list[dict]) -> Calibration:
             return Calibration(
                 len(rows), sum(1 for p in rows if p["won"]),
-                sum(p["avg_price"] for p in rows), sum(p["usdc"] for p in rows),
+                sum(p["avg_price"] for p in rows), sum(p["usdc"] for p in rows), by_market(rows),
             )  # fmt: skip
 
         baseline = calib(ps)
@@ -156,12 +167,19 @@ def calibration_for_rule(con, loaded: LoadedRules, rule_id: str, result: RunResu
             n, n,
             sum(a.evidence["measured"]["avg_entry_price"] for a in alerts),
             sum(a.evidence["measured"]["position_usdc"] for a in alerts),
+            by_market(
+                {"condition_id": a.market_id, "won": True, "avg_price": a.evidence["measured"]["avg_entry_price"]}
+                for a in alerts
+            ),
         )  # fmt: skip
         baseline_label = (
             f"all buys < {c.max_entry_price} within {c.window_hours:g}h before the same deciding "
             f"time ({c.deciding_time_method}), >= {c.min_position_usdc:,.0f} USDC, either outcome"
         )
-    return {"flagged": flagged.as_dict(), "baseline": baseline.as_dict(), "baseline_label": baseline_label}
+    out = {"flagged": flagged.as_dict(), "baseline": baseline.as_dict(), "baseline_label": baseline_label}
+    if with_markets:
+        out["by_market"] = {"flagged": flagged.by_market, "baseline": baseline.by_market}
+    return out
 
 
 def _flagged_usdc(a) -> float:

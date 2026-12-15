@@ -99,3 +99,23 @@ def test_bootstrap_is_reproducible(strata, loaded):
     a = build_strata_report(strata, loaded, reps=100, seed=3)["late_longshots"]["overall"]["lift_90"]
     b = build_strata_report(strata, loaded, reps=100, seed=3)["late_longshots"]["overall"]["lift_90"]
     assert a == b
+
+
+def test_report_tests_buckets_and_rules(strata, loaded):
+    r = build_strata_report(strata, loaded, reps=200, seed=1)
+    ll = r["late_longshots"]
+    # Every bucket that has a rest gets a vs-rest test; a bucket holding everything does not.
+    for f in ll["features"].values():
+        for b in f["buckets"]:
+            if b["positions"] == ll["overall"]["positions"]:
+                assert b["vs_rest"] is None
+            else:
+                assert set(b["vs_rest"]) >= {"ratio", "ratio_90", "p", "p_holm"}
+    assert ll["holding_after_correction"] <= ll["comparisons"]
+
+    cal = r["calibration"]["pre_resolution_concentration"]
+    assert cal["flagged_vs_baseline"] is None and "by construction" in cal["test_note"]
+    assert r["bootstrap"]["unit"].startswith("market")
+
+    md = render_strata_markdown(r)
+    assert "p (Holm)" in md and "Detectable" in md and "by construction" in md

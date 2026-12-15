@@ -22,15 +22,17 @@ make a position more likely to win than its price implies, that is what a
 rule could use. Lift (wins / price-implied wins) is shown per bucket with a
 bootstrap interval that resamples markets within each stratum.
 
-A bucket with lift above the overall lift is a lead, not a finding: buys in
-the last hour before the deciding time, for example, include fast reactions to
-public news by construction.
+Each bucket is also tested against the rest of the positions (the ratio of the
+two lifts, paired bootstrap), and the p-values are Holm-corrected for the number
+of buckets compared (see `oddly.backtest.stats`). A bucket that holds after
+correction is still a lead, not a finding: buys in the last hour before the
+deciding time, for example, include fast reactions to public news by
+construction.
 """
 
 from __future__ import annotations
 
 import json
-import random
 from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -43,6 +45,8 @@ import duckdb
 
 from oddly.backtest.report import DISCLAIMER, calibration_for_rule
 from oddly.backtest.runner import run_rules
+from oddly.backtest.stats import MarketBootstrap, holm, lift_interval, min_detectable_lift, ratio_test, subtract
+from oddly.backtest.stats import by_market as per_market
 from oddly.rules import LoadedRules, RunWindow
 
 R2 = "pre_resolution_concentration"
@@ -62,6 +66,7 @@ class Stratum:
     con: duckdb.DuckDBPyConnection
     share: float
     markets: int = 0
+    market_ids: list[str] = field(default_factory=list)
     calibration: dict[str, Any] = field(default_factory=dict)
     positions: list[dict[str, Any]] = field(default_factory=list)
     run_id: str | None = None
@@ -118,8 +123,11 @@ def late_longshot_positions(con: duckdb.DuckDBPyConnection, loaded: LoadedRules)
     return [dict(zip(cols, r, strict=True)) for r in rows]
 
 
-def resolved_markets(con: duckdb.DuckDBPyConnection) -> int:
-    return con.execute("SELECT count(*) FROM markets WHERE winning_outcome_index IS NOT NULL").fetchone()[0]
+def resolved_markets(con: duckdb.DuckDBPyConnection) -> list[str]:
+    rows = con.execute(
+        "SELECT condition_id FROM markets WHERE winning_outcome_index IS NOT NULL ORDER BY condition_id"
+    ).fetchall()
+    return [r[0] for r in rows]
 
 
 # ----------------------------------------------------------------------------- buckets
@@ -207,43 +215,35 @@ def _weighted(rows: list[tuple[float, dict[str, Any]]]) -> dict[str, Any]:
     }
 
 
-def _lift_interval(
-    strata: list[Stratum], keep: Callable[[dict[str, Any]], bool], reps: int, seed: int
-) -> tuple[float, float] | None:
-    """90% bootstrap interval of the weighted lift, resampling markets within each stratum."""
-    rng = random.Random(seed)
-    groups = []
-    for s in strata:
-        by_market: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        for p in s.positions:
-            if keep(p):
-                by_market[p["condition_id"]].append(p)
-        # Markets with no position still count: they are drawn as empty.
-        markets = list(by_market.values()) + [[]] * max(0, s.markets - len(by_market))
-        groups.append((s.weight, markets))
-    lifts = []
-    for _ in range(reps):
-        wins = exp = 0.0
-        for weight, markets in groups:
-            for _ in range(len(markets)):
-                for p in rng.choice(markets):
-                    wins += weight * p["won"]
-                    exp += weight * p["avg_price"]
-        if exp:
-            lifts.append(wins / exp)
-    if len(lifts) < reps * 0.9:
-        return None
-    lifts.sort()
-    return lifts[int(0.05 * len(lifts))], lifts[int(0.95 * len(lifts)) - 1]
+def bootstrap_for(strata: list[Stratum], reps: int, seed: int) -> MarketBootstrap:
+    return MarketBootstrap([(s.market_ids, s.weight) for s in strata], reps, seed)
 
 
-def compare_late_longshots(strata: list[Stratum], reps: int = 1000, seed: int = 0) -> dict[str, Any]:
+def _group_totals(boot: MarketBootstrap, strata: list[Stratum], keep: Callable[[dict[str, Any]], bool]):
+    return boot.totals([per_market(p for p in s.positions if keep(p)) for s in strata])
+
+
+def _test_dict(test: dict[str, Any] | None, point: float | None) -> dict[str, Any]:
+    return {
+        "ratio": point,
+        "ratio_90": test["interval"] if test else None,
+        "p": test["p"] if test else None,
+    }
+
+
+def compare_late_longshots(
+    strata: list[Stratum], reps: int = 1000, seed: int = 0, boot: MarketBootstrap | None = None
+) -> dict[str, Any]:
     tag_repeats(strata)
+    boot = boot or bootstrap_for(strata, reps, seed)
     weighted = [(s.weight, p) for s in strata for p in s.positions]
+    overall = _group_totals(boot, strata, lambda p: True)
     out: dict[str, Any] = {
-        "overall": _weighted(weighted) | {"lift_90": _lift_interval(strata, lambda p: True, reps, seed)},
+        "overall": _weighted(weighted)
+        | {"lift_90": lift_interval(overall), "min_detectable_lift": min_detectable_lift(overall)},
         "features": {},
     }
+    tested: list[dict[str, Any]] = []
     for key, (label, fn, order) in FEATURES.items():
         buckets = []
         for value in order:
@@ -251,22 +251,42 @@ def compare_late_longshots(strata: list[Stratum], reps: int = 1000, seed: int = 
             if not rows:
                 continue
             stats = _weighted(rows)
-            stats["lift_90"] = _lift_interval(strata, lambda p, fn=fn, v=value: fn(p) == v, reps, seed)
+            inside = _group_totals(boot, strata, lambda p, fn=fn, v=value: fn(p) == v)
+            stats["lift_90"] = lift_interval(inside)
+            rest_rows = [(w, p) for w, p in weighted if fn(p) != value]
+            if rest_rows:  # a bucket that holds everything has nothing to be compared with
+                rest_lift = _weighted(rest_rows)["lift"]
+                point = stats["lift"] / rest_lift if stats["lift"] is not None and rest_lift else None
+                stats["vs_rest"] = _test_dict(ratio_test(inside, subtract(overall, inside)), point)
+                tested.append(stats["vs_rest"])
+            else:
+                stats["vs_rest"] = None
             buckets.append({"bucket": value} | stats)
         out["features"][key] = {"label": label, "buckets": buckets}
+    for t, p_adj in zip(tested, holm([t["p"] for t in tested]), strict=True):
+        t["p_holm"] = p_adj
+    out["comparisons"] = sum(1 for t in tested if t["p"] is not None)
+    out["holding_after_correction"] = sum(1 for t in tested if t["p_holm"] is not None and t["p_holm"] < 0.10)
     return out
 
 
-def combine_calibration(strata: list[Stratum]) -> dict[str, Any]:
-    """Weighted flagged/baseline calibration per rule across strata."""
+def combine_calibration(
+    strata: list[Stratum], reps: int = 1000, seed: int = 0, boot: MarketBootstrap | None = None
+) -> dict[str, Any]:
+    """Weighted flagged/baseline calibration per rule across strata, with bootstrap intervals
+    and a paired test of flagged lift / baseline lift."""
+    boot = boot or bootstrap_for(strata, reps, seed)
     out: dict[str, Any] = {}
     for rule_id in strata[0].calibration:
         out[rule_id] = {"baseline_label": strata[0].calibration[rule_id].get("baseline_label")}
+        totals = {}
         for group in ("flagged", "baseline"):
             parts = [(s.weight, s.calibration[rule_id][group]) for s in strata if s.calibration.get(rule_id)]
             pos = sum(w * c["positions"] for w, c in parts)
             wins = sum(w * c["wins"] for w, c in parts)
             exp = sum(w * c["expected_wins"] for w, c in parts)
+            markets = [s.calibration.get(rule_id, {}).get("by_market", {}).get(group, {}) for s in strata]
+            totals[group] = boot.totals(markets) if any(markets) else None
             out[rule_id][group] = {
                 "positions": sum(c["positions"] for _, c in parts),
                 "wins": sum(c["wins"] for _, c in parts),
@@ -274,17 +294,34 @@ def combine_calibration(strata: list[Stratum]) -> dict[str, Any]:
                 "win_rate": wins / pos if pos else None,
                 "implied_win_rate": exp / pos if pos else None,
                 "lift": wins / exp if exp else None,
+                "lift_90": lift_interval(totals[group]) if totals[group] else None,
+                "min_detectable_lift": min_detectable_lift(totals[group]) if totals[group] else None,
             }
+        f, b = out[rule_id]["flagged"], out[rule_id]["baseline"]
+        if rule_id == R2:
+            # Rule 2 only flags buys of the eventual winner: its win rate is 100% by construction.
+            out[rule_id]["flagged_vs_baseline"] = None
+            out[rule_id]["test_note"] = "not tested: rule 2 only flags the winning side, so it wins by construction"
+        elif totals["flagged"] and totals["baseline"]:
+            point = f["lift"] / b["lift"] if f["lift"] is not None and b["lift"] else None
+            out[rule_id]["flagged_vs_baseline"] = _test_dict(ratio_test(totals["flagged"], totals["baseline"]), point)
+        else:
+            out[rule_id]["flagged_vs_baseline"] = None
+            out[rule_id]["test_note"] = "not tested: no flagged positions"
     return out
 
 
 def build_strata_report(strata: list[Stratum], loaded: LoadedRules, reps: int = 1000, seed: int = 0) -> dict[str, Any]:
     for s in strata:
-        s.markets = resolved_markets(s.con)
+        s.market_ids = resolved_markets(s.con)
+        s.markets = len(s.market_ids)
         result = run_rules(s.con, loaded, RunWindow())
         s.run_id = result.run_id
-        s.calibration = {r.rule_id: calibration_for_rule(s.con, loaded, r.rule_id, result) for r in loaded.rules}
+        s.calibration = {
+            r.rule_id: calibration_for_rule(s.con, loaded, r.rule_id, result, with_markets=True) for r in loaded.rules
+        }
         s.positions = late_longshot_positions(s.con, loaded) if any(r.rule_id == R2 for r in loaded.rules) else []
+    boot = bootstrap_for(strata, reps, seed)
     return {
         "config_hash": loaded.config_hash,
         "strata": [
@@ -292,9 +329,9 @@ def build_strata_report(strata: list[Stratum], loaded: LoadedRules, reps: int = 
              "late_longshot_positions": len(s.positions)}
             for s in strata
         ],  # fmt: skip
-        "calibration": combine_calibration(strata),
-        "late_longshots": compare_late_longshots(strata, reps, seed) if any(s.positions for s in strata) else None,
-        "bootstrap": {"reps": reps, "seed": seed},
+        "calibration": combine_calibration(strata, boot=boot),
+        "late_longshots": compare_late_longshots(strata, boot=boot) if any(s.positions for s in strata) else None,
+        "bootstrap": {"reps": reps, "seed": seed, "unit": "market, within each stratum", "level": 0.90},
         "disclaimer": DISCLAIMER,
     }
 
@@ -308,6 +345,10 @@ def _pct(x: float | None) -> str:
 
 def _num(x: float | None, nd: int = 2) -> str:
     return "n/a" if x is None else f"{x:.{nd}f}"
+
+
+def _p(x: float | None) -> str:
+    return "n/a" if x is None else ("< 0.001" if x < 0.001 else f"{x:.3f}")
 
 
 def _interval(iv: list[float] | tuple[float, float] | None) -> str:
@@ -324,34 +365,55 @@ def render_strata_markdown(r: dict[str, Any]) -> str:
     out += ["", "Rates below are weighted to the whole population: each position counts with its stratum's "
             "share divided by the markets sampled from it.", ""]  # fmt: skip
 
+    out += ["## How to read the intervals", "",
+            "Intervals are 90% bootstrap intervals that resample markets within each stratum "
+            f"({r['bootstrap']['reps']} draws, seed {r['bootstrap']['seed']}), because positions in one market "
+            "share its outcome. *Ratio* compares two lifts on the same draws: 1 means no difference. "
+            "*p (Holm)* corrects for the number of comparisons; a difference holds only if it stays below 0.10. "
+            "*Detectable* is the lift a group of that size would need before this sample could tell it from 1 "
+            "(one-sided 5% test, 80% power).", ""]  # fmt: skip
+
     out += ["## Calibration per rule", ""]
     for rule_id, cal in r["calibration"].items():
         out += [f"### `{rule_id}`", "", f"Baseline: {cal['baseline_label']}.", "",
-                "| Group | Positions (raw) | Wins (raw) | Per market | Win rate | Implied | Lift |",
-                "|---|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
+                "| Group | Positions (raw) | Wins (raw) | Per market | Win rate | Implied | Lift | 90% interval "
+                "| Detectable |",
+                "|---|---:|---:|---:|---:|---:|---:|---|---:|"]  # fmt: skip
         for g in ("flagged", "baseline"):
             c = cal[g]
             out.append(f"| {g} | {c['positions']:,} | {c['wins']:,} | {_num(c['positions_per_market'], 3)} | "
-                       f"{_pct(c['win_rate'])} | {_pct(c['implied_win_rate'])} | {_num(c['lift'])} |")  # fmt: skip
+                       f"{_pct(c['win_rate'])} | {_pct(c['implied_win_rate'])} | {_num(c['lift'])} | "
+                       f"{_interval(c.get('lift_90'))} | {_num(c.get('min_detectable_lift'))} |")  # fmt: skip
+        t = cal.get("flagged_vs_baseline")
+        if t:
+            out += ["", f"Flagged vs baseline: ratio {_num(t['ratio'])} (90%: {_interval(t['ratio_90'])}), "
+                    f"p = {_p(t['p'])}."]  # fmt: skip
+        elif cal.get("test_note"):
+            out += ["", f"Flagged vs baseline: {cal['test_note']}."]
         out.append("")
 
     ll = r.get("late_longshots")
     if ll:
         o = ll["overall"]
         out += ["## Rule 2: winning vs losing late long-shot positions", "",
-                "All positions rule 2's baseline covers (either outcome). Lift = wins / price-implied wins; "
-                "the 90% interval resamples markets within each stratum. A bucket stands out only if its "
-                "interval clears the overall lift.", "",
+                "All positions rule 2's baseline covers (either outcome). Lift = wins / price-implied wins. "
+                "Each bucket is compared with the rest of the positions (*vs rest*).", "",
                 f"Overall: {o['positions']} positions, {o['wins']} won; weighted win rate {_pct(o['win_rate'])} "
                 f"vs implied {_pct(o['implied_win_rate'])}, lift {_num(o['lift'])} "
-                f"(90%: {_interval(o['lift_90'])}).", ""]  # fmt: skip
+                f"(90%: {_interval(o['lift_90'])}). A group this size would need a lift of about "
+                f"{_num(o.get('min_detectable_lift'))} to be told apart from 1.", "",
+                f"{ll.get('holding_after_correction', 0)} of {ll.get('comparisons', 0)} bucket comparisons "
+                "hold after Holm correction.", ""]  # fmt: skip
         for f in ll["features"].values():
             out += [f"### {f['label'].capitalize()}", "",
-                    "| Bucket | Positions | Won | Win rate | Implied | Lift | 90% interval |",
-                    "|---|---:|---:|---:|---:|---:|---|"]  # fmt: skip
+                    "| Bucket | Positions | Won | Win rate | Implied | Lift | 90% interval | vs rest | p | p (Holm) |",
+                    "|---|---:|---:|---:|---:|---:|---|---|---:|---:|"]  # fmt: skip
             for b in f["buckets"]:
+                v = b.get("vs_rest") or {}
+                vs = f"{_num(v.get('ratio'))} ({_interval(v.get('ratio_90'))})" if v else "n/a"
                 out.append(f"| {b['bucket']} | {b['positions']} | {b['wins']} | {_pct(b['win_rate'])} | "
-                           f"{_pct(b['implied_win_rate'])} | {_num(b['lift'])} | {_interval(b['lift_90'])} |")  # fmt: skip
+                           f"{_pct(b['implied_win_rate'])} | {_num(b['lift'])} | {_interval(b['lift_90'])} | "
+                           f"{vs} | {_p(v.get('p'))} | {_p(v.get('p_holm'))} |")  # fmt: skip
             out.append("")
     return "\n".join(out) + "\n"
 
