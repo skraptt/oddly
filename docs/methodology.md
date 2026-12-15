@@ -89,6 +89,42 @@ supported; the repeat weight rests on a weaker signal than first measured and
 is a candidate for a lower weight. The market outcome-risk score and human
 review carry most of the weight in ranking alerts.
 
+### Significance and sample size
+
+Sixteen bucket comparisons were made above, and at a 90% level one or two
+would clear their interval by chance alone. `oddly compare-strata` therefore
+tests each bucket against the rest of the positions on the same bootstrap
+draws (the ratio of the two lifts, resampling markets within each stratum,
+1,000 draws) and corrects the p-values for the number of comparisons
+(Holm-Bonferroni). Intervals in this run differ from the table above in the
+second decimal because all statistics now share one set of draws.
+
+| Bucket | Lift | vs rest (90%) | p | p (Holm) | Verdict |
+|---|---:|---|---:|---:|---|
+| Last buy < 1h before the deciding time | 0.27 | 0.22 (0.05–0.55) | 0.001 | **0.016** | Holds: last-hour long shots lose |
+| Entry price < 0.05 | 6.96 | 8.11 (1.50–12.04) | 0.042 | 0.63 | Does not survive correction |
+| Entry price 0.10–0.20 | 0.75 | 0.32 (0.20–0.86) | 0.046 | 0.64 | Does not survive correction |
+| Wallet won a late long shot elsewhere | 1.21 | 1.23 (0.79–2.07) | 0.42 | 1.00 | No difference |
+| Position 10k+ USDC | 0.80 | 0.78 (0.08–2.85) | 0.69 | 1.00 | No difference |
+
+One of sixteen comparisons holds after correction, and it is the one that
+says *against* a signal: late long shots bought in the last hour before the
+deciding time win less often than priced. No feature that would make a
+position look informed holds.
+
+Rule 4's flagged groups against its baseline: ratio 1.01 (90%: 0.99–1.03),
+p = 0.49. Rule 2 cannot be tested this way, because it only flags the winning
+side; its question is the bucket table above.
+
+**How much data a finding would need.** With 959 late long-shot positions
+from 1,764 markets, a group as large as the whole sample would need a lift of
+about 2.3 before this design could tell it from 1 (one-sided 5% test, 80%
+power, from the bootstrap spread). Smaller buckets need more. Detecting a
+lift of 1.5 would take roughly four times as many markets in the same
+strata; a lift of 2.0 about one and a half times as many. Until then, the
+honest summary is that the sample is large enough to rule out strong effects
+of single trade features, not small ones.
+
 ### Consequences for the score (rule versions 1.2 to 1.4)
 
 - **Timing gets no weight.** The old timing factor rewarded buys close to the

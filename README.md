@@ -172,9 +172,15 @@ controls, weighted to the 33,976 markets in the frame), detailed in
 - **No single trade feature separates informed-looking positions from lucky
   ones** at this sample size. Effects that looked large in smaller samples
   (positions over 10,000 USDC, entry prices below 0.05) faded once enough
-  losing positions were loaded.
-- **Last-hour long shots lose:** lift 0.27, in every run. Timing therefore
-  carries no weight in rule 2's score.
+  losing positions were loaded. Each feature bucket is tested against the
+  rest with a market-level bootstrap and corrected for the 16 comparisons
+  made (Holm); none that points to an informed-looking position holds.
+- **Last-hour long shots lose:** lift 0.27, the one comparison that holds
+  after correction (Holm p = 0.016). Timing therefore carries no weight in
+  rule 2's score.
+- **The sample rules out strong effects, not small ones.** A lift would need
+  to be about 2.3 to show in the whole sample; a lift of 1.5 would need about
+  four times as many markets.
 - **Wallets that looked improbably accurate were not.** Seven wallets that
   rule 3 would have flagged on the surprise markets alone looked ordinary
   once their full histories were loaded (lift 0.66–1.25).
