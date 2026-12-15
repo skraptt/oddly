@@ -103,6 +103,10 @@ review carry most of the weight in ranking alerts.
   control markets the signal behind it shrank (lift 1.65 → 1.21, not
   significant), so version 1.4 gives repeat half the weight of size and
   price.
+- **Size and price keep their weight,** as a description of how large and
+  how unlikely a bet was, not as predictors: with 1,500 control markets the
+  10k+ USDC effect is gone (lift 0.80) and entries below 0.05 are no longer
+  clear of the overall rate (6.96, 90%: 0.83–12.61).
 
 ### Complete markets only
 
@@ -112,9 +116,6 @@ of every market it traded, but only that wallet's trades in them. Those
 markets are left out: a market counts as complete when its trades were
 ingested from the Data API (recorded in `ingest_coverage`) or it opened and
 closed inside the backfilled months.
-- **Size and price keep their weight.** The 10k+ and < 0.05 effects are
-  striking but rest on a handful of markets; a larger control stratum
-  (in progress) is needed before they can carry more.
 
 ### Limitations
 
