@@ -9,7 +9,13 @@
 rules:
   fresh_wallet_single_market:
     enabled: true
-    version: "1.1"
+    version: "1.2"
+    # Multiplies the rule's score. 1.0 until v1.1. With wallet histories loaded
+    # for 564 markets, flagged positions won as priced or worse (lift 0.99,
+    # 90%: 0.82-1.00; long shots 0.28) and the rule raised about 3.6 flags per
+    # market (docs/methodology.md, Rule 1). It describes a new, focused wallet;
+    # it is not evidence of knowledge, so it ranks below the other rules.
+    rule_weight: 0.25
     # The wallet's first trade (anywhere) was at most this many days before its
     # first buy in the flagged position.
     max_wallet_age_days: 7

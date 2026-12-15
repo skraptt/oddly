@@ -13,10 +13,16 @@ history is loaded. With `require_complete_history`, a wallet qualifies only if
 its full history was ingested from the Data API after the position, or the
 backfill covers every month from `history_start_month` through the position.
 
-Score = mean of three factors in [0, 1]:
+Score = rule_weight x mean of three factors in [0, 1]:
   size      log-scaled position / median, 0 at the threshold, 1 at saturation
   freshness 1 - wallet age at entry / max_wallet_age_days
   focus     1 - (markets_traded - 1) / max_markets_traded
+
+`rule_weight` (default 1) scales the whole rule against the others. The
+backtest with wallet histories found that flagged positions win as priced or
+worse (docs/methodology.md, Rule 1), so the shipped config sets it low: the
+alert still describes a new, focused wallet, but ranks below rules that
+carry more signal.
 """
 
 from __future__ import annotations
@@ -24,6 +30,7 @@ from __future__ import annotations
 from datetime import datetime
 
 import duckdb
+from pydantic import Field
 
 from oddly.models import Alert
 from oddly.rules.base import (
@@ -50,6 +57,8 @@ class FreshWalletConfig(RuleConfig):
     # Only markets whose whole trade flow is loaded (the median trade size
     # needs all of it).
     require_complete_market: bool = True
+    # Multiplies the rule's score (0, 1]; lower it to rank these alerts below other rules'.
+    rule_weight: float = Field(default=1.0, gt=0, le=1)
 
 
 def contiguous_months_until(con: duckdb.DuckDBPyConnection, start_month: str) -> datetime | None:
@@ -192,7 +201,7 @@ class FreshWalletSingleMarket(Rule):
             "freshness": round(linear_down(age_days, c.max_wallet_age_days), 4),
             "focus": round(linear_down(r["markets_traded"] - 1, c.max_markets_traded), 4),
         }
-        score = sum(factors.values()) / len(factors)
+        score = c.rule_weight * sum(factors.values()) / len(factors)
         won = None
         if r["winning_outcome_index"] is not None and r["token_ids"]:
             won = r["token_id"] == r["token_ids"][r["winning_outcome_index"]]
@@ -232,6 +241,7 @@ class FreshWalletSingleMarket(Rule):
                     "position_won": won,
                 },
                 "score_factors": factors,
+                "rule_weight": c.rule_weight,
                 "trades": trades_evidence(con, r["trade_ids"]),
             },
         )

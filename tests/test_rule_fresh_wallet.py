@@ -126,3 +126,19 @@ def test_history_candidates_are_a_superset_of_what_the_rule_flags(scenario):
     assert flagged == {wallet("fresh")} and flagged <= set(cands)
     # Wallets whose history is already complete are not asked for again.
     assert r.history_candidates(scenario, M) == []
+
+
+def test_rule_weight_scales_the_score_only(scenario):
+    full = rule().run(scenario, RunWindow())[0]
+    low = rule(rule_weight=0.25).run(scenario, RunWindow())[0]
+    assert low.score == pytest.approx(0.25 * full.score)
+    assert low.evidence["rule_weight"] == 0.25 and low.evidence["score_factors"] == full.evidence["score_factors"]
+    with pytest.raises(ValueError):
+        rule(rule_weight=0)
+
+
+def test_shipped_config_weights_rule1_low():
+    from oddly.rules import load_rules
+
+    r1 = next(r for r in load_rules().rules if r.rule_id == "fresh_wallet_single_market")
+    assert r1.config.rule_weight == 0.25
