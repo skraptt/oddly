@@ -183,14 +183,16 @@ The backtest fed straight back into the rules, and each change is versioned:
 - **Shared funding (rule 4)** needs Polygon USDC transfer data, which the
   public Polymarket APIs do not serve. Every alert says `funding_checked:
   false`. That would be the first addition.
-- **The risk score is keywords.** Gamma's event tags, or a small labelled set
-  of markets, would do better. Its misfires are visible, not hidden.
+- **The risk score is keywords.** It was checked against a fresh hand-read
+  sample (63 of 80 correct) and its misfires are visible, not hidden; Gamma's
+  event tags or a larger labelled set would do better.
 - **Sample size.** 264 surprises is enough to kill large effects, not to
-  confirm small ones. The next step is a larger surprise stratum plus wallet
-  histories for every flagged position, which rule 1 and wallet-age features
-  need.
-- **Live mode.** The rules run on any time window. A scheduled ingest of new
-  resolutions with a daily review queue is a small step from here.
+  confirm small ones: a lift of 1.5 would need about four times as many
+  markets. The next step is a larger surprise stratum.
+- **Done since the first draft:** a daily live review queue
+  ([/live/](https://skraptt.github.io/oddly/live/)), wallet histories for rule
+  1 across 564 markets, Holm-corrected tests, a tested and rejected
+  0.20–0.50 rule, and packaging (`pip install oddly-detector`, Docker).
 
 Oddly is open source and looking for people to build it with:
 
@@ -198,8 +200,8 @@ Oddly is open source and looking for people to build it with:
   own reviewed cases, or to adapt the rules to your data.
 - **Researchers and contributors:** issues, new rules and better controls are
   welcome.
-- **Grants and funding:** support would go into a larger backtest, wallet
-  histories and a live review queue.
+- **Grants and funding:** support would go into a larger backtest, Polygon
+  funding data for rule 4, and running the live queue on more markets.
 
 The best way to reach me is through the GitHub repository.
 
