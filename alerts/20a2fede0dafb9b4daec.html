@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert 20a2fede0dafb9b4daec · Oddly</title>
+
+<style>
+  :root { --fg:#1d2330; --muted:#6b7385; --line:#e3e6ec; --bg:#fafbfc; --accent:#2f5bd3; --warn:#b4541a; --brand:#fbf86f; --on-brand:#0f1012; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  header { padding:12px 24px; border-bottom:1px solid var(--line); background:#fff; display:flex; gap:24px; align-items:baseline; }
+  header a.brand { font-weight:800; letter-spacing:-.02em; color:var(--on-brand); background:var(--brand); text-decoration:none;
+                   padding:2px 10px; border-radius:6px; }
+  header a:not(.brand) { font-size:13px; }
+  main { padding:16px 24px 48px; max-width:1280px; }
+  a { color:var(--accent); }
+  .notice { background:#fff7ec; border:1px solid #f1d7b6; color:#6b3f12; padding:8px 12px; border-radius:6px; margin-bottom:16px; }
+  .muted { color:var(--muted); }
+  table { border-collapse:collapse; width:100%; background:#fff; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; overflow-wrap:anywhere; }
+  .mono a, .nw { white-space:nowrap; }
+  details > summary { cursor:pointer; }
+  form.filters { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:12px; }
+  form.filters label { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:2px; }
+  input, select { font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:4px; background:#fff; }
+  .grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:16px; }
+  .card h2 { font-size:15px; margin:0 0 8px; }
+  .score { font-size:28px; font-weight:600; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; background:#eef1f8; font-size:12px; }
+  .bar { height:6px; background:#eef1f8; border-radius:3px; overflow:hidden; min-width:80px; }
+  .bar > span { display:block; height:100%; background:var(--accent); }
+  pre { background:#f4f5f8; padding:10px; border-radius:6px; overflow:auto; max-height:420px; }
+  svg.chart { width:100%; height:auto; background:#fff; }
+  svg .grid { stroke:#eef0f4; } svg .axis, svg .vlabel { fill:var(--muted); font-size:11px; }
+  svg .ctitle { fill:var(--fg); font-size:12px; font-weight:600; }
+  svg .price { fill:none; stroke:var(--accent); stroke-width:1.4; }
+  svg .marker { fill:var(--warn); stroke:#fff; stroke-width:1; }
+  svg .vline { stroke:#8a93a6; stroke-dasharray:4 3; } svg .vline.deciding_time { stroke:var(--warn); }
+  .pager { display:flex; gap:12px; align-items:center; margin-top:10px; }
+  .htmx-request { opacity:.6; transition:opacity .2s; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">Oddly</a>
+  <span class="muted">Flagged activity requires review. It is not a finding of wrongdoing.</span>
+  <a href="https://github.com/skraptt/oddly/blob/main/docs/writeup.md">Write-up</a><a href="https://github.com/skraptt/oddly">GitHub</a>
+</header>
+<main>
+
+
+<p><a href="../alerts.html">← all alerts</a></p>
+<div class="notice">Flagged activity is a pattern that requires human review, not a finding of wrongdoing. Luck, fast reading of public news and hedging elsewhere produce the same patterns. Wallets are pseudonymous addresses; no attempt is made to identify who controls them.</div>
+<div class="card">
+  <div style="display:flex; gap:32px; align-items:baseline; flex-wrap:wrap">
+    <div><div class="muted">Score</div><div class="score">0.241</div>
+      <div class="muted">rule 0.283 × market risk 0.85</div></div>
+    <div><div class="muted">Rule</div><div><span class="pill">pre_resolution_concentration</span> v1.4</div></div>
+    <div><div class="muted">Market</div><div><a href="../markets/0x73d355a245534ac7488cfa3b10332c68c5a0a96f8564cf5b16067d78ad969713.html">Will Kenneth Walker III win the Super Bowl LX MVP?</a></div>
+      <div class="muted">resolved: Yes 2026-02-09 06:27:07</div></div>
+  </div>
+  <p>Bought 1,000 USDC of &#39;Yes&#39; at an average 0.094 (implied 9.4%) between 31.5h and 31.5h before the deciding time (price: winner traded &gt;= 0.9 from here until resolution); that outcome won (payout 10,655 USDC).</p>
+  <p class="muted mono">alert 20a2fede0dafb9b4daec · run d78a13daa5a7d5f6 · config 7c2bdbbe884a666c · created 2026-12-15 15:10:26</p>
+</div>
+
+<div class="card"><svg class="chart" viewBox="0 0 900 280" role="img" aria-label="Price of &#x27;Yes&#x27; (dots: trades in this alert)" xmlns="http://www.w3.org/2000/svg"><text x="44" y="14" class="ctitle">Price of &#x27;Yes&#x27; (dots: trades in this alert)</text><line x1="44" x2="888" y1="252.0" y2="252.0" class="grid"/><text x="38" y="256.0" class="axis" text-anchor="end">0</text><line x1="44" x2="888" y1="194.5" y2="194.5" class="grid"/><text x="38" y="198.5" class="axis" text-anchor="end">0.25</text><line x1="44" x2="888" y1="137.0" y2="137.0" class="grid"/><text x="38" y="141.0" class="axis" text-anchor="end">0.5</text><line x1="44" x2="888" y1="79.5" y2="79.5" class="grid"/><text x="38" y="83.5" class="axis" text-anchor="end">0.75</text><line x1="44" x2="888" y1="22.0" y2="22.0" class="grid"/><text x="38" y="26.0" class="axis" text-anchor="end">1</text><text x="44.0" y="272" class="axis" text-anchor="start">2026-02-04 20:28</text><text x="888.0" y="272" class="axis" text-anchor="end">2026-02-09 07:33</text><line x1="857.2" x2="857.2" y1="22" y2="252" class="vline deciding_time"><title>deciding time</title></line><text x="853.2" y="32" class="vlabel" text-anchor="end">deciding time</text><line x1="879.3" x2="879.3" y1="22" y2="252" class="vline resolved_at"><title>resolved</title></line><text x="875.3" y="45" class="vlabel" text-anchor="end">resolved</text><polyline points="44.0,233.9 44.1,234.5 45.6,233.0 51.1,233.0 52.2,233.5 52.9,233.1 54.8,232.9 56.5,232.7 59.3,232.7 60.3,232.9 61.5,233.4 62.2,232.7 66.7,232.7 71.0,232.7 77.2,232.7 81.7,232.7 83.4,232.7 84.5,233.5 84.9,232.9 87.3,233.3 87.4,232.8 87.6,233.4 89.9,233.8 91.1,232.7 91.8,233.1 91.8,232.8 95.9,232.8 101.9,232.8 102.6,234.5 102.7,232.9 104.8,233.4 106.4,232.7 107.4,233.7 107.4,232.9 107.5,233.1 107.6,234.1 109.2,232.7 110.5,233.1 110.8,233.8 111.8,232.7 116.8,232.7 117.4,232.7 118.2,232.7 120.7,233.6 121.4,232.7 122.7,232.9 123.8,232.7 126.1,233.8 126.2,232.7 131.7,233.6 132.6,232.7 134.0,233.6 134.6,234.1 135.6,232.9 135.7,232.9 140.3,233.5 141.4,232.7 141.7,233.8 142.1,233.5 142.4,233.9 143.3,232.7 143.9,234.1 145.2,232.9 146.3,233.5 146.6,233.6 147.9,232.7 148.5,232.7 148.7,232.9 148.9,232.7 151.8,233.7 151.9,232.9 152.0,234.1 152.4,232.7 155.0,232.9 155.2,232.9 158.0,234.4 158.1,233.8 158.4,233.9 158.5,234.4 159.5,232.9 160.9,233.1 162.1,233.8 162.5,232.9 164.6,234.2 164.6,233.8 165.7,232.9 165.8,234.5 167.7,233.5 167.9,234.2 169.1,233.4 169.5,233.8 171.1,233.8 171.3,234.2 171.5,233.4 174.5,233.1 177.1,234.5 177.2,234.1 178.9,234.1 179.5,234.6 179.6,234.0 179.7,234.1 180.8,234.7 181.8,233.0 182.6,233.6 189.9,233.3 191.2,233.7 191.8,233.8 192.4,232.8 193.3,233.9 193.3,234.3 193.8,232.7 195.9,232.8 197.5,233.8 201.4,232.8 201.7,233.7 202.6,232.7 202.8,232.7 205.6,233.7 205.7,233.1 205.9,234.3 206.3,232.7 209.3,232.9 210.2,232.7 212.8,232.7 214.8,232.8 216.5,233.9 216.7,235.0 218.1,233.0 220.0,234.7 220.4,234.8 220.7,233.5 220.9,234.1 222.0,234.7 222.2,235.0 224.1,233.3 225.7,233.1 227.7,234.8 227.8,233.8 228.4,234.1 229.0,233.6 229.9,234.5 231.1,234.5 231.5,234.6 232.0,232.7 234.0,232.7 237.1,232.7 239.1,232.7 243.1,234.5 243.2,233.6 243.8,234.3 243.9,233.8 246.4,232.9 246.9,234.2 247.0,232.9 247.2,232.9 252.6,233.1 253.5,233.8 256.1,234.5 256.4,232.9 258.2,232.8 261.2,232.8 264.9,232.8 266.4,232.7 266.5,234.5 268.2,232.7 268.2,233.6 273.1,232.8 275.6,233.8 275.9,232.9 278.1,232.8 284.9,233.6 287.5,234.1 287.8,234.5 287.8,234.3 289.3,234.7 291.1,232.9 291.4,233.4 292.2,232.8 296.2,232.7 297.9,234.0 298.9,232.2 299.4,233.2 301.4,233.1 301.5,233.1 302.0,231.8 303.1,232.2 304.3,231.6 306.3,231.5 307.3,231.5 307.7,232.1 309.2,233.5 312.8,234.3 312.9,234.5 319.9,233.6 320.4,233.1 330.1,232.9 336.0,234.3 337.0,232.9 338.8,233.1 339.3,232.7 341.7,233.1 342.0,232.3 345.2,233.7 345.2,233.1 345.3,233.3 346.2,233.6 346.4,234.1 346.9,232.5 348.5,232.7 348.7,231.8 350.1,233.6 351.8,232.8 351.8,232.7 352.6,233.8 352.8,232.5 354.8,233.4 355.0,233.0 355.1,232.7 356.3,233.8 357.0,233.1 361.4,233.1 363.5,233.9 363.9,232.0 365.0,232.7 367.5,234.1 367.6,232.0 367.7,232.6 370.7,234.0 370.8,233.4 373.8,232.7 373.8,232.7 374.0,233.1 375.1,232.4 377.1,233.8 377.1,232.7 379.9,232.8 380.2,233.1 380.3,232.9 384.7,233.9 386.0,232.2 388.7,232.0 389.0,232.7 389.3,232.2 390.0,232.0 390.9,232.2 392.8,232.1 393.2,232.8 395.8,232.2 396.0,234.3 396.1,234.3 396.2,234.3 397.5,234.3 397.7,232.0 399.3,234.1 400.3,233.1 401.1,234.3 401.8,232.9 402.1,233.1 402.6,233.8 404.2,234.3 405.5,232.5 405.5,232.5 407.1,234.0 407.7,232.5 408.3,234.0 408.9,233.6 408.9,233.1 408.9,234.1 411.6,232.7 412.0,233.4 412.8,234.1 413.2,232.5 414.3,232.7 415.6,232.7 416.8,233.5 416.9,232.2 418.2,232.4 420.1,233.4 420.4,233.8 421.2,232.7 424.2,234.1 424.4,233.4 426.4,232.8 427.7,233.8 427.8,233.3 428.0,233.6 429.1,234.1 430.2,232.7 433.7,233.8 434.0,232.9 434.2,232.9 434.3,233.7 434.3,234.1 437.0,232.2 437.3,232.5 440.6,234.0 441.2,234.1 441.4,232.9 441.7,233.1 445.1,233.1 446.5,234.3 446.9,233.8 447.0,233.1 449.0,234.3 449.7,232.0 450.7,233.6 451.5,234.1 452.0,232.7 453.3,233.8 453.6,234.1 454.1,232.4 456.3,232.9 456.6,233.7 457.0,234.1 457.2,232.0 459.4,232.0 460.0,233.3 460.7,234.0 461.3,232.0 462.0,232.2 464.5,232.7 465.0,233.8 465.2,232.2 465.7,232.2 466.3,233.4 467.5,232.1 468.4,233.5 469.4,232.0 471.2,232.5 473.1,232.0 473.4,231.5 473.7,232.5 474.8,231.6 478.8,231.6 479.5,231.5 481.2,231.6 482.8,231.5 484.6,232.9 485.5,233.0 486.8,231.6 488.1,232.0 489.8,231.6 490.0,231.6 490.8,232.9 490.9,232.5 491.8,231.6 493.0,232.7 493.2,232.2 495.0,232.0 497.2,233.1 497.4,233.1 498.6,231.9 500.3,234.1 502.3,232.2 506.7,232.1 508.8,231.7 508.9,232.0 509.0,231.5 510.8,233.1 510.8,233.1 511.0,233.1 514.9,232.5 516.6,231.9 516.7,232.9 516.7,232.2 518.3,232.3 519.9,233.1 520.1,233.1 520.9,232.2 521.6,232.3 528.4,233.1 528.4,232.6 528.9,233.4 528.9,232.9 532.4,232.7 532.8,233.4 532.8,233.6 532.8,232.2 539.2,232.0 540.2,231.8 541.6,233.6 541.7,232.1 542.4,232.6 542.7,232.0 543.1,232.2 546.9,231.9 550.0,232.7 550.5,231.8 550.6,232.9 550.9,232.2 555.3,233.1 557.2,233.4 557.6,233.4 558.4,233.6 558.4,233.8 559.6,231.9 560.9,232.0 564.6,232.7 565.1,232.9 566.1,232.2 567.6,231.9 570.1,231.6 570.5,233.7 570.7,233.1 570.7,232.9 571.2,231.7 573.7,232.5 574.0,231.8 575.2,233.0 576.4,231.6 581.2,232.0 581.9,231.0 583.3,232.5 583.3,232.2 583.9,231.5 584.3,230.6 585.3,232.7 586.4,231.5 586.8,232.0 588.5,233.7 589.4,230.4 589.7,231.3 589.9,231.0 590.5,231.4 592.4,230.2 594.3,231.2 595.7,230.2 596.6,233.0 596.7,233.6 597.3,230.4 599.0,231.1 599.4,230.6 600.3,232.9 600.7,230.4 602.4,233.1 604.4,233.4 605.1,230.6 605.9,232.5 606.0,232.6 606.1,230.8 608.5,231.3 608.9,232.5 609.0,230.4 610.0,232.9 611.0,230.9 612.0,232.4 613.3,233.8 614.9,230.8 618.2,233.1 618.8,233.6 619.3,232.2 623.1,232.7 624.4,232.9 624.6,232.7 624.9,233.4 625.9,232.0 628.1,232.7 628.8,232.5 630.7,233.7 630.7,233.4 633.0,233.6 633.7,232.0 634.5,232.8 636.7,233.5 637.0,232.0 639.4,233.4 639.5,232.9 641.9,233.6 642.0,233.7 643.2,232.9 643.7,233.5 644.2,232.5 646.2,233.8 646.7,232.7 646.9,232.7 650.0,233.3 650.1,232.8 650.5,232.9 651.0,232.2 651.0,232.2 654.3,233.8 654.7,232.5 657.4,232.9 657.5,232.5 659.2,233.3 659.5,232.7 659.6,232.2 659.8,232.0 662.4,234.1 662.6,232.9 664.6,233.8 665.4,232.9 665.8,233.1 665.9,233.6 666.3,233.8 668.1,232.2 668.3,232.2 669.7,232.2 671.7,232.0 671.7,233.3 673.5,232.6 673.9,231.8 674.7,233.7 675.3,231.9 675.6,231.8 677.6,231.1 678.5,233.2 678.6,233.1 678.9,233.8 679.7,231.8 680.3,232.2 681.9,232.0 682.8,234.0 684.7,230.8 684.9,231.1 685.3,231.9 687.0,233.0 687.4,231.0 687.9,231.2 688.4,232.8 689.3,233.8 690.8,231.1 691.6,231.5 692.1,232.3 692.4,231.1 694.2,231.2 695.1,233.2 696.4,231.0 697.6,231.2 698.3,233.8 698.5,230.7 699.7,233.9 700.6,233.6 701.8,231.3 702.9,233.8 703.1,231.1 704.3,230.9 705.5,233.8 705.6,230.6 707.0,233.1 707.4,233.4 707.6,231.1 709.8,233.6 710.3,233.0 710.5,233.6 711.7,233.8 712.0,231.8 713.2,232.0 715.6,232.9 715.7,231.6 716.4,234.1 717.2,234.1 718.4,231.1 719.8,233.6 719.9,233.8 721.8,234.3 721.9,230.9 723.0,233.1 723.0,232.9 723.2,234.1 725.7,231.7 726.1,233.4 726.8,233.6 728.7,230.7 728.9,233.0 730.0,232.5 731.3,231.4 732.0,233.8 732.3,233.4 732.6,231.8 734.5,233.4 734.6,231.7 736.4,231.9 737.4,231.3 738.6,233.1 739.8,233.6 740.6,231.3 742.5,233.8 742.7,233.9 744.2,230.4 745.4,231.1 746.5,230.5 747.7,233.8 748.1,233.6 748.5,231.6 750.2,233.1 750.5,232.4 751.9,231.5 753.1,231.0 754.5,232.0 754.8,230.8 755.5,232.3 756.8,231.0 758.2,231.5 760.7,230.6 760.9,234.1 761.0,233.7 761.2,234.2 761.9,234.3 763.6,230.7 764.1,230.9 764.8,231.6 765.9,231.7 767.1,230.7 767.9,232.6 768.0,233.6 770.4,231.0 770.7,231.7 771.3,231.6 771.9,234.3 773.7,234.1 773.8,234.3 776.9,231.5 777.4,231.9 777.8,233.8 778.4,231.6 780.1,233.1 780.2,232.7 780.8,233.1 782.9,230.6 783.3,232.0 783.3,232.3 785.1,230.4 786.1,234.0 786.5,232.5 786.5,232.9 788.3,230.7 789.5,231.9 789.7,232.2 790.0,232.9 790.1,230.8 792.8,232.7 792.8,231.7 793.2,232.7 795.5,230.6 795.8,230.6 796.0,231.8 796.7,232.0 797.4,230.4 799.1,230.7 799.2,230.7 800.9,231.9 801.4,230.2 802.2,230.4 802.5,230.4 803.8,232.4 804.4,230.2 805.4,230.6 805.7,230.2 807.4,232.4 808.4,230.3 808.7,230.3 809.0,230.2 810.0,232.3 811.7,230.4 811.9,230.2 812.3,232.2 815.0,230.3 815.1,230.4 815.4,230.2 817.6,232.0 818.2,230.2 818.2,230.2 819.5,234.0 821.3,230.3 821.4,230.2 821.6,230.2 823.2,234.3 824.5,231.9 824.6,232.0 826.5,192.8 827.6,251.5 827.6,251.5 828.6,249.0 829.6,248.5 831.0,224.4 831.2,248.5 832.2,106.0 834.0,160.3 834.1,171.5 834.4,183.0 836.0,130.1 837.2,169.2 837.5,160.0 837.8,172.1 840.3,138.8 840.4,141.8 840.4,154.9 843.0,77.4 843.6,115.2 843.6,128.2 844.0,129.9 846.4,85.5 846.7,92.7 846.8,91.0 847.0,76.3 848.0,198.0 849.9,132.6 850.1,136.8 850.1,137.0 850.8,42.7 853.1,70.3 853.1,70.3 853.4,73.8 856.1,23.7 856.3,47.2 856.3,51.2 856.9,65.1 857.6,22.2 859.3,22.2 859.5,22.2 862.6,22.2 863.2,22.2 865.4,22.2 866.0,22.2 868.8,22.2 870.9,22.2 871.9,22.2 872.3,22.2 874.6,22.2 875.3,22.2 877.6,22.2 879.0,22.2 880.8,22.2 883.6,22.2 884.4,22.2 884.9,22.2 888.0,22.2" class="price"/><circle cx="609.0" cy="230.4" r="4" class="marker flagged"><title>BUY 1,000 USDC of Yes @ 0.094 (w-1b4d2ffb, 2026-02-07 20:09:51)</title></circle></svg>
+  <p class="muted">Line: price of the market's first outcome from its trades (dust under 10 USDC left out). Dots: trades in this alert, at the first outcome's price.
+  </p></div>
+
+<div class="grid2">
+  <div class="card"><h2>Why this score</h2>
+    <table><thead><tr><th>Factor</th><th class="num">Value</th><th></th><th class="num">Weight</th></tr></thead><tbody>
+    
+      <tr><td>size</td><td class="num">0.177</td>
+        <td><div class="bar"><span style="width:17.7%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>price</td><td class="num">0.531</td>
+        <td><div class="bar"><span style="width:53.1%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>timing</td><td class="num">0.344</td>
+        <td><div class="bar"><span style="width:34.4%"></span></div></td>
+        <td class="num">0.0</td></tr>
+    
+      <tr><td>repeat</td><td class="num">0.000</td>
+        <td><div class="bar"><span style="width:0.0%"></span></div></td>
+        <td class="num">0.5</td></tr>
+    
+    </tbody></table>
+    <p class="muted">The rule score is the weighted mean of these factors. See the rule's description in docs/methodology.md.</p>
+  </div>
+  
+  <div class="card"><h2>Market outcome risk: 0.85</h2>
+    
+    <p>Category <b>awards</b>: the question contains <code title="pattern: \b(mvp|most valuable player|defensive player of the year|rookie of the year|coach of the year|sixth man|cy young|heisman|hart trophy|vezina|norris trophy|of the year)\b">MVP</code>.</p>
+    
+    <p class="muted">How plausible it is that a few people know or decide this outcome early. Config version 1.1.</p>
+  </div>
+  
+  <div class="card"><h2>Measured</h2>
+    <table><tbody>
+      <tr><td>wallet</td><td class="mono">w-1b4d2ffb</td></tr>
+      <tr><td>deciding_time</td><td class="mono">2026-02-09 03:39:13</td></tr>
+      <tr><td>deciding_time_source</td><td class="mono">price: winner traded &gt;= 0.9 from here until resolution</td></tr>
+      <tr><td>resolved_at</td><td class="mono">2026-02-09 06:27:07</td></tr>
+      <tr><td>position_usdc</td><td class="mono">1000.0</td></tr>
+      <tr><td>position_shares</td><td class="mono">10654.9364</td></tr>
+      <tr><td>avg_entry_price</td><td class="mono">0.0939</td></tr>
+      <tr><td>payout_usdc</td><td class="mono">10654.94</td></tr>
+      <tr><td>profit_usdc</td><td class="mono">9654.94</td></tr>
+      <tr><td>hours_before_first_buy</td><td class="mono">31.49</td></tr>
+      <tr><td>hours_before_last_buy</td><td class="mono">31.49</td></tr></tbody></table>
+  </div>
+  <div class="card"><h2>Thresholds (rule config)</h2>
+    <table><tbody>
+      <tr><td>max_entry_price</td><td class="mono">0.2</td></tr>
+      <tr><td>window_hours</td><td class="mono">48.0</td></tr>
+      <tr><td>min_position_usdc</td><td class="mono">500.0</td></tr>
+      <tr><td>saturate_position_usdc</td><td class="mono">25000.0</td></tr>
+      <tr><td>deciding_time_method</td><td class="mono">price</td></tr>
+      <tr><td>price_decided_threshold</td><td class="mono">0.9</td></tr>
+      <tr><td>price_min_trade_usdc</td><td class="mono">10.0</td></tr>
+      <tr><td>use_end_date_if_unresolved</td><td class="mono">False</td></tr>
+      <tr><td>require_complete_market</td><td class="mono">True</td></tr>
+      <tr><td>history_start_month</td><td class="mono">2022-11</td></tr>
+      <tr><td>score_weights</td><td class="mono">{&#39;size&#39;: 1.0, &#39;price&#39;: 1.0, &#39;timing&#39;: 0.0, &#39;repeat&#39;: 0.5}</td></tr>
+      <tr><td>repeat_saturate_wins</td><td class="mono">2</td></tr></tbody></table>
+  </div>
+</div>
+
+
+
+
+
+
+
+<div class="card"><h2>Trades (1)</h2>
+  <table><thead><tr><th>Time (UTC)</th><th>Wallet</th><th>Side</th><th>Outcome</th><th class="num">Price</th><th class="num">USDC</th><th>Role</th><th>Market</th><th>Tx</th></tr></thead><tbody>
+  <tr><td>2026-02-07 20:09:51</td><td class="mono">w-1b4d2ffb</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.094</td><td class="num">1,000</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-6fee854b</td></tr>
+  </tbody></table></div>
+
+<details class="card"><summary>Full evidence (JSON)</summary><pre>{
+  &#34;rule_id&#34;: &#34;pre_resolution_concentration&#34;,
+  &#34;rule_version&#34;: &#34;1.4&#34;,
+  &#34;thresholds&#34;: {
+    &#34;max_entry_price&#34;: 0.2,
+    &#34;window_hours&#34;: 48.0,
+    &#34;min_position_usdc&#34;: 500.0,
+    &#34;saturate_position_usdc&#34;: 25000.0,
+    &#34;deciding_time_method&#34;: &#34;price&#34;,
+    &#34;price_decided_threshold&#34;: 0.9,
+    &#34;price_min_trade_usdc&#34;: 10.0,
+    &#34;use_end_date_if_unresolved&#34;: false,
+    &#34;deciding_time_overrides&#34;: {},
+    &#34;require_complete_market&#34;: true,
+    &#34;history_start_month&#34;: &#34;2022-11&#34;,
+    &#34;score_weights&#34;: {
+      &#34;size&#34;: 1.0,
+      &#34;price&#34;: 1.0,
+      &#34;timing&#34;: 0.0,
+      &#34;repeat&#34;: 0.5
+    },
+    &#34;repeat_saturate_wins&#34;: 2
+  },
+  &#34;summary&#34;: &#34;Bought 1,000 USDC of &#39;Yes&#39; at an average 0.094 (implied 9.4%) between 31.5h and 31.5h before the deciding time (price: winner traded &gt;= 0.9 from here until resolution); that outcome won (payout 10,655 USDC).&#34;,
+  &#34;market&#34;: {
+    &#34;condition_id&#34;: &#34;0x73d355a245534ac7488cfa3b10332c68c5a0a96f8564cf5b16067d78ad969713&#34;,
+    &#34;question&#34;: &#34;Will Kenneth Walker III win the Super Bowl LX MVP?&#34;,
+    &#34;slug&#34;: &#34;will-kenneth-walker-iii-win-the-super-bowl-lx-mvp&#34;,
+    &#34;winning_outcome&#34;: &#34;Yes&#34;
+  },
+  &#34;measured&#34;: {
+    &#34;wallet&#34;: &#34;w-1b4d2ffb&#34;,
+    &#34;deciding_time&#34;: &#34;2026-02-09 03:39:13&#34;,
+    &#34;deciding_time_source&#34;: &#34;price: winner traded &gt;= 0.9 from here until resolution&#34;,
+    &#34;resolved_at&#34;: &#34;2026-02-09 06:27:07&#34;,
+    &#34;position_usdc&#34;: 1000.0,
+    &#34;position_shares&#34;: 10654.9364,
+    &#34;avg_entry_price&#34;: 0.0939,
+    &#34;payout_usdc&#34;: 10654.94,
+    &#34;profit_usdc&#34;: 9654.94,
+    &#34;hours_before_first_buy&#34;: 31.49,
+    &#34;hours_before_last_buy&#34;: 31.49
+  },
+  &#34;late_longshots_elsewhere&#34;: [],
+  &#34;score_factors&#34;: {
+    &#34;size&#34;: 0.1772,
+    &#34;price&#34;: 0.5307,
+    &#34;timing&#34;: 0.344,
+    &#34;repeat&#34;: 0.0
+  },
+  &#34;score_weights&#34;: {
+    &#34;size&#34;: 1.0,
+    &#34;price&#34;: 1.0,
+    &#34;timing&#34;: 0.0,
+    &#34;repeat&#34;: 0.5
+  },
+  &#34;trades&#34;: [
+    {
+      &#34;trade_id&#34;: &#34;t-d028915d&#34;,
+      &#34;tx_hash&#34;: &#34;tx-6fee854b&#34;,
+      &#34;timestamp&#34;: &#34;2026-02-07 20:09:51&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;92186967736289626455653340237612347519122832322882219156503603944984836874018&#34;,
+      &#34;price&#34;: 0.0938532116,
+      &#34;size&#34;: 10654.936381,
+      &#34;notional_usdc&#34;: 1000.0,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    }
+  ],
+  &#34;run_id&#34;: &#34;d78a13daa5a7d5f6&#34;,
+  &#34;config_hash&#34;: &#34;7c2bdbbe884a666c&#34;,
+  &#34;anomaly_score&#34;: 0.2832,
+  &#34;market_risk&#34;: {
+    &#34;score&#34;: 0.85,
+    &#34;source&#34;: &#34;category&#34;,
+    &#34;category&#34;: &#34;awards&#34;,
+    &#34;pattern&#34;: &#34;\\b(mvp|most valuable player|defensive player of the year|rookie of the year|coach of the year|sixth man|cy young|heisman|hart trophy|vezina|norris trophy|of the year)\\b&#34;,
+    &#34;field&#34;: &#34;question&#34;,
+    &#34;matched_text&#34;: &#34;MVP&#34;,
+    &#34;version&#34;: &#34;1.1&#34;
+  }
+}</pre>
+  <p class="muted">Re-derive this alert from the stored trades with the config stored for run d78a13daa5a7d5f6 (table <code>rule_runs</code>, config hash 7c2bdbbe884a666c).</p></details>
+
+</main>
+</body>
+</html>
