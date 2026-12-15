@@ -156,14 +156,18 @@ def evaluate(
     references: list[tuple[str, duckdb.DuckDBPyConnection]],
 ) -> dict[str, Any]:
     alerts = run_alerts(con, run_id)
-    ref_scores: list[float] = []
+    # Reference scores per rule: a case alert is ranked only against the same rule,
+    # since a rule that could not fire in the reference (e.g. rule 1 without wallet
+    # histories) has no population to be compared with.
+    ref_scores: dict[str, list[float]] = {}
     ref_runs = []
     for name, rcon in references:
         rid = latest_run(rcon)
         if rid:
-            scores = [a["score"] for a in run_alerts(rcon, rid)]
-            ref_scores += scores
-            ref_runs.append({"name": name, "run_id": rid, "alerts": len(scores)})
+            ref = run_alerts(rcon, rid)
+            for a in ref:
+                ref_scores.setdefault(a["rule_id"], []).append(a["score"])
+            ref_runs.append({"name": name, "run_id": rid, "alerts": len(ref)})
     out_cases = []
     for case in cases.cases:
         markets = []
@@ -176,8 +180,16 @@ def evaluate(
             on_outcome = [a for a in here if _bought_outcome(a) == cm.outcome]
             best = max(on_outcome, key=lambda a: a["score"], default=None)
             per_rule: dict[str, int] = {}
+            best_by_rule: dict[str, dict[str, Any]] = {}
             for a in on_outcome:
                 per_rule[a["rule_id"]] = per_rule.get(a["rule_id"], 0) + 1
+                pop = ref_scores.get(a["rule_id"], [])
+                b = best_by_rule.get(a["rule_id"])
+                if b is None or a["score"] > b["score"]:
+                    best_by_rule[a["rule_id"]] = {
+                        "score": round(a["score"], 4), "percentile": percentile(a["score"], pop),
+                        "reference_alerts": len(pop),
+                    }  # fmt: skip
             markets.append(
                 {
                     "condition_id": cm.condition_id,
@@ -189,7 +201,7 @@ def evaluate(
                     "alerts_on_outcome": per_rule,
                     "best_score": round(best["score"], 4) if best else None,
                     "best_rule": best["rule_id"] if best else None,
-                    "best_percentile": percentile(best["score"], ref_scores) if best else None,
+                    "best_by_rule": best_by_rule,
                     "rule2": rule2_view(con, loaded, cm.condition_id, cm.outcome) if m else None,
                 }
             )
@@ -201,7 +213,8 @@ def evaluate(
         "config_hash": loaded.config_hash,
         "case_file_version": cases.version,
         "references": ref_runs,
-        "reference_alerts": len(ref_scores),
+        "reference_alerts": sum(len(v) for v in ref_scores.values()),
+        "reference_alerts_by_rule": {k: len(v) for k, v in sorted(ref_scores.items())},
         "cases": out_cases,
         "cases_flagged": flagged,
     }
@@ -226,15 +239,21 @@ def render_markdown(report: dict[str, Any], disclaimer: str) -> str:
         "",
         f"**{report['cases_flagged']} of {n} cases** had at least one alert on the reported outcome.",
         "",
-        "| Case | Market | Alerts on outcome | Best score | Percentile vs reference |",
-        "|---|---|---|---:|---:|",
+        "Each case alert is ranked only against reference alerts of the same rule "
+        "(percentile: share of them scoring lower; – where the rule raised none in the reference).",
+        "",
+        "| Case | Market | Rule | Alerts on outcome | Best score | Percentile vs same rule |",
+        "|---|---|---|---:|---:|---:|",
     ]
     for c in report["cases"]:
         for m in c["markets"]:
-            rules = ", ".join(f"{k}: {v}" for k, v in m["alerts_on_outcome"].items()) or "none"
-            score = "–" if m["best_score"] is None else f"{m['best_score']:.2f}"
-            pct = "–" if m["best_percentile"] is None else f"{m['best_percentile']:.0f}"
-            lines.append(f"| {c['id']} | {m['question']} ({m['outcome']}) | {rules} | {score} | {pct} |")
+            q = f"{m['question']} ({m['outcome']})"
+            if not m["alerts_on_outcome"]:
+                lines.append(f"| {c['id']} | {q} | none | 0 | – | – |")
+            for rule, n_alerts in m["alerts_on_outcome"].items():
+                b = m["best_by_rule"][rule]
+                pct = "–" if b["percentile"] is None else f"{b['percentile']:.0f}"
+                lines.append(f"| {c['id']} | {q} | {rule} | {n_alerts} | {b['score']:.2f} | {pct} |")
     lines += ["", "## Per case", ""]
     for c in report["cases"]:
         lines += [f"### {c['id']}", "", c["summary"], "", "Sources: " + ", ".join(c["sources"]), ""]

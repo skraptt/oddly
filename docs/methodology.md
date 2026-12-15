@@ -125,6 +125,11 @@ closed inside the backfilled months.
   can score differently in a small and a large database. The evidence lists
   what was counted, so the score can always be re-derived.
 
+### Known cases
+
+A check against five publicly reported cases, with what it does and does not
+show, is in [known-cases.md](known-cases.md).
+
 ## Rule 3: improbable accuracy
 
 A wallet's *long-shot positions* are its held positions (at most half the

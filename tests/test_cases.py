@@ -61,7 +61,7 @@ def test_reports_which_cases_the_rules_flag(setup):
     assert rep["cases_flagged"] == 1
     caught, missed = (c["markets"][0] for c in rep["cases"])
     assert caught["alerts_on_outcome"] == {"pre_resolution_concentration": 1}
-    assert caught["best_percentile"] == 100.0  # above the one reference alert
+    assert caught["best_by_rule"]["pre_resolution_concentration"]["percentile"] == 100.0  # above the reference alert
     assert missed["best_score"] is None and missed["alerts_in_market"] == 0
 
 

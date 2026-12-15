@@ -181,6 +181,11 @@ controls, weighted to the 33,976 markets in the frame), detailed in
 - **Coordinated groups exist, but win as priced.** Rule 4 finds wallets that
   act together; on average they do not know more.
 
+**Known cases.** On five publicly reported cases (market level, no wallets
+named), the rules alerted on the reported outcome in four; both misses were
+bought above rule 2's 0.20 price ceiling. In the flagged markets many other
+wallets were flagged too. Details: [`docs/known-cases.md`](docs/known-cases.md).
+
 So the tool is a way to find and explain activity worth a look, ranked
 mostly by how plausible it is that a few people knew the outcome early. It
 does not detect wrongdoing, and its alerts should be read that way.
