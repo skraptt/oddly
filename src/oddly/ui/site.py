@@ -117,6 +117,8 @@ def _card(con: duckdb.DuckDBPyConnection, r: dict[str, Any], ctx: dict[str, Any]
             "cents": round(m["avg_entry_price"] * 100), "usdc": m["position_usdc"], "payout": m["payout_usdc"],
             "hours": m["hours_before_last_buy"],
         }  # fmt: skip
+        # The price shown, as odds ("5¢" -> "1 in 20"): the backtest found late long shots win about that often.
+        card["one_in"] = round(100 / card["cents"]) if card["cents"] > 0 else None
     else:
         card |= {
             "n_wallets": len(r["wallets"]), "shared_markets": m.get("shared_markets"),

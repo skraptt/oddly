@@ -94,6 +94,7 @@ def test_static_export_masks_wallets_and_links_relatively(tmp_path):
     assert 'class="spark"' in landing and "at 5¢" in landing and "won ✓" in landing and "3k</b>USDC in" in landing
     assert 'href="alerts/' in landing and "needs human review" in landing
     assert 'class="toggle"' in landing and "Bought 3k USDC of Yes at 5¢" in landing  # simple view
+    assert "Priced as about 1 in 20. Most bets like this lose." in landing  # base rate next to a win
     assert f'href="markets/{M}.html"' in alerts and 'href="../markets/' in alert
     assert 'href="../alerts.html?wallet=w-' in market and 'href="../alerts.html">' in alert
     assert "https://example.org" in alerts and "https://example.org" in landing and "<svg" in alert

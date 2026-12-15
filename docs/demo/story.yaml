@@ -12,6 +12,10 @@ stats:
   - {value: "6,000", label: "markets sampled, out of 34k"}
   - {value: "12.3%", label: "late long shots that won (12.1% expected)"}
   - {value: "0.27×", label: "last-hour long shots win vs what their price says"}
+cards_lede: >-
+  The highest-scoring alerts, one per market. These bets won, but most like them
+  lose: late long shots won 12.3% of the time, about what their prices said. A
+  flag means worth a look, not proof. Tap a card for every trade and threshold.
 findings_title: What the data says
 findings_lede: >-
   Lift = how often a group wins compared with what its prices implied. 1× means
