@@ -1,5 +1,7 @@
 # Oddly
 
+[![CI](https://github.com/skraptt/oddly/actions/workflows/ci.yml/badge.svg)](https://github.com/skraptt/oddly/actions/workflows/ci.yml)
+
 *Oddly well-timed trades on prediction markets.*
 
 Oddly is an open-source tool that scans public Polymarket trading data and flags activity
@@ -229,6 +231,12 @@ How fills become trade rows is documented in `src/oddly/ingest/backfill.py`.
 Reading straight from `hf://` needs DuckDB's `httpfs` extension (downloaded from
 `extensions.duckdb.org` on first use). For large backfills, mirror the files you
 need locally and pass `--source`.
+
+## Contributing
+
+Issues, new rules and better controls are welcome. See
+[`CONTRIBUTING.md`](CONTRIBUTING.md) for the set-up, the ground rules and good
+places to start.
 
 ## Licence
 
