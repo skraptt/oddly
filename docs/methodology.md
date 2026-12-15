@@ -145,6 +145,48 @@ of single trade features, not small ones.
   10k+ USDC effect is gone (lift 0.80) and entries below 0.05 are no longer
   clear of the overall rate (6.96, 90%: 0.83–12.61).
 
+### Candidate: late large buys at 0.20–0.50
+
+Rule 2 only covers entries below 0.20. A candidate rule would cover the next
+band: large buys at 0.20–0.50 within 48h before the deciding time, where that
+side then wins. `oddly compare-strata --entry-price 0.20 0.50` measures the
+same positions, both outcomes, on the same 264 surprise + 1,500 control
+markets, with the same bootstrap and Holm correction (19 comparisons).
+
+2,588 positions, 1,177 won; weighted win rate 33.7% against 35.5% implied,
+**lift 0.95** (90%: 0.78–1.12). A group this size would need a lift of about
+1.32 to be told apart from 1.
+
+| Bucket | Lift | vs rest (90%) | p (Holm) | Verdict |
+|---|---:|---|---:|---|
+| Position 10k+ USDC | 1.01 | 1.07 (0.77–1.35) | 1.00 | No difference |
+| Position 2k–10k USDC | 1.02 | 1.09 (0.93–1.23) | 1.00 | No difference |
+| Last buy < 1h before | 0.92 | 0.97 (0.66–1.37) | 1.00 | No difference |
+| Position ≥ 50% of the window's buying | 0.92 | 0.97 (0.72–1.30) | 1.00 | No difference |
+| High market-risk tier | 1.22 | 1.62 (1.11–2.26) | 0.58 | Does not survive correction |
+| Wallet won such a position in another sampled event | 1.23 | 1.44 (1.18–1.75) | **0.038** | Holds, but rests on a few events (below) |
+| No such positions elsewhere | 0.82 | 0.68 (0.55–0.82) | **0.038** | The other side of the same split |
+
+**Size, timing and share say nothing in this band.** Large late buys at
+0.20–0.50 win as often as their prices imply, whatever their size. A rule
+built on them would flag winners at the base rate. **The candidate is not
+added.**
+
+**The repeat split is the same signal as rule 3, and fragile.** 657
+positions from 230 wallets in 203 markets fall in "won elsewhere". Five
+events carry 74% of the excess wins (a monthly "who will he talk to" market,
+a papal conclave, a ceasefire, a caucus runner-up, a strike date). Dropping
+them leaves lift 1.07; dropping the top five wallets leaves 1.16. In the
+control stratum alone the bucket's lift is 1.05. What remains looks like
+traders with a good record in a few event families, which rule 3 already
+measures across markets. It is not a reason for a new rule.
+
+**Leave-one-event-out.** The "elsewhere" buckets now ignore other markets of
+the same event: sibling markets ("by June" / "by July") resolve together, and
+counting them would let a bucket predict its own outcome. In the < 0.20 band
+the change is small (won elsewhere: 1.21, vs rest 1.21, p 0.46); the 0.20–0.50
+result above already uses it and was the same under the old rule (lift 1.24).
+
 ### Complete markets only
 
 Rules 1 and 2 read a market's whole trade flow (its median trade, its price

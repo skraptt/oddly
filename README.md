@@ -199,6 +199,10 @@ controls, weighted to the 33,976 markets in the frame), detailed in
   losing positions were loaded. Each feature bucket is tested against the
   rest with a market-level bootstrap and corrected for the 16 comparisons
   made (Holm); none that points to an informed-looking position holds.
+- **Large late buys at 0.20–0.50 win as priced too** (lift 0.95 over 2,588
+  positions; 10k+ USDC: 1.01), so a rule for that band was tested and not
+  added. Wallets that won such a position in another event did better (lift
+  1.23), but five events carry most of it.
 - **Last-hour long shots lose:** lift 0.27, the one comparison that holds
   after correction (Holm p = 0.016). Timing therefore carries no weight in
   rule 2's score.
