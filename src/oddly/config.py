@@ -7,8 +7,38 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel, Field
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_SOURCES = PROJECT_ROOT / "config" / "sources.yaml"
+PACKAGE_DIR = Path(__file__).resolve().parent
+BUNDLED_CONFIG = PACKAGE_DIR / "defaults"  # config/*.yaml, copied in when the wheel is built
+_CHECKOUT = PACKAGE_DIR.parents[1]
+IN_CHECKOUT = (_CHECKOUT / "pyproject.toml").is_file() and (_CHECKOUT / "config").is_dir()
+
+# Where config/ overrides and data/ live: the repository in a source checkout, the working
+# directory for an installed package (in Docker: the mounted /work).
+PROJECT_ROOT = _CHECKOUT if IN_CHECKOUT else Path.cwd()
+
+CONFIG_FILES = ("sources.yaml", "rules.yaml", "frame.yaml", "known_cases.yaml")
+
+
+def config_file(name: str) -> Path:
+    """config/<name> under PROJECT_ROOT if present (a checkout, or `oddly init`), else the bundled default."""
+    local = PROJECT_ROOT / "config" / name
+    return local if local.is_file() else BUNDLED_CONFIG / name
+
+
+def init_config(target: Path) -> list[Path]:
+    """Copy the bundled defaults into target/config for editing; never overwrite a file."""
+    out = target / "config"
+    out.mkdir(parents=True, exist_ok=True)
+    written = []
+    for name in CONFIG_FILES:
+        dest = out / name
+        if not dest.exists():
+            dest.write_text(config_file(name).read_text())
+            written.append(dest)
+    return written
+
+
+DEFAULT_SOURCES = config_file("sources.yaml")
 
 
 class ApiSettings(BaseModel):

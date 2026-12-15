@@ -32,10 +32,10 @@ from urllib.parse import urlsplit
 import yaml
 from pydantic import BaseModel, ConfigDict
 
-from oddly.config import PROJECT_ROOT
+from oddly.config import config_file
 from oddly.ingest.normalize import market_from_gamma
 
-DEFAULT_FRAME = PROJECT_ROOT / "config" / "frame.yaml"
+DEFAULT_FRAME = config_file("frame.yaml")
 
 
 class FrameConfig(BaseModel):

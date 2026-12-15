@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 from oddly import db
-from oddly.config import PROJECT_ROOT, load_sources
+from oddly.config import PROJECT_ROOT, config_file, init_config, load_sources
 from oddly.ingest.backfill import run_backfill
 from oddly.ingest.cache import RawCache
 from oddly.ingest.data_api import DataApiClient
@@ -34,6 +34,9 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--db", default=None, help="DuckDB path (default from config)")
     p.add_argument("-v", "--verbose", action="store_true")
     sub = p.add_subparsers(dest="cmd", required=True)
+
+    it = sub.add_parser("init", help="copy the default config files into DIR/config for editing")
+    it.add_argument("dir", nargs="?", default=".", help="default: the current directory")
 
     m = sub.add_parser("ingest-market", help="market metadata + taker trades from the APIs")
     m.add_argument("condition_ids", nargs="*")
@@ -138,7 +141,7 @@ def main(argv: list[str] | None = None) -> None:
     )  # fmt: skip
 
     ec = sub.add_parser("eval-cases", help="check whether the rules flag publicly reported cases (market level)")
-    ec.add_argument("--cases", default=str(PROJECT_ROOT / "config" / "known_cases.yaml"))
+    ec.add_argument("--cases", default=str(config_file("known_cases.yaml")))
     ec.add_argument("--reference", action="append", default=[], metavar="NAME=DB",
                     help="database whose latest run's alerts the case scores are ranked against (repeatable)")
     ec.add_argument("--out", default=str(PROJECT_ROOT / "data" / "reports" / "cases"))
@@ -162,6 +165,13 @@ def main(argv: list[str] | None = None) -> None:
 
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING)
+    if args.cmd == "init":
+        target = Path(args.dir)
+        written = init_config(target)
+        for f in written:
+            print(f"wrote {f}")
+        print(f"{len(written)} new file(s) in {target / 'config'}; existing files were left as they are")
+        return
     cfg = load_sources(args.config) if args.config else load_sources()
     if args.cmd == "compare-strata":
         _compare_strata(args, p)

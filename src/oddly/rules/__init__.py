@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from oddly.config import PROJECT_ROOT
+from oddly.config import config_file
 from oddly.rules.base import Rule, RuleConfig, RunWindow
 from oddly.rules.coordinated import CoordinatedWallets
 from oddly.rules.fresh_wallet import FreshWalletSingleMarket
@@ -15,7 +15,7 @@ from oddly.rules.improbable_accuracy import ImprobableAccuracy
 from oddly.rules.pre_resolution import PreResolutionConcentration
 from oddly.scoring.market_risk import MarketRiskConfig
 
-DEFAULT_RULES = PROJECT_ROOT / "config" / "rules.yaml"
+DEFAULT_RULES = config_file("rules.yaml")
 
 REGISTRY: dict[str, type[Rule]] = {
     r.rule_id: r for r in (FreshWalletSingleMarket, PreResolutionConcentration, ImprobableAccuracy, CoordinatedWallets)
