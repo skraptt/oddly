@@ -123,7 +123,7 @@
   <h1>{{ story.headline or "Flagged Polymarket activity, explained." }}</h1>
   {% if story.subhead %}<p>{{ story.subhead }}</p>{% endif %}
   <a class="btn primary" href="#cards">See flagged trades</a>
-  <a class="btn ghost" href="#findings">What the data says</a>
+  <a class="btn ghost" href="#findings">{{ story.findings_title or "What the data says" }}</a>
 </header>
 
 {% if story.stats %}<div class="stats">

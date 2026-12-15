@@ -41,9 +41,10 @@ class GammaClient:
         closed: bool | None = None,
         end_date_min: str | None = None,
         end_date_max: str | None = None,
+        volume_num_min: float | None = None,
         refresh: bool = False,
     ) -> Iterator[dict[str, Any]]:
-        """Walk `/markets/keyset` with the given filters."""
+        """Walk `/markets/keyset` with the given filters (None leaves a filter out of the URL)."""
         cursor: str | None = None
         while True:
             params: dict[str, Any] = {
@@ -51,6 +52,7 @@ class GammaClient:
                 "closed": None if closed is None else str(closed).lower(),
                 "end_date_min": end_date_min,
                 "end_date_max": end_date_max,
+                "volume_num_min": None if volume_num_min is None else f"{volume_num_min:g}",
                 "after_cursor": cursor,
             }
             body = self.http.get("/markets/keyset", params, refresh=refresh)

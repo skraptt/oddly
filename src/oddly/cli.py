@@ -93,6 +93,15 @@ def main(argv: list[str] | None = None) -> None:
     bt.add_argument("--out", default=None, help="report directory (default data/reports/<run_id>)")
     bt.add_argument("--top", type=int, default=20, help="rows in the top markets/wallets tables")
 
+    lv = sub.add_parser("live", help="daily review queue: screen recently resolved markets, load surprises, run the rules")
+    lv.add_argument("--days", type=int, default=7, help="markets whose end date is in the last N days")
+    lv.add_argument("--now", default=None, help="ISO date-time to use as 'now' (default: current UTC time)")
+    lv.add_argument("--max-scan", type=int, default=None, help="at most this many price-history requests")
+    lv.add_argument("--rules", default=None, help="rules.yaml (default config/rules.yaml)")
+    lv.add_argument("--frame-config", default=None, help="frame.yaml (default config/frame.yaml)")
+    lv.add_argument("--story-template", default=None, help="live story with {placeholders} (docs/demo/live.yaml)")
+    lv.add_argument("--story-out", default=None, help="write the filled story here, for export-site --story")
+
     bf = sub.add_parser("build-frame", help="list the markets a backtest speaks for and draw a seeded sample")
     bf.add_argument("--end-from", required=True, help="market end date from, YYYY-MM-DD")
     bf.add_argument("--end-to", required=True, help="market end date to, YYYY-MM-DD (inclusive)")
@@ -214,6 +223,10 @@ def main(argv: list[str] | None = None) -> None:
         if args.cmd == "build-frame":
             _build_frame(args, cfg, cache, stack)
             return
+        if args.cmd == "live":
+            _live(args, cfg, cache, stack, con, data_api)
+            print(f"HTTP requests sent: {data_http.requests_sent} (data api)")
+            return
         if args.cmd == "ingest-market":
             if args.from_file:
                 args.condition_ids += [
@@ -318,6 +331,41 @@ def _find_surprises(args, cfg, cache, data_api, stack) -> None:
         controls = sample_controls(others, args.controls, args.seed)
         save_controls(args.save_controls, controls, seed=args.seed, scanned=scanned, surprises=len(found))
         print(f"{len(controls)} control markets (seed {args.seed}) saved to {args.save_controls} (+ .json)")
+
+
+def _live(args, cfg, cache, stack, con, data_api) -> None:
+    from datetime import UTC, datetime
+
+    from oddly.backtest.frame import load_frame_config
+    from oddly.ingest.gamma import GammaClient
+    from oddly.live import run_live
+    from oddly.rules import load_rules
+
+    gamma_http = stack.enter_context(CachedJsonClient(
+        cfg.gamma_api.base_url, cache,
+        min_interval_seconds=cfg.gamma_api.min_interval_seconds, max_retries=cfg.gamma_api.max_retries,
+    ))  # fmt: skip
+    gamma = GammaClient(gamma_http, cfg.gamma_api.page_size, cfg.gamma_api.condition_ids_per_request)
+    loaded = load_rules(args.rules) if args.rules else load_rules()
+    frame_cfg, _ = load_frame_config(args.frame_config) if args.frame_config else load_frame_config()
+    now = datetime.fromisoformat(args.now) if args.now else datetime.now(UTC).replace(tzinfo=None)
+    r = run_live(con, gamma, data_api, loaded, frame_cfg, now=now, days=args.days, max_scan=args.max_scan)
+    print(f"listed {r.listed}, in frame {r.in_frame} ({r.already_scanned} scanned before), "
+          f"screened {r.scanned}, surprises {len(r.surprises)}")  # fmt: skip
+    for k, v in sorted(r.skipped.items()):
+        print(f"  not in frame: {k}: {v}")
+    print(f"run {r.run.run_id} (rules config {r.run.config_hash}): "
+          + ", ".join(f"{k} {v}" for k, v in r.run.per_rule.items()))  # fmt: skip
+    if args.story_template and args.story_out:
+        import yaml
+
+        from oddly.live import fill_story, live_numbers
+
+        story = fill_story(yaml.safe_load(Path(args.story_template).read_text()),
+                           live_numbers(con, r.run, days=args.days, now=now))  # fmt: skip
+        Path(args.story_out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.story_out).write_text(yaml.safe_dump(story, sort_keys=False, allow_unicode=True))
+        print(f"story: {args.story_out}")
 
 
 def _build_frame(args, cfg, cache, stack) -> None:

@@ -1,0 +1,41 @@
+# Landing page of the live review queue. `oddly live --story-template docs/demo/live.yaml
+# --story-out <file>` fills the {placeholders} after each run; pass the result to
+# `oddly export-site --story`. Placeholders: {updated} {days} {screened} {surprises}
+# {alerts} {markets_flagged} {config_hash}.
+title: Oddly · Live review queue
+headline: Just resolved, worth a look
+subhead: >-
+  Every day Oddly screens newly resolved Polymarket markets and runs the same
+  rules as the backtest. Updated {updated} UTC.
+stats:
+  - {value: "{screened}", label: "markets screened so far"}
+  - {value: "{surprises}", label: "where the winner was a long shot shortly before"}
+  - {value: "{alerts}", label: "flagged positions, in {markets_flagged} markets"}
+cards_title: Flagged for review
+cards_lede: >-
+  Highest-scoring alert per market. Most bets like these lose; in the backtest,
+  late long shots won about as often as their prices said. A flag means worth a
+  look, not proof, and never says who is behind a wallet.
+findings_title: How to read this
+findings_lede: >-
+  What the queue covers, and what the backtest says about it.
+findings:
+  - big: "{days} days"
+    title: Recently resolved only
+    text: >-
+      Markets whose end date is in the last {days} days, with enough volume, and not
+      sports games or recurring price and weather series: the same markets the
+      backtest covered.
+  - big: "< 0.20"
+    title: Only surprises are loaded
+    text: >-
+      Rule 2 can only fire where the winner traded below 0.20 shortly before the
+      outcome became known, so only those markets' trades are loaded.
+  - big: "1 of 19"
+    title: Most signals do not hold
+    text: >-
+      In the backtest only one feature survived correction for the number of tests:
+      last-hour long shots lose. Read every alert's evidence, not just its score.
+footer: >-
+  Rules config {config_hash}. Every alert links to its trades, thresholds and the
+  rule that fired. Wallets are pseudonymised.
