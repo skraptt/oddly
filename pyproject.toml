@@ -1,6 +1,6 @@
 [project]
 name = "oddly-detector"
-version = "0.1.0"
+version = "0.2.0"
 description = "Explainable, rule-based anomaly detection on public Polymarket trading data"
 readme = "README.md"
 authors = [{ name = "skraptt" }]

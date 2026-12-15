@@ -14,8 +14,9 @@ explanation (luck, public information read quickly, hedging elsewhere). Wallets
 stay pseudonymous addresses: the tool does not try to link them to people.
 Oddly is an independent project, not affiliated with Polymarket.
 
-**Status:** v0.1.0, the first public release. All four rules, the market
-outcome-risk score, the backtest tools and a read-only dashboard work. What
+**Status:** v0.2.0. All four rules, the market outcome-risk score, the
+backtest tools, a read-only dashboard and a daily live review queue work;
+install with `pip install oddly-detector` or Docker. What
 the backtests found, and how every threshold was chosen, is in
 [`docs/methodology.md`](https://github.com/skraptt/oddly/blob/main/docs/methodology.md); the short version is under
 [What the backtests found](#what-the-backtests-found).
