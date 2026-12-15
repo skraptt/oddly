@@ -1,0 +1,3232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert c1cc3717326c4f698639 · Oddly</title>
+
+<style>
+  :root { --fg:#1d2330; --muted:#6b7385; --line:#e3e6ec; --bg:#fafbfc; --accent:#2f5bd3; --warn:#b4541a; --brand:#fbf86f; --on-brand:#0f1012; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  header { padding:12px 24px; border-bottom:1px solid var(--line); background:#fff; display:flex; gap:24px; align-items:baseline; }
+  header a.brand { font-weight:800; letter-spacing:-.02em; color:var(--on-brand); background:var(--brand); text-decoration:none;
+                   padding:2px 10px; border-radius:6px; }
+  header a:not(.brand) { font-size:13px; }
+  main { padding:16px 24px 48px; max-width:1280px; }
+  a { color:var(--accent); }
+  .notice { background:#fff7ec; border:1px solid #f1d7b6; color:#6b3f12; padding:8px 12px; border-radius:6px; margin-bottom:16px; }
+  .muted { color:var(--muted); }
+  table { border-collapse:collapse; width:100%; background:#fff; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; overflow-wrap:anywhere; }
+  .mono a, .nw { white-space:nowrap; }
+  details > summary { cursor:pointer; }
+  form.filters { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:12px; }
+  form.filters label { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:2px; }
+  input, select { font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:4px; background:#fff; }
+  .grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:16px; }
+  .card h2 { font-size:15px; margin:0 0 8px; }
+  .score { font-size:28px; font-weight:600; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; background:#eef1f8; font-size:12px; }
+  .bar { height:6px; background:#eef1f8; border-radius:3px; overflow:hidden; min-width:80px; }
+  .bar > span { display:block; height:100%; background:var(--accent); }
+  pre { background:#f4f5f8; padding:10px; border-radius:6px; overflow:auto; max-height:420px; }
+  svg.chart { width:100%; height:auto; background:#fff; }
+  svg .grid { stroke:#eef0f4; } svg .axis, svg .vlabel { fill:var(--muted); font-size:11px; }
+  svg .ctitle { fill:var(--fg); font-size:12px; font-weight:600; }
+  svg .price { fill:none; stroke:var(--accent); stroke-width:1.4; }
+  svg .marker { fill:var(--warn); stroke:#fff; stroke-width:1; }
+  svg .vline { stroke:#8a93a6; stroke-dasharray:4 3; } svg .vline.deciding_time { stroke:var(--warn); }
+  .pager { display:flex; gap:12px; align-items:center; margin-top:10px; }
+  .htmx-request { opacity:.6; transition:opacity .2s; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">Oddly</a>
+  <span class="muted">Flagged activity requires review. It is not a finding of wrongdoing.</span>
+  <a href="../">Backtest</a><a href="https://github.com/skraptt/oddly">GitHub</a>
+</header>
+<main>
+
+
+<p><a href="../alerts.html">← all alerts</a></p>
+<div class="notice">Flagged activity is a pattern that requires human review, not a finding of wrongdoing. Luck, fast reading of public news and hedging elsewhere produce the same patterns. Wallets are pseudonymous addresses; no attempt is made to identify who controls them.</div>
+<div class="card">
+  <div style="display:flex; gap:32px; align-items:baseline; flex-wrap:wrap">
+    <div><div class="muted">Score</div><div class="score">0.160</div>
+      <div class="muted">rule 0.266 × market risk 0.60</div></div>
+    <div><div class="muted">Rule</div><div><span class="pill">pre_resolution_concentration</span> v1.4</div></div>
+    <div><div class="muted">Market</div><div><a href="../markets/0x105ccac0fac2e56f3ec455ef19e6ee42aa2d8a8edd07a18038b89555385463ca.html">Will Elon Musk post 380-399 tweets from December 4 to December 11, 2026?</a></div>
+      <div class="muted">resolved: Yes 2026-12-11 19:04:01</div></div>
+  </div>
+  <p>Bought 702 USDC of &#39;Yes&#39; at an average 0.130 (implied 13.0%) between 37.7h and 2.7h before the deciding time (price: winner traded &gt;= 0.9 from here until resolution); that outcome won (payout 5,424 USDC). The wallet also has 1 late long-shot position(s) in other loaded markets: 1 won, 0.1 expected from their prices.</p>
+  <p class="muted mono">alert c1cc3717326c4f698639 · run d53e3630716469cf · config c7472b282d257f65 · created 2026-12-15 20:20:22</p>
+</div>
+
+<div class="card"><svg class="chart" viewBox="0 0 900 280" role="img" aria-label="Price of &#x27;Yes&#x27; (dots: trades in this alert)" xmlns="http://www.w3.org/2000/svg"><text x="44" y="14" class="ctitle">Price of &#x27;Yes&#x27; (dots: trades in this alert)</text><line x1="44" x2="888" y1="252.0" y2="252.0" class="grid"/><text x="38" y="256.0" class="axis" text-anchor="end">0</text><line x1="44" x2="888" y1="194.5" y2="194.5" class="grid"/><text x="38" y="198.5" class="axis" text-anchor="end">0.25</text><line x1="44" x2="888" y1="137.0" y2="137.0" class="grid"/><text x="38" y="141.0" class="axis" text-anchor="end">0.5</text><line x1="44" x2="888" y1="79.5" y2="79.5" class="grid"/><text x="38" y="83.5" class="axis" text-anchor="end">0.75</text><line x1="44" x2="888" y1="22.0" y2="22.0" class="grid"/><text x="38" y="26.0" class="axis" text-anchor="end">1</text><text x="44.0" y="272" class="axis" text-anchor="start">2026-12-07 02:45</text><text x="888.0" y="272" class="axis" text-anchor="end">2026-12-11 19:04</text><line x1="863.7" x2="863.7" y1="22" y2="252" class="vline deciding_time"><title>deciding time</title></line><text x="859.7" y="32" class="vlabel" text-anchor="end">deciding time</text><line x1="888.0" x2="888.0" y1="22" y2="252" class="vline resolved_at"><title>resolved</title></line><text x="884.0" y="45" class="vlabel" text-anchor="end">resolved</text><polyline points="44.0,224.6 62.4,226.0 72.9,225.1 75.0,222.2 77.8,224.4 78.6,222.1 78.7,222.1 108.2,220.6 110.5,220.0 111.3,218.4 112.0,216.5 112.0,217.5 120.8,217.9 125.9,218.4 151.8,216.8 157.0,216.4 157.8,216.3 158.1,216.3 158.3,219.4 158.3,216.3 161.1,216.6 162.3,216.1 162.3,216.1 166.4,216.3 166.8,221.7 171.4,218.2 171.6,219.0 173.1,215.2 173.8,217.0 177.3,218.8 188.8,216.9 188.8,215.9 191.2,216.5 196.3,216.2 205.3,215.4 210.7,215.2 225.9,215.2 226.7,215.0 238.1,214.2 241.3,215.0 244.3,215.2 247.0,215.2 247.1,215.2 247.7,218.2 249.8,218.0 251.2,219.3 251.5,220.6 253.1,216.6 254.5,215.9 255.1,214.3 256.3,216.6 256.3,216.3 257.6,216.3 258.4,214.0 259.6,214.7 260.0,214.0 261.8,214.5 262.4,212.4 263.7,211.5 265.1,211.5 267.3,212.1 267.3,211.0 267.5,210.5 269.2,210.6 275.1,210.7 275.1,210.4 275.2,211.0 281.5,212.3 286.0,212.5 286.4,213.2 299.0,213.4 299.3,215.0 301.0,213.7 302.6,213.0 304.3,212.7 305.2,212.2 308.5,212.0 310.0,211.5 321.2,217.0 321.2,215.0 326.2,220.1 326.7,220.7 327.3,220.3 328.1,220.9 331.8,216.1 332.0,217.5 333.8,215.6 335.6,216.6 335.6,216.6 336.3,217.0 337.3,215.7 342.3,215.4 342.3,215.2 344.1,216.8 348.0,216.3 348.0,215.6 349.9,215.2 349.9,215.2 349.9,215.2 356.7,216.3 358.0,214.6 361.3,213.3 363.0,212.9 369.8,212.9 372.0,213.1 373.2,210.4 383.1,212.1 383.9,215.9 383.9,212.3 395.0,209.9 403.5,211.0 408.0,207.4 410.5,208.1 414.3,206.3 415.7,207.8 416.1,209.4 423.7,207.9 428.2,206.0 428.4,204.4 433.6,201.4 434.5,201.2 437.5,200.3 438.2,200.2 441.1,200.5 444.0,200.5 444.7,200.2 446.0,200.2 447.2,200.3 448.3,202.8 449.8,201.4 451.3,200.3 451.5,200.2 452.5,202.8 452.8,200.7 457.2,200.2 458.2,200.2 462.2,201.0 462.2,200.2 473.4,200.2 475.2,200.5 476.4,200.5 479.0,200.5 481.8,200.3 482.3,200.5 482.3,200.5 485.4,200.2 485.4,200.5 489.2,200.2 491.3,191.5 491.7,195.7 491.7,190.2 494.3,192.4 497.4,194.5 502.6,194.9 505.9,191.4 508.9,192.5 511.7,192.1 513.6,190.8 515.5,194.0 521.4,195.7 522.0,196.7 527.9,196.2 528.2,194.5 530.9,192.2 532.1,194.6 533.2,194.9 540.2,197.6 540.2,197.1 540.2,198.0 545.6,200.9 546.6,198.9 549.7,199.6 549.8,200.3 551.5,194.8 551.5,194.5 552.8,197.1 553.1,196.2 556.7,197.3 557.0,197.1 558.3,197.3 561.0,203.6 563.9,204.5 564.7,206.9 565.0,205.8 570.5,206.0 572.0,204.7 572.5,206.0 574.3,204.6 580.0,206.5 580.6,207.2 582.1,212.9 582.1,210.1 583.9,213.1 583.9,212.4 584.6,214.4 593.4,214.3 594.4,214.0 598.5,213.4 598.7,214.3 598.9,213.4 599.1,213.4 600.7,214.3 601.9,214.5 602.6,214.5 605.9,214.5 607.0,214.5 611.2,215.7 611.6,216.3 613.2,220.1 617.9,222.7 618.1,224.5 618.3,225.7 619.9,226.6 623.1,225.5 624.5,215.2 624.6,207.6 625.1,203.7 627.0,211.0 627.5,207.6 627.9,208.5 629.6,209.4 630.2,201.6 630.8,206.4 631.8,207.1 632.0,212.4 633.4,207.6 634.6,207.1 634.6,205.3 636.6,183.0 637.2,184.2 637.9,187.6 639.3,191.4 639.8,189.1 644.0,190.6 645.8,196.6 646.8,193.7 647.2,193.6 649.2,195.5 650.3,194.0 656.8,194.5 663.7,191.5 664.1,194.7 665.6,192.0 667.0,194.9 668.3,192.9 670.1,195.8 672.2,196.5 676.3,199.1 676.3,198.4 676.3,198.3 679.0,195.7 681.6,197.7 683.5,192.7 684.7,197.1 687.8,195.8 688.2,197.4 692.2,198.1 692.3,198.2 693.6,195.3 693.7,195.7 694.5,197.5 697.0,200.2 697.8,201.6 700.7,190.1 701.1,186.2 701.5,185.3 703.2,196.1 704.5,195.7 704.5,189.6 704.7,185.3 706.2,190.2 707.9,192.4 709.2,193.9 709.4,189.7 710.4,195.7 713.1,200.9 713.7,201.4 715.4,202.4 717.0,204.6 719.6,207.4 720.3,208.5 720.5,207.4 727.5,210.6 729.1,213.2 730.4,210.4 730.9,210.2 732.0,214.5 735.4,214.3 737.2,206.1 737.2,203.5 738.2,211.5 738.8,211.4 739.5,213.6 742.7,210.7 746.0,210.1 746.3,213.0 749.9,215.0 752.0,217.0 755.3,219.6 758.3,220.7 759.2,224.1 761.9,221.5 763.9,225.5 767.3,224.4 768.3,224.9 769.6,227.1 770.9,228.4 773.3,233.1 774.7,233.0 775.9,212.0 777.0,232.9 777.7,224.4 778.9,233.6 779.1,230.4 781.4,232.7 782.3,234.6 782.3,234.3 784.0,234.5 784.3,235.7 787.2,235.9 789.4,238.8 789.9,239.3 791.2,241.1 791.2,239.4 793.5,239.6 794.2,222.8 795.4,242.8 795.4,242.8 796.0,243.4 798.9,245.1 800.2,246.0 801.9,247.1 802.3,230.5 802.3,243.9 805.1,223.9 805.5,235.5 807.5,217.5 808.4,224.4 808.7,228.3 809.3,228.5 809.8,201.4 811.6,222.8 811.8,226.7 813.9,224.9 814.6,233.1 815.0,230.5 815.2,230.2 817.6,235.4 819.1,233.2 819.2,235.7 821.1,231.7 822.6,235.7 823.7,231.0 824.7,233.2 826.9,234.2 827.3,228.6 827.5,228.7 827.7,232.2 827.7,234.4 830.3,230.8 831.0,232.5 831.5,234.5 832.1,229.0 832.1,231.1 834.9,230.8 838.1,231.1 838.5,234.3 840.3,212.2 840.3,220.4 840.4,223.2 842.8,226.6 843.5,196.1 843.5,198.6 843.6,205.5 844.4,206.4 844.9,129.2 846.3,161.7 846.8,175.8 847.1,181.2 847.3,138.4 849.6,163.7 849.9,153.0 851.4,182.1 852.7,65.8 852.9,116.8 853.2,124.3 853.4,60.7 854.4,141.4 856.2,129.8 856.3,137.5 857.6,191.2 858.0,41.7 859.4,79.5 859.5,84.1 861.2,114.0 861.3,29.1 862.5,47.3 862.6,38.7 863.4,72.0 864.6,23.3 865.7,24.1 865.8,23.8 866.0,27.8 868.4,22.5 868.8,22.5 869.2,22.2 869.7,22.2 872.4,22.2 873.9,22.2 876.0,22.2 876.3,22.2 879.1,22.2 881.5,22.2 882.0,22.2 883.2,22.2 888.0,22.2" class="price"/><circle cx="580.6" cy="208.3" r="4" class="marker flagged"><title>BUY 5 USDC of Yes @ 0.190 (w-c2fbc04f, 2026-12-10 02:10:07)</title></circle><circle cx="581.9" cy="210.6" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.180 (w-c2fbc04f, 2026-12-10 02:20:07)</title></circle><circle cx="582.0" cy="210.6" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.180 (w-c2fbc04f, 2026-12-10 02:21:07)</title></circle><circle cx="582.1" cy="212.9" r="4" class="marker flagged"><title>BUY 9 USDC of Yes @ 0.170 (w-c2fbc04f, 2026-12-10 02:21:22)</title></circle><circle cx="583.9" cy="212.9" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.170 (w-c2fbc04f, 2026-12-10 02:36:07)</title></circle><circle cx="606.2" cy="214.3" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.164 (w-c2fbc04f, 2026-12-10 05:34:10)</title></circle><circle cx="611.8" cy="217.7" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.149 (w-c2fbc04f, 2026-12-10 06:19:09)</title></circle><circle cx="611.9" cy="218.0" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.148 (w-c2fbc04f, 2026-12-10 06:19:54)</title></circle><circle cx="612.0" cy="219.3" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.142 (w-c2fbc04f, 2026-12-10 06:20:24)</title></circle><circle cx="612.3" cy="218.4" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.146 (w-c2fbc04f, 2026-12-10 06:22:39)</title></circle><circle cx="617.9" cy="222.8" r="4" class="marker flagged"><title>BUY 3 USDC of Yes @ 0.127 (w-c2fbc04f, 2026-12-10 07:07:24)</title></circle><circle cx="618.0" cy="222.6" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.128 (w-c2fbc04f, 2026-12-10 07:08:24)</title></circle><circle cx="618.3" cy="223.5" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.124 (w-c2fbc04f, 2026-12-10 07:10:54)</title></circle><circle cx="618.4" cy="224.4" r="4" class="marker flagged"><title>BUY 3 USDC of Yes @ 0.120 (w-c2fbc04f, 2026-12-10 07:11:09)</title></circle><circle cx="620.3" cy="225.3" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.116 (w-c2fbc04f, 2026-12-10 07:26:24)</title></circle><circle cx="623.1" cy="222.6" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.128 (w-c2fbc04f, 2026-12-10 07:48:42)</title></circle><circle cx="623.1" cy="217.7" r="4" class="marker flagged"><title>BUY 5 USDC of Yes @ 0.149 (w-c2fbc04f, 2026-12-10 07:48:54)</title></circle><circle cx="623.7" cy="218.0" r="4" class="marker flagged"><title>BUY 7 USDC of Yes @ 0.148 (w-c2fbc04f, 2026-12-10 07:53:45)</title></circle><circle cx="623.8" cy="217.5" r="4" class="marker flagged"><title>BUY 7 USDC of Yes @ 0.150 (w-c2fbc04f, 2026-12-10 07:54:24)</title></circle><circle cx="624.1" cy="217.5" r="4" class="marker flagged"><title>BUY 14 USDC of Yes @ 0.150 (w-c2fbc04f, 2026-12-10 07:57:21)</title></circle><circle cx="624.5" cy="216.3" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.155 (w-c2fbc04f, 2026-12-10 07:59:55)</title></circle><circle cx="624.6" cy="210.6" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.180 (w-c2fbc04f, 2026-12-10 08:00:55)</title></circle><circle cx="624.6" cy="208.3" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.190 (w-c2fbc04f, 2026-12-10 08:01:09)</title></circle><circle cx="625.4" cy="206.2" r="4" class="marker flagged"><title>BUY 4 USDC of Yes @ 0.199 (w-c2fbc04f, 2026-12-10 08:07:24)</title></circle><circle cx="625.5" cy="208.1" r="4" class="marker flagged"><title>BUY 9 USDC of Yes @ 0.191 (w-c2fbc04f, 2026-12-10 08:07:54)</title></circle><circle cx="625.5" cy="209.9" r="4" class="marker flagged"><title>BUY 10 USDC of Yes @ 0.183 (w-c2fbc04f, 2026-12-10 08:08:10)</title></circle><circle cx="627.8" cy="206.9" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.196 (w-c2fbc04f, 2026-12-10 08:26:24)</title></circle><circle cx="627.8" cy="208.3" r="4" class="marker flagged"><title>BUY 5 USDC of Yes @ 0.190 (w-c2fbc04f, 2026-12-10 08:26:39)</title></circle><circle cx="630.0" cy="209.2" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.186 (w-c2fbc04f, 2026-12-10 08:44:24)</title></circle><circle cx="631.4" cy="206.7" r="4" class="marker flagged"><title>BUY 5 USDC of Yes @ 0.197 (w-c2fbc04f, 2026-12-10 08:54:55)</title></circle><circle cx="631.9" cy="207.4" r="4" class="marker flagged"><title>BUY 3 USDC of Yes @ 0.194 (w-c2fbc04f, 2026-12-10 08:59:10)</title></circle><circle cx="631.9" cy="207.8" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.192 (w-c2fbc04f, 2026-12-10 08:59:25)</title></circle><circle cx="632.0" cy="209.4" r="4" class="marker flagged"><title>BUY 9 USDC of Yes @ 0.185 (w-c2fbc04f, 2026-12-10 09:00:09)</title></circle><circle cx="632.0" cy="210.1" r="4" class="marker flagged"><title>BUY 5 USDC of Yes @ 0.182 (w-c2fbc04f, 2026-12-10 09:00:25)</title></circle><circle cx="632.5" cy="210.1" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.182 (w-c2fbc04f, 2026-12-10 09:04:10)</title></circle><circle cx="632.6" cy="211.1" r="4" class="marker flagged"><title>BUY 3 USDC of Yes @ 0.178 (w-c2fbc04f, 2026-12-10 09:04:40)</title></circle><circle cx="632.8" cy="211.8" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.175 (w-c2fbc04f, 2026-12-10 09:06:25)</title></circle><circle cx="633.1" cy="212.4" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.172 (w-c2fbc04f, 2026-12-10 09:09:10)</title></circle><circle cx="633.2" cy="212.4" r="4" class="marker flagged"><title>BUY 6 USDC of Yes @ 0.172 (w-c2fbc04f, 2026-12-10 09:09:55)</title></circle><circle cx="633.3" cy="212.4" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.172 (w-c2fbc04f, 2026-12-10 09:10:10)</title></circle><circle cx="633.4" cy="207.6" r="4" class="marker flagged"><title>BUY 19 USDC of Yes @ 0.193 (w-c2fbc04f, 2026-12-10 09:11:34)</title></circle><circle cx="633.4" cy="207.1" r="4" class="marker flagged"><title>BUY 4 USDC of Yes @ 0.195 (w-c2fbc04f, 2026-12-10 09:11:39)</title></circle><circle cx="633.6" cy="207.1" r="4" class="marker flagged"><title>BUY 3 USDC of Yes @ 0.195 (w-c2fbc04f, 2026-12-10 09:12:40)</title></circle><circle cx="634.0" cy="209.2" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.186 (w-c2fbc04f, 2026-12-10 09:15:51)</title></circle><circle cx="719.7" cy="207.8" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.192 (w-c2fbc04f, 2026-12-10 20:40:14)</title></circle><circle cx="720.2" cy="208.5" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.189 (w-c2fbc04f, 2026-12-10 20:44:14)</title></circle><circle cx="720.3" cy="208.5" r="4" class="marker flagged"><title>BUY 7 USDC of Yes @ 0.189 (w-c2fbc04f, 2026-12-10 20:45:14)</title></circle><circle cx="729.2" cy="211.8" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.175 (w-c2fbc04f, 2026-12-10 21:55:59)</title></circle><circle cx="730.1" cy="212.4" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.172 (w-c2fbc04f, 2026-12-10 22:02:59)</title></circle><circle cx="731.8" cy="211.8" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.175 (w-c2fbc04f, 2026-12-10 22:17:14)</title></circle><circle cx="732.0" cy="212.7" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.171 (w-c2fbc04f, 2026-12-10 22:18:44)</title></circle><circle cx="732.1" cy="212.9" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.170 (w-c2fbc04f, 2026-12-10 22:19:14)</title></circle><circle cx="734.6" cy="213.6" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.167 (w-c2fbc04f, 2026-12-10 22:39:00)</title></circle><circle cx="736.8" cy="209.2" r="4" class="marker flagged"><title>BUY 3 USDC of Yes @ 0.186 (w-c2fbc04f, 2026-12-10 22:56:45)</title></circle><circle cx="737.1" cy="210.6" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.180 (w-c2fbc04f, 2026-12-10 22:59:15)</title></circle><circle cx="737.2" cy="206.1" r="4" class="marker flagged"><title>BUY 30 USDC of Yes @ 0.200 (w-c2fbc04f, 2026-12-10 22:59:58)</title></circle><circle cx="737.9" cy="208.3" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.190 (w-c2fbc04f, 2026-12-10 23:05:15)</title></circle><circle cx="738.0" cy="209.4" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.185 (w-c2fbc04f, 2026-12-10 23:06:30)</title></circle><circle cx="738.1" cy="210.4" r="4" class="marker flagged"><title>BUY 3 USDC of Yes @ 0.181 (w-c2fbc04f, 2026-12-10 23:07:00)</title></circle><circle cx="738.1" cy="210.8" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.179 (w-c2fbc04f, 2026-12-10 23:07:15)</title></circle><circle cx="738.2" cy="211.8" r="4" class="marker flagged"><title>BUY 3 USDC of Yes @ 0.175 (w-c2fbc04f, 2026-12-10 23:08:00)</title></circle><circle cx="738.6" cy="207.4" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.194 (w-c2fbc04f, 2026-12-10 23:11:15)</title></circle><circle cx="738.7" cy="208.3" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.190 (w-c2fbc04f, 2026-12-10 23:11:45)</title></circle><circle cx="738.7" cy="209.2" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.186 (w-c2fbc04f, 2026-12-10 23:12:15)</title></circle><circle cx="739.1" cy="211.5" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.176 (w-c2fbc04f, 2026-12-10 23:15:30)</title></circle><circle cx="739.2" cy="212.0" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.174 (w-c2fbc04f, 2026-12-10 23:16:00)</title></circle><circle cx="739.4" cy="212.9" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.170 (w-c2fbc04f, 2026-12-10 23:17:15)</title></circle><circle cx="739.4" cy="213.4" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.168 (w-c2fbc04f, 2026-12-10 23:17:30)</title></circle><circle cx="739.5" cy="210.8" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.179 (w-c2fbc04f, 2026-12-10 23:18:07)</title></circle><circle cx="739.5" cy="209.0" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.187 (w-c2fbc04f, 2026-12-10 23:18:15)</title></circle><circle cx="739.5" cy="208.5" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.189 (w-c2fbc04f, 2026-12-10 23:18:30)</title></circle><circle cx="747.3" cy="212.4" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.172 (w-c2fbc04f, 2026-12-11 00:20:30)</title></circle><circle cx="751.9" cy="216.6" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.154 (w-c2fbc04f, 2026-12-11 00:57:00)</title></circle><circle cx="751.9" cy="217.0" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.152 (w-c2fbc04f, 2026-12-11 00:57:15)</title></circle><circle cx="754.9" cy="218.7" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.145 (w-c2fbc04f, 2026-12-11 01:21:00)</title></circle><circle cx="755.3" cy="219.6" r="4" class="marker flagged"><title>BUY 3 USDC of Yes @ 0.141 (w-c2fbc04f, 2026-12-11 01:24:30)</title></circle><circle cx="755.6" cy="220.0" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.139 (w-c2fbc04f, 2026-12-11 01:27:00)</title></circle><circle cx="758.4" cy="221.6" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.132 (w-c2fbc04f, 2026-12-11 01:49:30)</title></circle><circle cx="758.8" cy="222.3" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.129 (w-c2fbc04f, 2026-12-11 01:52:31)</title></circle><circle cx="759.0" cy="222.8" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.127 (w-c2fbc04f, 2026-12-11 01:54:00)</title></circle><circle cx="759.1" cy="223.5" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.124 (w-c2fbc04f, 2026-12-11 01:54:45)</title></circle><circle cx="768.4" cy="225.3" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.116 (w-c2fbc04f, 2026-12-11 03:08:46)</title></circle><circle cx="770.9" cy="227.4" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.107 (w-c2fbc04f, 2026-12-11 03:29:16)</title></circle><circle cx="771.0" cy="227.6" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.106 (w-c2fbc04f, 2026-12-11 03:29:31)</title></circle><circle cx="771.5" cy="228.1" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.104 (w-c2fbc04f, 2026-12-11 03:34:01)</title></circle><circle cx="772.6" cy="229.7" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.097 (w-c2fbc04f, 2026-12-11 03:42:31)</title></circle><circle cx="772.6" cy="229.5" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.098 (w-c2fbc04f, 2026-12-11 03:42:46)</title></circle><circle cx="772.8" cy="229.9" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.096 (w-c2fbc04f, 2026-12-11 03:44:16)</title></circle><circle cx="774.8" cy="230.4" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.094 (w-c2fbc04f, 2026-12-11 04:00:16)</title></circle><circle cx="775.7" cy="219.6" r="4" class="marker flagged"><title>BUY 17 USDC of Yes @ 0.141 (w-c2fbc04f, 2026-12-11 04:07:16)</title></circle><circle cx="775.8" cy="214.0" r="4" class="marker flagged"><title>BUY 10 USDC of Yes @ 0.165 (w-c2fbc04f, 2026-12-11 04:08:36)</title></circle><circle cx="775.9" cy="212.0" r="4" class="marker flagged"><title>BUY 11 USDC of Yes @ 0.174 (w-c2fbc04f, 2026-12-11 04:08:37)</title></circle><circle cx="776.2" cy="220.3" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.138 (w-c2fbc04f, 2026-12-11 04:11:16)</title></circle><circle cx="776.3" cy="223.7" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.123 (w-c2fbc04f, 2026-12-11 04:12:16)</title></circle><circle cx="776.3" cy="223.5" r="4" class="marker flagged"><title>BUY 8 USDC of Yes @ 0.124 (w-c2fbc04f, 2026-12-11 04:12:31)</title></circle><circle cx="776.4" cy="225.1" r="4" class="marker flagged"><title>BUY 5 USDC of Yes @ 0.117 (w-c2fbc04f, 2026-12-11 04:12:46)</title></circle><circle cx="777.6" cy="223.2" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.125 (w-c2fbc04f, 2026-12-11 04:22:52)</title></circle><circle cx="777.6" cy="221.2" r="4" class="marker flagged"><title>BUY 3 USDC of Yes @ 0.134 (w-c2fbc04f, 2026-12-11 04:22:52)</title></circle><circle cx="778.1" cy="228.1" r="4" class="marker flagged"><title>BUY 5 USDC of Yes @ 0.104 (w-c2fbc04f, 2026-12-11 04:26:16)</title></circle><circle cx="778.1" cy="228.5" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.102 (w-c2fbc04f, 2026-12-11 04:26:33)</title></circle><circle cx="778.1" cy="228.5" r="4" class="marker flagged"><title>BUY 9 USDC of Yes @ 0.102 (w-c2fbc04f, 2026-12-11 04:26:46)</title></circle><circle cx="778.5" cy="231.8" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.088 (w-c2fbc04f, 2026-12-11 04:30:01)</title></circle><circle cx="778.6" cy="232.7" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.084 (w-c2fbc04f, 2026-12-11 04:30:31)</title></circle><circle cx="778.8" cy="233.6" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.080 (w-c2fbc04f, 2026-12-11 04:32:31)</title></circle><circle cx="779.6" cy="232.5" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.085 (w-c2fbc04f, 2026-12-11 04:38:16)</title></circle><circle cx="782.6" cy="233.8" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.079 (w-c2fbc04f, 2026-12-11 05:02:31)</title></circle><circle cx="785.2" cy="235.2" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.073 (w-c2fbc04f, 2026-12-11 05:23:16)</title></circle><circle cx="789.2" cy="237.5" r="4" class="marker flagged"><title>BUY 3 USDC of Yes @ 0.063 (w-c2fbc04f, 2026-12-11 05:55:16)</title></circle><circle cx="793.5" cy="234.8" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.075 (w-c2fbc04f, 2026-12-11 06:29:28)</title></circle><circle cx="793.6" cy="235.2" r="4" class="marker flagged"><title>BUY 4 USDC of Yes @ 0.073 (w-c2fbc04f, 2026-12-11 06:30:13)</title></circle><circle cx="793.7" cy="233.6" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.080 (w-c2fbc04f, 2026-12-11 06:31:07)</title></circle><circle cx="794.0" cy="231.8" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.088 (w-c2fbc04f, 2026-12-11 06:33:25)</title></circle><circle cx="794.1" cy="229.0" r="4" class="marker flagged"><title>BUY 6 USDC of Yes @ 0.100 (w-c2fbc04f, 2026-12-11 06:34:16)</title></circle><circle cx="794.3" cy="226.7" r="4" class="marker flagged"><title>BUY 6 USDC of Yes @ 0.110 (w-c2fbc04f, 2026-12-11 06:35:33)</title></circle><circle cx="794.3" cy="229.2" r="4" class="marker flagged"><title>BUY 4 USDC of Yes @ 0.099 (w-c2fbc04f, 2026-12-11 06:35:46)</title></circle><circle cx="794.3" cy="232.2" r="4" class="marker flagged"><title>BUY 4 USDC of Yes @ 0.086 (w-c2fbc04f, 2026-12-11 06:36:16)</title></circle><circle cx="794.4" cy="234.1" r="4" class="marker flagged"><title>BUY 6 USDC of Yes @ 0.078 (w-c2fbc04f, 2026-12-11 06:36:31)</title></circle><circle cx="794.4" cy="235.7" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.071 (w-c2fbc04f, 2026-12-11 06:37:01)</title></circle><circle cx="794.6" cy="237.3" r="4" class="marker flagged"><title>BUY 3 USDC of Yes @ 0.064 (w-c2fbc04f, 2026-12-11 06:38:16)</title></circle><circle cx="795.1" cy="239.6" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.054 (w-c2fbc04f, 2026-12-11 06:42:31)</title></circle><circle cx="795.2" cy="241.2" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.047 (w-c2fbc04f, 2026-12-11 06:43:16)</title></circle><circle cx="795.3" cy="242.3" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.042 (w-c2fbc04f, 2026-12-11 06:43:31)</title></circle><circle cx="798.2" cy="244.6" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.032 (w-c2fbc04f, 2026-12-11 07:06:46)</title></circle><circle cx="802.0" cy="240.5" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.050 (w-c2fbc04f, 2026-12-11 07:37:01)</title></circle><circle cx="802.2" cy="236.4" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.068 (w-c2fbc04f, 2026-12-11 07:39:22)</title></circle><circle cx="802.3" cy="231.5" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.089 (w-c2fbc04f, 2026-12-11 07:39:33)</title></circle><circle cx="802.3" cy="234.8" r="4" class="marker flagged"><title>BUY 5 USDC of Yes @ 0.075 (w-c2fbc04f, 2026-12-11 07:39:46)</title></circle><circle cx="802.6" cy="238.4" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.059 (w-c2fbc04f, 2026-12-11 07:42:03)</title></circle><circle cx="803.0" cy="240.5" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.050 (w-c2fbc04f, 2026-12-11 07:45:03)</title></circle><circle cx="803.0" cy="238.5" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.059 (w-c2fbc04f, 2026-12-11 07:45:18)</title></circle><circle cx="803.3" cy="240.3" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.051 (w-c2fbc04f, 2026-12-11 07:47:33)</title></circle><circle cx="803.5" cy="239.8" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.053 (w-c2fbc04f, 2026-12-11 07:49:03)</title></circle><circle cx="803.9" cy="233.6" r="4" class="marker flagged"><title>BUY 0 USDC of Yes @ 0.080 (w-c2fbc04f, 2026-12-11 07:52:24)</title></circle><circle cx="803.9" cy="234.4" r="4" class="marker flagged"><title>BUY 8 USDC of Yes @ 0.076 (w-c2fbc04f, 2026-12-11 07:52:24)</title></circle><circle cx="804.2" cy="232.0" r="4" class="marker flagged"><title>BUY 10 USDC of Yes @ 0.087 (w-c2fbc04f, 2026-12-11 07:55:03)</title></circle><circle cx="804.6" cy="229.0" r="4" class="marker flagged"><title>BUY 5 USDC of Yes @ 0.100 (w-c2fbc04f, 2026-12-11 07:57:54)</title></circle><circle cx="805.7" cy="236.1" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.069 (w-c2fbc04f, 2026-12-11 08:06:48)</title></circle><circle cx="805.7" cy="227.4" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.107 (w-c2fbc04f, 2026-12-11 08:06:55)</title></circle><circle cx="805.7" cy="228.8" r="4" class="marker flagged"><title>BUY 4 USDC of Yes @ 0.101 (w-c2fbc04f, 2026-12-11 08:06:55)</title></circle><circle cx="805.8" cy="224.6" r="4" class="marker flagged"><title>BUY 8 USDC of Yes @ 0.119 (w-c2fbc04f, 2026-12-11 08:07:39)</title></circle><circle cx="806.0" cy="227.4" r="4" class="marker flagged"><title>BUY 3 USDC of Yes @ 0.107 (w-c2fbc04f, 2026-12-11 08:09:39)</title></circle><circle cx="806.1" cy="224.9" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.118 (w-c2fbc04f, 2026-12-11 08:10:03)</title></circle><circle cx="806.1" cy="224.4" r="4" class="marker flagged"><title>BUY 9 USDC of Yes @ 0.120 (w-c2fbc04f, 2026-12-11 08:10:07)</title></circle><circle cx="806.4" cy="219.8" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.140 (w-c2fbc04f, 2026-12-11 08:12:30)</title></circle><circle cx="806.5" cy="219.1" r="4" class="marker flagged"><title>BUY 8 USDC of Yes @ 0.143 (w-c2fbc04f, 2026-12-11 08:13:00)</title></circle><circle cx="806.6" cy="218.7" r="4" class="marker flagged"><title>BUY 6 USDC of Yes @ 0.145 (w-c2fbc04f, 2026-12-11 08:14:03)</title></circle><circle cx="806.7" cy="220.7" r="4" class="marker flagged"><title>BUY 16 USDC of Yes @ 0.136 (w-c2fbc04f, 2026-12-11 08:14:33)</title></circle><circle cx="806.7" cy="222.1" r="4" class="marker flagged"><title>BUY 9 USDC of Yes @ 0.130 (w-c2fbc04f, 2026-12-11 08:14:48)</title></circle><circle cx="807.5" cy="222.3" r="4" class="marker flagged"><title>BUY 9 USDC of Yes @ 0.129 (w-c2fbc04f, 2026-12-11 08:21:15)</title></circle><circle cx="807.7" cy="223.5" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.124 (w-c2fbc04f, 2026-12-11 08:22:33)</title></circle><circle cx="807.7" cy="220.7" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.136 (w-c2fbc04f, 2026-12-11 08:22:48)</title></circle><circle cx="807.8" cy="220.9" r="4" class="marker flagged"><title>BUY 8 USDC of Yes @ 0.135 (w-c2fbc04f, 2026-12-11 08:23:18)</title></circle><circle cx="808.2" cy="220.0" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.139 (w-c2fbc04f, 2026-12-11 08:26:33)</title></circle><circle cx="808.3" cy="219.8" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.140 (w-c2fbc04f, 2026-12-11 08:27:48)</title></circle><circle cx="808.4" cy="224.9" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.118 (w-c2fbc04f, 2026-12-11 08:28:33)</title></circle><circle cx="808.4" cy="224.9" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.118 (w-c2fbc04f, 2026-12-11 08:28:48)</title></circle><circle cx="808.7" cy="225.3" r="4" class="marker flagged"><title>BUY 5 USDC of Yes @ 0.116 (w-c2fbc04f, 2026-12-11 08:30:33)</title></circle><circle cx="808.7" cy="228.3" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.103 (w-c2fbc04f, 2026-12-11 08:30:48)</title></circle><circle cx="808.8" cy="225.8" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.114 (w-c2fbc04f, 2026-12-11 08:31:18)</title></circle><circle cx="808.8" cy="225.6" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.115 (w-c2fbc04f, 2026-12-11 08:31:33)</title></circle><circle cx="808.8" cy="226.0" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.113 (w-c2fbc04f, 2026-12-11 08:31:48)</title></circle><circle cx="809.2" cy="226.0" r="4" class="marker flagged"><title>BUY 3 USDC of Yes @ 0.113 (w-c2fbc04f, 2026-12-11 08:34:33)</title></circle><circle cx="809.2" cy="226.2" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.112 (w-c2fbc04f, 2026-12-11 08:34:48)</title></circle><circle cx="809.3" cy="228.8" r="4" class="marker flagged"><title>BUY 7 USDC of Yes @ 0.101 (w-c2fbc04f, 2026-12-11 08:35:18)</title></circle><circle cx="809.3" cy="228.5" r="4" class="marker flagged"><title>BUY 13 USDC of Yes @ 0.102 (w-c2fbc04f, 2026-12-11 08:35:33)</title></circle><circle cx="809.3" cy="217.7" r="4" class="marker flagged"><title>BUY 26 USDC of Yes @ 0.149 (w-c2fbc04f, 2026-12-11 08:35:51)</title></circle><circle cx="809.7" cy="206.2" r="4" class="marker flagged"><title>BUY 20 USDC of Yes @ 0.199 (w-c2fbc04f, 2026-12-11 08:38:57)</title></circle><circle cx="809.7" cy="206.2" r="4" class="marker flagged"><title>BUY 10 USDC of Yes @ 0.199 (w-c2fbc04f, 2026-12-11 08:38:57)</title></circle><circle cx="810.3" cy="210.8" r="4" class="marker flagged"><title>BUY 5 USDC of Yes @ 0.179 (w-c2fbc04f, 2026-12-11 08:43:33)</title></circle><circle cx="810.3" cy="213.6" r="4" class="marker flagged"><title>BUY 6 USDC of Yes @ 0.167 (w-c2fbc04f, 2026-12-11 08:44:03)</title></circle><circle cx="810.4" cy="214.3" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.164 (w-c2fbc04f, 2026-12-11 08:44:18)</title></circle><circle cx="810.6" cy="217.0" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.152 (w-c2fbc04f, 2026-12-11 08:46:18)</title></circle><circle cx="810.9" cy="221.2" r="4" class="marker flagged"><title>BUY 5 USDC of Yes @ 0.134 (w-c2fbc04f, 2026-12-11 08:48:03)</title></circle><circle cx="811.0" cy="222.6" r="4" class="marker flagged"><title>BUY 13 USDC of Yes @ 0.128 (w-c2fbc04f, 2026-12-11 08:49:03)</title></circle><circle cx="811.0" cy="221.9" r="4" class="marker flagged"><title>BUY 13 USDC of Yes @ 0.131 (w-c2fbc04f, 2026-12-11 08:49:18)</title></circle><circle cx="811.0" cy="221.4" r="4" class="marker flagged"><title>BUY 4 USDC of Yes @ 0.133 (w-c2fbc04f, 2026-12-11 08:49:33)</title></circle><circle cx="811.7" cy="224.6" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.119 (w-c2fbc04f, 2026-12-11 08:54:48)</title></circle><circle cx="828.9" cy="232.2" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.086 (w-c2fbc04f, 2026-12-11 11:12:03)</title></circle><circle cx="839.0" cy="232.2" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.086 (w-c2fbc04f, 2026-12-11 12:32:49)</title></circle><circle cx="840.5" cy="220.5" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.137 (w-c2fbc04f, 2026-12-11 12:44:34)</title></circle><circle cx="840.5" cy="221.9" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.131 (w-c2fbc04f, 2026-12-11 12:45:04)</title></circle><circle cx="840.6" cy="222.3" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.129 (w-c2fbc04f, 2026-12-11 12:45:19)</title></circle><circle cx="840.9" cy="223.7" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.123 (w-c2fbc04f, 2026-12-11 12:47:49)</title></circle><circle cx="843.2" cy="210.8" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.179 (w-c2fbc04f, 2026-12-11 13:06:19)</title></circle><circle cx="843.2" cy="211.8" r="4" class="marker flagged"><title>BUY 1 USDC of Yes @ 0.175 (w-c2fbc04f, 2026-12-11 13:06:19)</title></circle><circle cx="843.2" cy="210.4" r="4" class="marker flagged"><title>BUY 2 USDC of Yes @ 0.181 (w-c2fbc04f, 2026-12-11 13:06:21)</title></circle><circle cx="843.3" cy="210.8" r="4" class="marker flagged"><title>BUY 4 USDC of Yes @ 0.179 (w-c2fbc04f, 2026-12-11 13:06:49)</title></circle></svg>
+  <p class="muted">Line: price of the market's first outcome from its trades (dust under 10 USDC left out). Dots: trades in this alert, at the first outcome's price.
+  </p></div>
+
+<div class="grid2">
+  <div class="card"><h2>Why this score</h2>
+    <table><thead><tr><th>Factor</th><th class="num">Value</th><th></th><th class="num">Weight</th></tr></thead><tbody>
+    
+      <tr><td>size</td><td class="num">0.087</td>
+        <td><div class="bar"><span style="width:8.7%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>price</td><td class="num">0.352</td>
+        <td><div class="bar"><span style="width:35.2%"></span></div></td>
+        <td class="num">1.0</td></tr>
+    
+      <tr><td>timing</td><td class="num">0.944</td>
+        <td><div class="bar"><span style="width:94.3%"></span></div></td>
+        <td class="num">0.0</td></tr>
+    
+      <tr><td>repeat</td><td class="num">0.451</td>
+        <td><div class="bar"><span style="width:45.1%"></span></div></td>
+        <td class="num">0.5</td></tr>
+    
+    </tbody></table>
+    <p class="muted">The rule score is the weighted mean of these factors. See the rule's description in docs/methodology.md.</p>
+  </div>
+  
+  <div class="card"><h2>Market outcome risk: 0.60</h2>
+    
+    <p>Category <b>speaker_mentions</b>: the question contains <code title="pattern: \b(tweet|tweets|post on x|truth social post)">tweet</code>.</p>
+    
+    <p class="muted">How plausible it is that a few people know or decide this outcome early. Config version 1.1.</p>
+  </div>
+  
+  <div class="card"><h2>Measured</h2>
+    <table><tbody>
+      <tr><td>wallet</td><td class="mono">w-c2fbc04f</td></tr>
+      <tr><td>deciding_time</td><td class="mono">2026-12-11 15:49:37</td></tr>
+      <tr><td>deciding_time_source</td><td class="mono">price: winner traded &gt;= 0.9 from here until resolution</td></tr>
+      <tr><td>resolved_at</td><td class="mono">2026-12-11 19:04:01</td></tr>
+      <tr><td>position_usdc</td><td class="mono">702.45</td></tr>
+      <tr><td>position_shares</td><td class="mono">5423.66</td></tr>
+      <tr><td>avg_entry_price</td><td class="mono">0.1295</td></tr>
+      <tr><td>payout_usdc</td><td class="mono">5423.66</td></tr>
+      <tr><td>profit_usdc</td><td class="mono">4721.21</td></tr>
+      <tr><td>hours_before_first_buy</td><td class="mono">37.66</td></tr>
+      <tr><td>hours_before_last_buy</td><td class="mono">2.71</td></tr></tbody></table>
+  </div>
+  <div class="card"><h2>Thresholds (rule config)</h2>
+    <table><tbody>
+      <tr><td>max_entry_price</td><td class="mono">0.2</td></tr>
+      <tr><td>window_hours</td><td class="mono">48.0</td></tr>
+      <tr><td>min_position_usdc</td><td class="mono">500.0</td></tr>
+      <tr><td>saturate_position_usdc</td><td class="mono">25000.0</td></tr>
+      <tr><td>deciding_time_method</td><td class="mono">price</td></tr>
+      <tr><td>price_decided_threshold</td><td class="mono">0.9</td></tr>
+      <tr><td>price_min_trade_usdc</td><td class="mono">10.0</td></tr>
+      <tr><td>use_end_date_if_unresolved</td><td class="mono">False</td></tr>
+      <tr><td>require_complete_market</td><td class="mono">True</td></tr>
+      <tr><td>history_start_month</td><td class="mono">2022-11</td></tr>
+      <tr><td>score_weights</td><td class="mono">{&#39;size&#39;: 1.0, &#39;price&#39;: 1.0, &#39;timing&#39;: 0.0, &#39;repeat&#39;: 0.5}</td></tr>
+      <tr><td>repeat_saturate_wins</td><td class="mono">2</td></tr></tbody></table>
+  </div>
+</div>
+
+
+
+
+
+<details class="card"><summary><b>This wallet's late long shots in other loaded markets:</b> 1 positions, 1 won, 0.1 expected from their prices</summary>
+  <table><thead><tr><th>Market</th><th>Result</th><th class="num">Avg entry</th><th class="num">USDC</th></tr></thead><tbody>
+  <tr><td><a href="../markets/0x8f07ad410d967e06d662dc9208a756909ba50009e93940dda2ae6526bb2958e9.html">0x8f07ad…2958e9</a></td>
+    <td>won</td><td class="num">0.099</td>
+    <td class="num">538</td></tr>
+  </tbody></table></details>
+
+
+
+
+
+
+<div class="card"><h2>Trades (187)</h2>
+  <table><thead><tr><th>Time (UTC)</th><th>Wallet</th><th>Side</th><th>Outcome</th><th class="num">Price</th><th class="num">USDC</th><th>Role</th><th>Market</th><th>Tx</th></tr></thead><tbody>
+  <tr><td>2026-12-10 02:10:07</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.190</td><td class="num">5</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-171dedec</td></tr><tr><td>2026-12-10 02:20:07</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.180</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-d6f9bd28</td></tr><tr><td>2026-12-10 02:21:07</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.180</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-1435325c</td></tr><tr><td>2026-12-10 02:21:22</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.170</td><td class="num">9</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-311c860c</td></tr><tr><td>2026-12-10 02:36:07</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.170</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-c3325763</td></tr><tr><td>2026-12-10 05:34:10</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.164</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-59a8669d</td></tr><tr><td>2026-12-10 06:19:09</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.149</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-0586670c</td></tr><tr><td>2026-12-10 06:19:54</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.148</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-8cd3485d</td></tr><tr><td>2026-12-10 06:20:24</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.142</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-f2df043f</td></tr><tr><td>2026-12-10 06:22:39</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.146</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-8bdce0ac</td></tr><tr><td>2026-12-10 07:07:24</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.127</td><td class="num">3</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-7a3aab7f</td></tr><tr><td>2026-12-10 07:08:24</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.128</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-f2b0b39a</td></tr><tr><td>2026-12-10 07:10:54</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.124</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-7fb0f7b7</td></tr><tr><td>2026-12-10 07:11:09</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.120</td><td class="num">3</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-f616e7f2</td></tr><tr><td>2026-12-10 07:26:24</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.116</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-9fcd10e5</td></tr><tr><td>2026-12-10 07:48:42</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.128</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-97dc51c9</td></tr><tr><td>2026-12-10 07:48:54</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.149</td><td class="num">5</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-dab83fbc</td></tr><tr><td>2026-12-10 07:53:45</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.148</td><td class="num">7</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-8fb99f0e</td></tr><tr><td>2026-12-10 07:54:24</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.150</td><td class="num">7</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-bcd3aa7f</td></tr><tr><td>2026-12-10 07:57:21</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.150</td><td class="num">14</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-801a12ae</td></tr><tr><td>2026-12-10 07:59:55</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.155</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-47f6967a</td></tr><tr><td>2026-12-10 08:00:55</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.180</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-1b59334d</td></tr><tr><td>2026-12-10 08:01:09</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.190</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-6548c085</td></tr><tr><td>2026-12-10 08:07:24</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.199</td><td class="num">4</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-a10d9ecd</td></tr><tr><td>2026-12-10 08:07:54</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.191</td><td class="num">9</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-c5da70e6</td></tr><tr><td>2026-12-10 08:08:10</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.183</td><td class="num">10</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-99e4c407</td></tr><tr><td>2026-12-10 08:26:24</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.196</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-dbeb7e65</td></tr><tr><td>2026-12-10 08:26:39</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.190</td><td class="num">5</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-39903dee</td></tr><tr><td>2026-12-10 08:44:24</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.186</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-94b96f64</td></tr><tr><td>2026-12-10 08:54:55</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.197</td><td class="num">5</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-fe55763a</td></tr><tr><td>2026-12-10 08:59:10</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.194</td><td class="num">3</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-e67762be</td></tr><tr><td>2026-12-10 08:59:25</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.192</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-8f9ce9fa</td></tr><tr><td>2026-12-10 09:00:09</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.185</td><td class="num">9</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-d5b7cfb9</td></tr><tr><td>2026-12-10 09:00:25</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.182</td><td class="num">5</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-98ad00b9</td></tr><tr><td>2026-12-10 09:04:10</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.182</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-4d89ebb8</td></tr><tr><td>2026-12-10 09:04:40</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.178</td><td class="num">3</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-a504a3fb</td></tr><tr><td>2026-12-10 09:06:25</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.175</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-2856bfaf</td></tr><tr><td>2026-12-10 09:09:10</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.172</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-0db3df9c</td></tr><tr><td>2026-12-10 09:09:55</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.172</td><td class="num">6</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-8c6c1dbc</td></tr><tr><td>2026-12-10 09:10:10</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.172</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-13d0cbfe</td></tr><tr><td>2026-12-10 09:11:34</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.193</td><td class="num">19</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-5334f937</td></tr><tr><td>2026-12-10 09:11:39</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.195</td><td class="num">4</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-ffc5c628</td></tr><tr><td>2026-12-10 09:12:40</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.195</td><td class="num">3</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-6f02e08d</td></tr><tr><td>2026-12-10 09:15:51</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.186</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-60991d9c</td></tr><tr><td>2026-12-10 20:40:14</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.192</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-49754eb0</td></tr><tr><td>2026-12-10 20:44:14</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.189</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-1951ab0f</td></tr><tr><td>2026-12-10 20:45:14</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.189</td><td class="num">7</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-1be5e39a</td></tr><tr><td>2026-12-10 21:55:59</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.175</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-685cff76</td></tr><tr><td>2026-12-10 22:02:59</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.172</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-9ff562d6</td></tr><tr><td>2026-12-10 22:17:14</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.175</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-3acbcef9</td></tr><tr><td>2026-12-10 22:18:44</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.171</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-798cbe77</td></tr><tr><td>2026-12-10 22:19:14</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.170</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-70c6f942</td></tr><tr><td>2026-12-10 22:39:00</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.167</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-a4a58364</td></tr><tr><td>2026-12-10 22:56:45</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.186</td><td class="num">3</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-17b6f525</td></tr><tr><td>2026-12-10 22:59:15</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.180</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-df8477d4</td></tr><tr><td>2026-12-10 22:59:58</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.200</td><td class="num">30</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-603efe1e</td></tr><tr><td>2026-12-10 23:05:15</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.190</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-e34ada95</td></tr><tr><td>2026-12-10 23:06:30</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.185</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-56fd9b45</td></tr><tr><td>2026-12-10 23:07:00</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.181</td><td class="num">3</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-866ff4a0</td></tr><tr><td>2026-12-10 23:07:15</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.179</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-d8b0bb44</td></tr><tr><td>2026-12-10 23:08:00</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.175</td><td class="num">3</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-ffd166e2</td></tr><tr><td>2026-12-10 23:11:15</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.194</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-c20d64de</td></tr><tr><td>2026-12-10 23:11:45</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.190</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-3ce1b65f</td></tr><tr><td>2026-12-10 23:12:15</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.186</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-e38612b5</td></tr><tr><td>2026-12-10 23:15:30</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.176</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-b0184363</td></tr><tr><td>2026-12-10 23:16:00</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.174</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-6bcfdee6</td></tr><tr><td>2026-12-10 23:17:15</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.170</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-a30f5d7e</td></tr><tr><td>2026-12-10 23:17:30</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.168</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-4af3dca8</td></tr><tr><td>2026-12-10 23:18:07</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.179</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-1043e1ce</td></tr><tr><td>2026-12-10 23:18:15</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.187</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-317a0a97</td></tr><tr><td>2026-12-10 23:18:30</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.189</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-6e7582a3</td></tr><tr><td>2026-12-11 00:20:30</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.172</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-82035709</td></tr><tr><td>2026-12-11 00:57:00</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.154</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-682f662b</td></tr><tr><td>2026-12-11 00:57:15</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.152</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-aa927443</td></tr><tr><td>2026-12-11 01:21:00</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.145</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-4112420c</td></tr><tr><td>2026-12-11 01:24:30</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.141</td><td class="num">3</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-46e00b12</td></tr><tr><td>2026-12-11 01:27:00</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.139</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-ea467ccc</td></tr><tr><td>2026-12-11 01:49:30</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.132</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-0e202216</td></tr><tr><td>2026-12-11 01:52:31</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.129</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-7fb31d6e</td></tr><tr><td>2026-12-11 01:54:00</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.127</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-d09a5352</td></tr><tr><td>2026-12-11 01:54:45</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.124</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-26b20c39</td></tr><tr><td>2026-12-11 03:08:46</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.116</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-93a3ea89</td></tr><tr><td>2026-12-11 03:29:16</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.107</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-5c1a5586</td></tr><tr><td>2026-12-11 03:29:31</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.106</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-d0aa71ac</td></tr><tr><td>2026-12-11 03:34:01</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.104</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-0eeeba89</td></tr><tr><td>2026-12-11 03:42:31</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.097</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-67635356</td></tr><tr><td>2026-12-11 03:42:46</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.098</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-306479d7</td></tr><tr><td>2026-12-11 03:44:16</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.096</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-1c4d1b7c</td></tr><tr><td>2026-12-11 04:00:16</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.094</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-5cbb29b4</td></tr><tr><td>2026-12-11 04:07:16</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.141</td><td class="num">17</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-5172708a</td></tr><tr><td>2026-12-11 04:08:36</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.165</td><td class="num">10</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-411469bd</td></tr><tr><td>2026-12-11 04:08:37</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.174</td><td class="num">11</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-36487df1</td></tr><tr><td>2026-12-11 04:11:16</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.138</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-57bd9be0</td></tr><tr><td>2026-12-11 04:12:16</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.123</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-13f653c6</td></tr><tr><td>2026-12-11 04:12:31</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.124</td><td class="num">8</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-8107ee5b</td></tr><tr><td>2026-12-11 04:12:46</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.117</td><td class="num">5</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-baa761ba</td></tr><tr><td>2026-12-11 04:22:52</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.125</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-6563ab33</td></tr><tr><td>2026-12-11 04:22:52</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.134</td><td class="num">3</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-03b2fe1e</td></tr><tr><td>2026-12-11 04:26:16</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.104</td><td class="num">5</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-f34bc5e4</td></tr><tr><td>2026-12-11 04:26:33</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.102</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-838edaf6</td></tr><tr><td>2026-12-11 04:26:46</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.102</td><td class="num">9</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-45699de8</td></tr><tr><td>2026-12-11 04:30:01</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.088</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-10d406d4</td></tr><tr><td>2026-12-11 04:30:31</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.084</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-f5b1a981</td></tr><tr><td>2026-12-11 04:32:31</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.080</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-d0dfb32a</td></tr><tr><td>2026-12-11 04:38:16</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.085</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-2f55fc0f</td></tr><tr><td>2026-12-11 05:02:31</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.079</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-8c7cdaa5</td></tr><tr><td>2026-12-11 05:23:16</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.073</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-4e259d26</td></tr><tr><td>2026-12-11 05:55:16</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.063</td><td class="num">3</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-288b234a</td></tr><tr><td>2026-12-11 06:29:28</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.075</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-ab3f8d74</td></tr><tr><td>2026-12-11 06:30:13</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.073</td><td class="num">4</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-31bccc82</td></tr><tr><td>2026-12-11 06:31:07</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.080</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-2331b8d1</td></tr><tr><td>2026-12-11 06:33:25</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.088</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-eef115e8</td></tr><tr><td>2026-12-11 06:34:16</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.100</td><td class="num">6</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-7cc1a539</td></tr><tr><td>2026-12-11 06:35:33</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.110</td><td class="num">6</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-f4dfc04f</td></tr><tr><td>2026-12-11 06:35:46</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.099</td><td class="num">4</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-78e76486</td></tr><tr><td>2026-12-11 06:36:16</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.086</td><td class="num">4</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-0b639c25</td></tr><tr><td>2026-12-11 06:36:31</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.078</td><td class="num">6</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-f83b784d</td></tr><tr><td>2026-12-11 06:37:01</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.071</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-1fae04e8</td></tr><tr><td>2026-12-11 06:38:16</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.064</td><td class="num">3</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-8a3b0653</td></tr><tr><td>2026-12-11 06:42:31</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.054</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-cbc34a85</td></tr><tr><td>2026-12-11 06:43:16</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.047</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-c1fb8a4f</td></tr><tr><td>2026-12-11 06:43:31</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.042</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-e6f1112a</td></tr><tr><td>2026-12-11 07:06:46</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.032</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-4477f27a</td></tr><tr><td>2026-12-11 07:37:01</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.050</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-1d5c20c0</td></tr><tr><td>2026-12-11 07:39:22</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.068</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-5961216a</td></tr><tr><td>2026-12-11 07:39:33</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.089</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-202b6e07</td></tr><tr><td>2026-12-11 07:39:46</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.075</td><td class="num">5</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-a0955099</td></tr><tr><td>2026-12-11 07:42:03</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.059</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-6d96983f</td></tr><tr><td>2026-12-11 07:45:03</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.050</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-8e381436</td></tr><tr><td>2026-12-11 07:45:18</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.059</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-80e27376</td></tr><tr><td>2026-12-11 07:47:33</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.051</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-8ad84b5e</td></tr><tr><td>2026-12-11 07:49:03</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.053</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-d94b51c5</td></tr><tr><td>2026-12-11 07:52:24</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.080</td><td class="num">0</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-7eff2ffe</td></tr><tr><td>2026-12-11 07:52:24</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.076</td><td class="num">8</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-78981ce5</td></tr><tr><td>2026-12-11 07:55:03</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.087</td><td class="num">10</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-f8596b2e</td></tr><tr><td>2026-12-11 07:57:54</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.100</td><td class="num">5</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-90124553</td></tr><tr><td>2026-12-11 08:06:48</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.069</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-ca5ba4bc</td></tr><tr><td>2026-12-11 08:06:55</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.107</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-5a2e77fe</td></tr><tr><td>2026-12-11 08:06:55</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.101</td><td class="num">4</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-f9fc1fe3</td></tr><tr><td>2026-12-11 08:07:39</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.119</td><td class="num">8</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-87d76c55</td></tr><tr><td>2026-12-11 08:09:39</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.107</td><td class="num">3</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-93424c98</td></tr><tr><td>2026-12-11 08:10:03</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.118</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-eb8b8488</td></tr><tr><td>2026-12-11 08:10:07</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.120</td><td class="num">9</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-fbba0719</td></tr><tr><td>2026-12-11 08:12:30</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.140</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-b57b88c2</td></tr><tr><td>2026-12-11 08:13:00</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.143</td><td class="num">8</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-c807a3ce</td></tr><tr><td>2026-12-11 08:14:03</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.145</td><td class="num">6</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-197272e7</td></tr><tr><td>2026-12-11 08:14:33</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.136</td><td class="num">16</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-7633179e</td></tr><tr><td>2026-12-11 08:14:48</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.130</td><td class="num">9</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-4954b472</td></tr><tr><td>2026-12-11 08:21:15</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.129</td><td class="num">9</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-558e1404</td></tr><tr><td>2026-12-11 08:22:33</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.124</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-50731c25</td></tr><tr><td>2026-12-11 08:22:48</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.136</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-f2b69a58</td></tr><tr><td>2026-12-11 08:23:18</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.135</td><td class="num">8</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-d8186a1d</td></tr><tr><td>2026-12-11 08:26:33</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.139</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-5a863b10</td></tr><tr><td>2026-12-11 08:27:48</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.140</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-f5683e39</td></tr><tr><td>2026-12-11 08:28:33</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.118</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-d5f098d4</td></tr><tr><td>2026-12-11 08:28:48</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.118</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-7cd59083</td></tr><tr><td>2026-12-11 08:30:33</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.116</td><td class="num">5</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-b93edd15</td></tr><tr><td>2026-12-11 08:30:48</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.103</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-1696d751</td></tr><tr><td>2026-12-11 08:31:18</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.114</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-137d7d39</td></tr><tr><td>2026-12-11 08:31:33</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.115</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-c33b4645</td></tr><tr><td>2026-12-11 08:31:48</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.113</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-80f37210</td></tr><tr><td>2026-12-11 08:34:33</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.113</td><td class="num">3</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-ecb29c42</td></tr><tr><td>2026-12-11 08:34:48</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.112</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-877588a8</td></tr><tr><td>2026-12-11 08:35:18</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.101</td><td class="num">7</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-83c7b470</td></tr><tr><td>2026-12-11 08:35:33</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.102</td><td class="num">13</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-0916ce13</td></tr><tr><td>2026-12-11 08:35:51</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.149</td><td class="num">26</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-3752220d</td></tr><tr><td>2026-12-11 08:38:57</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.199</td><td class="num">20</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-e029da03</td></tr><tr><td>2026-12-11 08:38:57</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.199</td><td class="num">10</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-19f070e9</td></tr><tr><td>2026-12-11 08:43:33</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.179</td><td class="num">5</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-938dc95c</td></tr><tr><td>2026-12-11 08:44:03</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.167</td><td class="num">6</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-78d4044e</td></tr><tr><td>2026-12-11 08:44:18</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.164</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-df14a852</td></tr><tr><td>2026-12-11 08:46:18</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.152</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-0560f0f7</td></tr><tr><td>2026-12-11 08:48:03</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.134</td><td class="num">5</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-42bcffbe</td></tr><tr><td>2026-12-11 08:49:03</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.128</td><td class="num">13</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-e422725b</td></tr><tr><td>2026-12-11 08:49:18</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.131</td><td class="num">13</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-351f406f</td></tr><tr><td>2026-12-11 08:49:33</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.133</td><td class="num">4</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-2034c1b0</td></tr><tr><td>2026-12-11 08:54:48</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.119</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-9cc22e2a</td></tr><tr><td>2026-12-11 11:12:03</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.086</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-2ef160a2</td></tr><tr><td>2026-12-11 12:32:49</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.086</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-601a2a35</td></tr><tr><td>2026-12-11 12:44:34</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.137</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-9724fc4d</td></tr><tr><td>2026-12-11 12:45:04</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.131</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-9e6f5ad1</td></tr><tr><td>2026-12-11 12:45:19</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.129</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-7cf76559</td></tr><tr><td>2026-12-11 12:47:49</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.123</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-67a05f21</td></tr><tr><td>2026-12-11 13:06:19</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.179</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-12fab0c2</td></tr><tr><td>2026-12-11 13:06:19</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.175</td><td class="num">1</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-6c3cc291</td></tr><tr><td>2026-12-11 13:06:21</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.181</td><td class="num">2</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-c61cd69d</td></tr><tr><td>2026-12-11 13:06:49</td><td class="mono">w-c2fbc04f</td><td>BUY</td><td>Yes</td>
+    <td class="num">0.179</td><td class="num">4</td><td>taker</td>
+    <td></td>
+    <td class="mono">tx-f9b52ed9</td></tr>
+  </tbody></table></div>
+
+<details class="card"><summary>Full evidence (JSON)</summary><pre>{
+  &#34;rule_id&#34;: &#34;pre_resolution_concentration&#34;,
+  &#34;rule_version&#34;: &#34;1.4&#34;,
+  &#34;thresholds&#34;: {
+    &#34;max_entry_price&#34;: 0.2,
+    &#34;window_hours&#34;: 48.0,
+    &#34;min_position_usdc&#34;: 500.0,
+    &#34;saturate_position_usdc&#34;: 25000.0,
+    &#34;deciding_time_method&#34;: &#34;price&#34;,
+    &#34;price_decided_threshold&#34;: 0.9,
+    &#34;price_min_trade_usdc&#34;: 10.0,
+    &#34;use_end_date_if_unresolved&#34;: false,
+    &#34;deciding_time_overrides&#34;: {},
+    &#34;require_complete_market&#34;: true,
+    &#34;history_start_month&#34;: &#34;2022-11&#34;,
+    &#34;score_weights&#34;: {
+      &#34;size&#34;: 1.0,
+      &#34;price&#34;: 1.0,
+      &#34;timing&#34;: 0.0,
+      &#34;repeat&#34;: 0.5
+    },
+    &#34;repeat_saturate_wins&#34;: 2
+  },
+  &#34;summary&#34;: &#34;Bought 702 USDC of &#39;Yes&#39; at an average 0.130 (implied 13.0%) between 37.7h and 2.7h before the deciding time (price: winner traded &gt;= 0.9 from here until resolution); that outcome won (payout 5,424 USDC). The wallet also has 1 late long-shot position(s) in other loaded markets: 1 won, 0.1 expected from their prices.&#34;,
+  &#34;market&#34;: {
+    &#34;condition_id&#34;: &#34;0x105ccac0fac2e56f3ec455ef19e6ee42aa2d8a8edd07a18038b89555385463ca&#34;,
+    &#34;question&#34;: &#34;Will Elon Musk post 380-399 tweets from December 4 to December 11, 2026?&#34;,
+    &#34;slug&#34;: &#34;elon-musk-of-tweets-december-4-december-11-2026-380-399&#34;,
+    &#34;winning_outcome&#34;: &#34;Yes&#34;
+  },
+  &#34;measured&#34;: {
+    &#34;wallet&#34;: &#34;w-c2fbc04f&#34;,
+    &#34;deciding_time&#34;: &#34;2026-12-11 15:49:37&#34;,
+    &#34;deciding_time_source&#34;: &#34;price: winner traded &gt;= 0.9 from here until resolution&#34;,
+    &#34;resolved_at&#34;: &#34;2026-12-11 19:04:01&#34;,
+    &#34;position_usdc&#34;: 702.45,
+    &#34;position_shares&#34;: 5423.66,
+    &#34;avg_entry_price&#34;: 0.1295,
+    &#34;payout_usdc&#34;: 5423.66,
+    &#34;profit_usdc&#34;: 4721.21,
+    &#34;hours_before_first_buy&#34;: 37.66,
+    &#34;hours_before_last_buy&#34;: 2.71
+  },
+  &#34;late_longshots_elsewhere&#34;: [
+    {
+      &#34;condition_id&#34;: &#34;0x8f07ad410d967e06d662dc9208a756909ba50009e93940dda2ae6526bb2958e9&#34;,
+      &#34;won&#34;: true,
+      &#34;position_usdc&#34;: 537.93,
+      &#34;avg_entry_price&#34;: 0.0988
+    }
+  ],
+  &#34;score_factors&#34;: {
+    &#34;size&#34;: 0.0869,
+    &#34;price&#34;: 0.3524,
+    &#34;timing&#34;: 0.9435,
+    &#34;repeat&#34;: 0.4506
+  },
+  &#34;score_weights&#34;: {
+    &#34;size&#34;: 1.0,
+    &#34;price&#34;: 1.0,
+    &#34;timing&#34;: 0.0,
+    &#34;repeat&#34;: 0.5
+  },
+  &#34;trades&#34;: [
+    {
+      &#34;trade_id&#34;: &#34;t-1348ec58&#34;,
+      &#34;tx_hash&#34;: &#34;tx-171dedec&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 02:10:07&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.19,
+      &#34;size&#34;: 24.0,
+      &#34;notional_usdc&#34;: 4.56,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-501026c3&#34;,
+      &#34;tx_hash&#34;: &#34;tx-d6f9bd28&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 02:20:07&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.18,
+      &#34;size&#34;: 12.0,
+      &#34;notional_usdc&#34;: 2.16,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-9a5b426c&#34;,
+      &#34;tx_hash&#34;: &#34;tx-1435325c&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 02:21:07&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.18,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.62,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-dab9346a&#34;,
+      &#34;tx_hash&#34;: &#34;tx-311c860c&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 02:21:22&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.17,
+      &#34;size&#34;: 53.0,
+      &#34;notional_usdc&#34;: 9.01,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-e7c58ea3&#34;,
+      &#34;tx_hash&#34;: &#34;tx-c3325763&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 02:36:07&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.17,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.53,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-acbb6409&#34;,
+      &#34;tx_hash&#34;: &#34;tx-59a8669d&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 05:34:10&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.164,
+      &#34;size&#34;: 12.0,
+      &#34;notional_usdc&#34;: 1.97,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-a5e5c696&#34;,
+      &#34;tx_hash&#34;: &#34;tx-0586670c&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 06:19:09&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.149,
+      &#34;size&#34;: 15.72,
+      &#34;notional_usdc&#34;: 2.34,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-f4342731&#34;,
+      &#34;tx_hash&#34;: &#34;tx-8cd3485d&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 06:19:54&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.148,
+      &#34;size&#34;: 11.0,
+      &#34;notional_usdc&#34;: 1.63,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-f0ee78fc&#34;,
+      &#34;tx_hash&#34;: &#34;tx-f2df043f&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 06:20:24&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.142,
+      &#34;size&#34;: 12.0,
+      &#34;notional_usdc&#34;: 1.7,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-daff70fd&#34;,
+      &#34;tx_hash&#34;: &#34;tx-8bdce0ac&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 06:22:39&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.1458885714,
+      &#34;size&#34;: 14.0,
+      &#34;notional_usdc&#34;: 2.04,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-da357738&#34;,
+      &#34;tx_hash&#34;: &#34;tx-7a3aab7f&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 07:07:24&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.127,
+      &#34;size&#34;: 20.0,
+      &#34;notional_usdc&#34;: 2.54,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-79ebc455&#34;,
+      &#34;tx_hash&#34;: &#34;tx-f2b0b39a&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 07:08:24&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.128,
+      &#34;size&#34;: 17.0,
+      &#34;notional_usdc&#34;: 2.18,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-ab39a404&#34;,
+      &#34;tx_hash&#34;: &#34;tx-7fb0f7b7&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 07:10:54&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.124,
+      &#34;size&#34;: 18.0,
+      &#34;notional_usdc&#34;: 2.23,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-4cf2f89a&#34;,
+      &#34;tx_hash&#34;: &#34;tx-f616e7f2&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 07:11:09&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.12,
+      &#34;size&#34;: 22.0,
+      &#34;notional_usdc&#34;: 2.64,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-72f905cc&#34;,
+      &#34;tx_hash&#34;: &#34;tx-9fcd10e5&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 07:26:24&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.116,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.04,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-2b309023&#34;,
+      &#34;tx_hash&#34;: &#34;tx-97dc51c9&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 07:48:42&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.128,
+      &#34;size&#34;: 12.05,
+      &#34;notional_usdc&#34;: 1.54,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-10861e12&#34;,
+      &#34;tx_hash&#34;: &#34;tx-dab83fbc&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 07:48:54&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.149,
+      &#34;size&#34;: 33.81,
+      &#34;notional_usdc&#34;: 5.04,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-7af816da&#34;,
+      &#34;tx_hash&#34;: &#34;tx-8fb99f0e&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 07:53:45&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.148,
+      &#34;size&#34;: 45.0,
+      &#34;notional_usdc&#34;: 6.66,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-76c7bf3b&#34;,
+      &#34;tx_hash&#34;: &#34;tx-bcd3aa7f&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 07:54:24&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.15,
+      &#34;size&#34;: 47.0,
+      &#34;notional_usdc&#34;: 7.05,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-61306d08&#34;,
+      &#34;tx_hash&#34;: &#34;tx-801a12ae&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 07:57:21&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.15,
+      &#34;size&#34;: 92.0,
+      &#34;notional_usdc&#34;: 13.8,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-a1fe7c7e&#34;,
+      &#34;tx_hash&#34;: &#34;tx-47f6967a&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 07:59:55&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.155,
+      &#34;size&#34;: 10.0,
+      &#34;notional_usdc&#34;: 1.55,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-bd8640cb&#34;,
+      &#34;tx_hash&#34;: &#34;tx-1b59334d&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 08:00:55&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.18,
+      &#34;size&#34;: 5.78,
+      &#34;notional_usdc&#34;: 1.04,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-e9cece7c&#34;,
+      &#34;tx_hash&#34;: &#34;tx-6548c085&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 08:01:09&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.19,
+      &#34;size&#34;: 9.22,
+      &#34;notional_usdc&#34;: 1.75,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-082ffd71&#34;,
+      &#34;tx_hash&#34;: &#34;tx-a10d9ecd&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 08:07:24&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.199,
+      &#34;size&#34;: 18.0,
+      &#34;notional_usdc&#34;: 3.58,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-362af77d&#34;,
+      &#34;tx_hash&#34;: &#34;tx-c5da70e6&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 08:07:54&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.191,
+      &#34;size&#34;: 45.0,
+      &#34;notional_usdc&#34;: 8.6,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-3ce86801&#34;,
+      &#34;tx_hash&#34;: &#34;tx-99e4c407&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 08:08:10&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.183,
+      &#34;size&#34;: 56.0,
+      &#34;notional_usdc&#34;: 10.25,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-e856ff37&#34;,
+      &#34;tx_hash&#34;: &#34;tx-dbeb7e65&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 08:26:24&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.196,
+      &#34;size&#34;: 8.0,
+      &#34;notional_usdc&#34;: 1.57,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-b50089c9&#34;,
+      &#34;tx_hash&#34;: &#34;tx-39903dee&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 08:26:39&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.19,
+      &#34;size&#34;: 27.0,
+      &#34;notional_usdc&#34;: 5.13,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-c00aa9cc&#34;,
+      &#34;tx_hash&#34;: &#34;tx-94b96f64&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 08:44:24&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.186,
+      &#34;size&#34;: 8.0,
+      &#34;notional_usdc&#34;: 1.49,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-02c54697&#34;,
+      &#34;tx_hash&#34;: &#34;tx-fe55763a&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 08:54:55&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.197,
+      &#34;size&#34;: 26.0,
+      &#34;notional_usdc&#34;: 5.12,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-0663100f&#34;,
+      &#34;tx_hash&#34;: &#34;tx-e67762be&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 08:59:10&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.194,
+      &#34;size&#34;: 13.0,
+      &#34;notional_usdc&#34;: 2.52,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-89a3c790&#34;,
+      &#34;tx_hash&#34;: &#34;tx-8f9ce9fa&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 08:59:25&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.192,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.73,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-20d09bdd&#34;,
+      &#34;tx_hash&#34;: &#34;tx-d5b7cfb9&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 09:00:09&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.185,
+      &#34;size&#34;: 48.0,
+      &#34;notional_usdc&#34;: 8.88,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-d1c7cd2c&#34;,
+      &#34;tx_hash&#34;: &#34;tx-98ad00b9&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 09:00:25&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.182,
+      &#34;size&#34;: 25.0,
+      &#34;notional_usdc&#34;: 4.55,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-888fd1d3&#34;,
+      &#34;tx_hash&#34;: &#34;tx-4d89ebb8&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 09:04:10&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.182,
+      &#34;size&#34;: 8.0,
+      &#34;notional_usdc&#34;: 1.46,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-8f8faffe&#34;,
+      &#34;tx_hash&#34;: &#34;tx-a504a3fb&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 09:04:40&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.178,
+      &#34;size&#34;: 19.0,
+      &#34;notional_usdc&#34;: 3.38,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-323ca158&#34;,
+      &#34;tx_hash&#34;: &#34;tx-2856bfaf&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 09:06:25&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.175,
+      &#34;size&#34;: 12.0,
+      &#34;notional_usdc&#34;: 2.1,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-f9225c9c&#34;,
+      &#34;tx_hash&#34;: &#34;tx-0db3df9c&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 09:09:10&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.172,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.55,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-2afe1c56&#34;,
+      &#34;tx_hash&#34;: &#34;tx-8c6c1dbc&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 09:09:55&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.172,
+      &#34;size&#34;: 34.0,
+      &#34;notional_usdc&#34;: 5.85,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-f6afd0ad&#34;,
+      &#34;tx_hash&#34;: &#34;tx-13d0cbfe&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 09:10:10&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.172,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.55,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-c752e488&#34;,
+      &#34;tx_hash&#34;: &#34;tx-5334f937&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 09:11:34&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.193,
+      &#34;size&#34;: 98.0,
+      &#34;notional_usdc&#34;: 18.91,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-7977b719&#34;,
+      &#34;tx_hash&#34;: &#34;tx-ffc5c628&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 09:11:39&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.195,
+      &#34;size&#34;: 19.0,
+      &#34;notional_usdc&#34;: 3.71,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-0214bdad&#34;,
+      &#34;tx_hash&#34;: &#34;tx-6f02e08d&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 09:12:40&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.195,
+      &#34;size&#34;: 14.0,
+      &#34;notional_usdc&#34;: 2.73,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-13ea8f30&#34;,
+      &#34;tx_hash&#34;: &#34;tx-60991d9c&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 09:15:51&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.186,
+      &#34;size&#34;: 7.0,
+      &#34;notional_usdc&#34;: 1.3,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-8ef2b555&#34;,
+      &#34;tx_hash&#34;: &#34;tx-49754eb0&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 20:40:14&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.192,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.73,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-ad6c95a1&#34;,
+      &#34;tx_hash&#34;: &#34;tx-1951ab0f&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 20:44:14&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.189,
+      &#34;size&#34;: 7.0,
+      &#34;notional_usdc&#34;: 1.32,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-9bb2d2e6&#34;,
+      &#34;tx_hash&#34;: &#34;tx-1be5e39a&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 20:45:14&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.189,
+      &#34;size&#34;: 35.0,
+      &#34;notional_usdc&#34;: 6.62,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-db5a5086&#34;,
+      &#34;tx_hash&#34;: &#34;tx-685cff76&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 21:55:59&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.175,
+      &#34;size&#34;: 6.0,
+      &#34;notional_usdc&#34;: 1.05,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-e0a67677&#34;,
+      &#34;tx_hash&#34;: &#34;tx-9ff562d6&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 22:02:59&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.172,
+      &#34;size&#34;: 7.0,
+      &#34;notional_usdc&#34;: 1.2,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-042b61cd&#34;,
+      &#34;tx_hash&#34;: &#34;tx-3acbcef9&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 22:17:14&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.175,
+      &#34;size&#34;: 10.0,
+      &#34;notional_usdc&#34;: 1.75,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-19ddfb59&#34;,
+      &#34;tx_hash&#34;: &#34;tx-798cbe77&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 22:18:44&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.171,
+      &#34;size&#34;: 10.0,
+      &#34;notional_usdc&#34;: 1.71,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-11eebfba&#34;,
+      &#34;tx_hash&#34;: &#34;tx-70c6f942&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 22:19:14&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.17,
+      &#34;size&#34;: 7.0,
+      &#34;notional_usdc&#34;: 1.19,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-6a164ce5&#34;,
+      &#34;tx_hash&#34;: &#34;tx-a4a58364&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 22:39:00&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.167,
+      &#34;size&#34;: 6.0,
+      &#34;notional_usdc&#34;: 1.0,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-dcee22db&#34;,
+      &#34;tx_hash&#34;: &#34;tx-17b6f525&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 22:56:45&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.186,
+      &#34;size&#34;: 15.0,
+      &#34;notional_usdc&#34;: 2.79,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-004055de&#34;,
+      &#34;tx_hash&#34;: &#34;tx-df8477d4&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 22:59:15&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.18,
+      &#34;size&#34;: 12.0,
+      &#34;notional_usdc&#34;: 2.16,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-cc5062f4&#34;,
+      &#34;tx_hash&#34;: &#34;tx-603efe1e&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 22:59:58&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.1996516107,
+      &#34;size&#34;: 149.0,
+      &#34;notional_usdc&#34;: 29.75,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-4578f57f&#34;,
+      &#34;tx_hash&#34;: &#34;tx-e34ada95&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:05:15&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.19,
+      &#34;size&#34;: 8.0,
+      &#34;notional_usdc&#34;: 1.52,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-6659aa17&#34;,
+      &#34;tx_hash&#34;: &#34;tx-56fd9b45&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:06:30&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.185,
+      &#34;size&#34;: 12.0,
+      &#34;notional_usdc&#34;: 2.22,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-5ae1eb04&#34;,
+      &#34;tx_hash&#34;: &#34;tx-866ff4a0&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:07:00&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.181,
+      &#34;size&#34;: 15.0,
+      &#34;notional_usdc&#34;: 2.71,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-4b20608e&#34;,
+      &#34;tx_hash&#34;: &#34;tx-d8b0bb44&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:07:15&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.179,
+      &#34;size&#34;: 8.0,
+      &#34;notional_usdc&#34;: 1.43,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-aee3f4cc&#34;,
+      &#34;tx_hash&#34;: &#34;tx-ffd166e2&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:08:00&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.175,
+      &#34;size&#34;: 19.0,
+      &#34;notional_usdc&#34;: 3.32,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-0706e840&#34;,
+      &#34;tx_hash&#34;: &#34;tx-c20d64de&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:11:15&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.194,
+      &#34;size&#34;: 7.0,
+      &#34;notional_usdc&#34;: 1.36,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-01f60b6e&#34;,
+      &#34;tx_hash&#34;: &#34;tx-3ce1b65f&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:11:45&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.19,
+      &#34;size&#34;: 8.0,
+      &#34;notional_usdc&#34;: 1.52,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-f1140903&#34;,
+      &#34;tx_hash&#34;: &#34;tx-e38612b5&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:12:15&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.186,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.67,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-c11b45a4&#34;,
+      &#34;tx_hash&#34;: &#34;tx-b0184363&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:15:30&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.176,
+      &#34;size&#34;: 7.0,
+      &#34;notional_usdc&#34;: 1.23,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-af4bb28f&#34;,
+      &#34;tx_hash&#34;: &#34;tx-6bcfdee6&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:16:00&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.174,
+      &#34;size&#34;: 6.0,
+      &#34;notional_usdc&#34;: 1.04,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-c8d5b90e&#34;,
+      &#34;tx_hash&#34;: &#34;tx-a30f5d7e&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:17:15&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.17,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.53,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-d32389b6&#34;,
+      &#34;tx_hash&#34;: &#34;tx-4af3dca8&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:17:30&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.168,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.51,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-824d635c&#34;,
+      &#34;tx_hash&#34;: &#34;tx-1043e1ce&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:18:07&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.179,
+      &#34;size&#34;: 5.95,
+      &#34;notional_usdc&#34;: 1.07,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-dfdbf990&#34;,
+      &#34;tx_hash&#34;: &#34;tx-317a0a97&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:18:15&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.187,
+      &#34;size&#34;: 6.48,
+      &#34;notional_usdc&#34;: 1.21,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-43a00c30&#34;,
+      &#34;tx_hash&#34;: &#34;tx-6e7582a3&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-10 23:18:30&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.189,
+      &#34;size&#34;: 5.78,
+      &#34;notional_usdc&#34;: 1.09,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-204ba73d&#34;,
+      &#34;tx_hash&#34;: &#34;tx-82035709&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 00:20:30&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.172,
+      &#34;size&#34;: 7.0,
+      &#34;notional_usdc&#34;: 1.2,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-94f7963b&#34;,
+      &#34;tx_hash&#34;: &#34;tx-682f662b&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 00:57:00&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.154,
+      &#34;size&#34;: 7.0,
+      &#34;notional_usdc&#34;: 1.08,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-c8eaebde&#34;,
+      &#34;tx_hash&#34;: &#34;tx-aa927443&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 00:57:15&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.152,
+      &#34;size&#34;: 11.0,
+      &#34;notional_usdc&#34;: 1.67,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-571a4287&#34;,
+      &#34;tx_hash&#34;: &#34;tx-4112420c&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 01:21:00&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.145,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.3,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-a7aa7f54&#34;,
+      &#34;tx_hash&#34;: &#34;tx-46e00b12&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 01:24:30&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.141,
+      &#34;size&#34;: 18.0,
+      &#34;notional_usdc&#34;: 2.54,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-883937bd&#34;,
+      &#34;tx_hash&#34;: &#34;tx-ea467ccc&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 01:27:00&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.139,
+      &#34;size&#34;: 10.0,
+      &#34;notional_usdc&#34;: 1.39,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-1e9347b0&#34;,
+      &#34;tx_hash&#34;: &#34;tx-0e202216&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 01:49:30&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.132,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.19,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-4da50a93&#34;,
+      &#34;tx_hash&#34;: &#34;tx-7fb31d6e&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 01:52:31&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.129,
+      &#34;size&#34;: 18.0,
+      &#34;notional_usdc&#34;: 2.32,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-fe914dec&#34;,
+      &#34;tx_hash&#34;: &#34;tx-d09a5352&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 01:54:00&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.127,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.14,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-6393af47&#34;,
+      &#34;tx_hash&#34;: &#34;tx-26b20c39&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 01:54:45&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.124,
+      &#34;size&#34;: 18.0,
+      &#34;notional_usdc&#34;: 2.23,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-274bff98&#34;,
+      &#34;tx_hash&#34;: &#34;tx-93a3ea89&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 03:08:46&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.116,
+      &#34;size&#34;: 12.0,
+      &#34;notional_usdc&#34;: 1.39,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-91aa14f2&#34;,
+      &#34;tx_hash&#34;: &#34;tx-5c1a5586&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 03:29:16&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.107,
+      &#34;size&#34;: 22.0,
+      &#34;notional_usdc&#34;: 2.35,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-6994a207&#34;,
+      &#34;tx_hash&#34;: &#34;tx-d0aa71ac&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 03:29:31&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.106,
+      &#34;size&#34;: 19.0,
+      &#34;notional_usdc&#34;: 2.01,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-0bd7bfb2&#34;,
+      &#34;tx_hash&#34;: &#34;tx-0eeeba89&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 03:34:01&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.104,
+      &#34;size&#34;: 16.0,
+      &#34;notional_usdc&#34;: 1.66,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-35f6c806&#34;,
+      &#34;tx_hash&#34;: &#34;tx-67635356&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 03:42:31&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.097,
+      &#34;size&#34;: 15.0,
+      &#34;notional_usdc&#34;: 1.46,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-a0595881&#34;,
+      &#34;tx_hash&#34;: &#34;tx-306479d7&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 03:42:46&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.097973,
+      &#34;size&#34;: 20.0,
+      &#34;notional_usdc&#34;: 1.96,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-2c84c06a&#34;,
+      &#34;tx_hash&#34;: &#34;tx-1c4d1b7c&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 03:44:16&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.096,
+      &#34;size&#34;: 12.0,
+      &#34;notional_usdc&#34;: 1.15,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-b68e2685&#34;,
+      &#34;tx_hash&#34;: &#34;tx-5cbb29b4&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:00:16&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.094,
+      &#34;size&#34;: 18.0,
+      &#34;notional_usdc&#34;: 1.69,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-73c92a6f&#34;,
+      &#34;tx_hash&#34;: &#34;tx-5172708a&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:07:16&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.141,
+      &#34;size&#34;: 120.0,
+      &#34;notional_usdc&#34;: 16.92,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-98e464e7&#34;,
+      &#34;tx_hash&#34;: &#34;tx-411469bd&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:08:36&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.165,
+      &#34;size&#34;: 60.0,
+      &#34;notional_usdc&#34;: 9.9,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-d7099162&#34;,
+      &#34;tx_hash&#34;: &#34;tx-36487df1&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:08:37&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.174,
+      &#34;size&#34;: 65.0,
+      &#34;notional_usdc&#34;: 11.31,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-4e7f9121&#34;,
+      &#34;tx_hash&#34;: &#34;tx-57bd9be0&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:11:16&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.138,
+      &#34;size&#34;: 8.0,
+      &#34;notional_usdc&#34;: 1.1,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-a0786726&#34;,
+      &#34;tx_hash&#34;: &#34;tx-13f653c6&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:12:16&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.123,
+      &#34;size&#34;: 18.0,
+      &#34;notional_usdc&#34;: 2.21,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-d4254ae7&#34;,
+      &#34;tx_hash&#34;: &#34;tx-8107ee5b&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:12:31&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.1239966129,
+      &#34;size&#34;: 62.0,
+      &#34;notional_usdc&#34;: 7.69,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-e2ffee99&#34;,
+      &#34;tx_hash&#34;: &#34;tx-baa761ba&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:12:46&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.117,
+      &#34;size&#34;: 44.0,
+      &#34;notional_usdc&#34;: 5.15,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-37843613&#34;,
+      &#34;tx_hash&#34;: &#34;tx-6563ab33&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:22:52&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.125,
+      &#34;size&#34;: 15.74,
+      &#34;notional_usdc&#34;: 1.97,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-d67d03e8&#34;,
+      &#34;tx_hash&#34;: &#34;tx-03b2fe1e&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:22:52&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.134,
+      &#34;size&#34;: 21.58,
+      &#34;notional_usdc&#34;: 2.89,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-3d6c0e90&#34;,
+      &#34;tx_hash&#34;: &#34;tx-f34bc5e4&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:26:16&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.104,
+      &#34;size&#34;: 50.0,
+      &#34;notional_usdc&#34;: 5.2,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-3e41ad01&#34;,
+      &#34;tx_hash&#34;: &#34;tx-838edaf6&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:26:33&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.102,
+      &#34;size&#34;: 12.0,
+      &#34;notional_usdc&#34;: 1.22,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-0e793cef&#34;,
+      &#34;tx_hash&#34;: &#34;tx-45699de8&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:26:46&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.102,
+      &#34;size&#34;: 88.0,
+      &#34;notional_usdc&#34;: 8.98,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-2242657f&#34;,
+      &#34;tx_hash&#34;: &#34;tx-10d406d4&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:30:01&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.088,
+      &#34;size&#34;: 13.0,
+      &#34;notional_usdc&#34;: 1.14,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-300b4677&#34;,
+      &#34;tx_hash&#34;: &#34;tx-f5b1a981&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:30:31&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.084,
+      &#34;size&#34;: 21.0,
+      &#34;notional_usdc&#34;: 1.76,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-a39137bd&#34;,
+      &#34;tx_hash&#34;: &#34;tx-d0dfb32a&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:32:31&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.08,
+      &#34;size&#34;: 19.0,
+      &#34;notional_usdc&#34;: 1.52,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-d1e751df&#34;,
+      &#34;tx_hash&#34;: &#34;tx-2f55fc0f&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 04:38:16&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.085,
+      &#34;size&#34;: 16.0,
+      &#34;notional_usdc&#34;: 1.36,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-ca37fec4&#34;,
+      &#34;tx_hash&#34;: &#34;tx-8c7cdaa5&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 05:02:31&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.079,
+      &#34;size&#34;: 16.0,
+      &#34;notional_usdc&#34;: 1.26,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-be68eff9&#34;,
+      &#34;tx_hash&#34;: &#34;tx-4e259d26&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 05:23:16&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.073,
+      &#34;size&#34;: 15.0,
+      &#34;notional_usdc&#34;: 1.09,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-ae8b2578&#34;,
+      &#34;tx_hash&#34;: &#34;tx-288b234a&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 05:55:16&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.063,
+      &#34;size&#34;: 55.0,
+      &#34;notional_usdc&#34;: 3.46,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-92117e89&#34;,
+      &#34;tx_hash&#34;: &#34;tx-ab3f8d74&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 06:29:28&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.075,
+      &#34;size&#34;: 28.0,
+      &#34;notional_usdc&#34;: 2.1,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-1618c56b&#34;,
+      &#34;tx_hash&#34;: &#34;tx-31bccc82&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 06:30:13&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.073,
+      &#34;size&#34;: 48.0,
+      &#34;notional_usdc&#34;: 3.5,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-30519b41&#34;,
+      &#34;tx_hash&#34;: &#34;tx-2331b8d1&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 06:31:07&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.08,
+      &#34;size&#34;: 22.0,
+      &#34;notional_usdc&#34;: 1.76,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-0962a4ab&#34;,
+      &#34;tx_hash&#34;: &#34;tx-eef115e8&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 06:33:25&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.088,
+      &#34;size&#34;: 15.0,
+      &#34;notional_usdc&#34;: 1.32,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-0e9557f4&#34;,
+      &#34;tx_hash&#34;: &#34;tx-7cc1a539&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 06:34:16&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.1,
+      &#34;size&#34;: 62.0,
+      &#34;notional_usdc&#34;: 6.2,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-5b5842d2&#34;,
+      &#34;tx_hash&#34;: &#34;tx-f4dfc04f&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 06:35:33&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.11,
+      &#34;size&#34;: 59.0,
+      &#34;notional_usdc&#34;: 6.49,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-25ad8a1f&#34;,
+      &#34;tx_hash&#34;: &#34;tx-78e76486&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 06:35:46&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.099,
+      &#34;size&#34;: 37.0,
+      &#34;notional_usdc&#34;: 3.66,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-3fa80692&#34;,
+      &#34;tx_hash&#34;: &#34;tx-0b639c25&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 06:36:16&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.086,
+      &#34;size&#34;: 52.0,
+      &#34;notional_usdc&#34;: 4.47,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-1e3a2907&#34;,
+      &#34;tx_hash&#34;: &#34;tx-f83b784d&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 06:36:31&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.078,
+      &#34;size&#34;: 71.0,
+      &#34;notional_usdc&#34;: 5.54,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-49b417dc&#34;,
+      &#34;tx_hash&#34;: &#34;tx-1fae04e8&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 06:37:01&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.071,
+      &#34;size&#34;: 26.0,
+      &#34;notional_usdc&#34;: 1.85,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-c678f209&#34;,
+      &#34;tx_hash&#34;: &#34;tx-8a3b0653&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 06:38:16&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.064,
+      &#34;size&#34;: 40.0,
+      &#34;notional_usdc&#34;: 2.56,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-1932dd94&#34;,
+      &#34;tx_hash&#34;: &#34;tx-cbc34a85&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 06:42:31&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.054,
+      &#34;size&#34;: 27.0,
+      &#34;notional_usdc&#34;: 1.46,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-e3a7b647&#34;,
+      &#34;tx_hash&#34;: &#34;tx-c1fb8a4f&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 06:43:16&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.047,
+      &#34;size&#34;: 31.0,
+      &#34;notional_usdc&#34;: 1.46,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-07d9c958&#34;,
+      &#34;tx_hash&#34;: &#34;tx-e6f1112a&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 06:43:31&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.042,
+      &#34;size&#34;: 38.0,
+      &#34;notional_usdc&#34;: 1.6,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-a7b9d7e2&#34;,
+      &#34;tx_hash&#34;: &#34;tx-4477f27a&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 07:06:46&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.032,
+      &#34;size&#34;: 37.0,
+      &#34;notional_usdc&#34;: 1.18,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-ab3f6b51&#34;,
+      &#34;tx_hash&#34;: &#34;tx-1d5c20c0&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 07:37:01&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.05,
+      &#34;size&#34;: 27.0,
+      &#34;notional_usdc&#34;: 1.35,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-2bb59f97&#34;,
+      &#34;tx_hash&#34;: &#34;tx-5961216a&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 07:39:22&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.068,
+      &#34;size&#34;: 22.05,
+      &#34;notional_usdc&#34;: 1.5,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-c98422c8&#34;,
+      &#34;tx_hash&#34;: &#34;tx-202b6e07&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 07:39:33&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.089,
+      &#34;size&#34;: 6.0,
+      &#34;notional_usdc&#34;: 0.53,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-7d7e47a9&#34;,
+      &#34;tx_hash&#34;: &#34;tx-a0955099&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 07:39:46&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.075,
+      &#34;size&#34;: 64.0,
+      &#34;notional_usdc&#34;: 4.8,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-3557a2d4&#34;,
+      &#34;tx_hash&#34;: &#34;tx-6d96983f&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 07:42:03&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.059,
+      &#34;size&#34;: 42.0,
+      &#34;notional_usdc&#34;: 2.48,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-e2c18052&#34;,
+      &#34;tx_hash&#34;: &#34;tx-8e381436&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 07:45:03&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.05,
+      &#34;size&#34;: 30.0,
+      &#34;notional_usdc&#34;: 1.5,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-f8185187&#34;,
+      &#34;tx_hash&#34;: &#34;tx-80e27376&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 07:45:18&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.0588894444,
+      &#34;size&#34;: 36.0,
+      &#34;notional_usdc&#34;: 2.12,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-3fdec407&#34;,
+      &#34;tx_hash&#34;: &#34;tx-8ad84b5e&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 07:47:33&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.051,
+      &#34;size&#34;: 33.0,
+      &#34;notional_usdc&#34;: 1.68,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-76dfff96&#34;,
+      &#34;tx_hash&#34;: &#34;tx-d94b51c5&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 07:49:03&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.053,
+      &#34;size&#34;: 29.0,
+      &#34;notional_usdc&#34;: 1.54,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-01215b13&#34;,
+      &#34;tx_hash&#34;: &#34;tx-7eff2ffe&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 07:52:24&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.08,
+      &#34;size&#34;: 0.06,
+      &#34;notional_usdc&#34;: 0.0,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-c8ee527c&#34;,
+      &#34;tx_hash&#34;: &#34;tx-78981ce5&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 07:52:24&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.0764230769,
+      &#34;size&#34;: 104.0,
+      &#34;notional_usdc&#34;: 7.95,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-92ef7e2a&#34;,
+      &#34;tx_hash&#34;: &#34;tx-f8596b2e&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 07:55:03&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.087,
+      &#34;size&#34;: 120.13,
+      &#34;notional_usdc&#34;: 10.45,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-d32b67b7&#34;,
+      &#34;tx_hash&#34;: &#34;tx-90124553&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 07:57:54&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.1,
+      &#34;size&#34;: 50.0,
+      &#34;notional_usdc&#34;: 5.0,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-a142528a&#34;,
+      &#34;tx_hash&#34;: &#34;tx-ca5ba4bc&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:06:48&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.069,
+      &#34;size&#34;: 18.0,
+      &#34;notional_usdc&#34;: 1.24,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-dfdaa953&#34;,
+      &#34;tx_hash&#34;: &#34;tx-5a2e77fe&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:06:55&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.107,
+      &#34;size&#34;: 17.64,
+      &#34;notional_usdc&#34;: 1.89,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-3ba17317&#34;,
+      &#34;tx_hash&#34;: &#34;tx-f9fc1fe3&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:06:55&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.101,
+      &#34;size&#34;: 38.36,
+      &#34;notional_usdc&#34;: 3.87,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-810641df&#34;,
+      &#34;tx_hash&#34;: &#34;tx-87d76c55&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:07:39&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.119,
+      &#34;size&#34;: 67.0,
+      &#34;notional_usdc&#34;: 7.97,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-c560b150&#34;,
+      &#34;tx_hash&#34;: &#34;tx-93424c98&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:09:39&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.107,
+      &#34;size&#34;: 27.0,
+      &#34;notional_usdc&#34;: 2.89,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-0099afcf&#34;,
+      &#34;tx_hash&#34;: &#34;tx-eb8b8488&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:10:03&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.118,
+      &#34;size&#34;: 9.06,
+      &#34;notional_usdc&#34;: 1.07,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-56ae6bfe&#34;,
+      &#34;tx_hash&#34;: &#34;tx-fbba0719&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:10:07&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.12,
+      &#34;size&#34;: 71.0,
+      &#34;notional_usdc&#34;: 8.52,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-cf936268&#34;,
+      &#34;tx_hash&#34;: &#34;tx-b57b88c2&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:12:30&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.14,
+      &#34;size&#34;: 7.78,
+      &#34;notional_usdc&#34;: 1.09,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-2332c17f&#34;,
+      &#34;tx_hash&#34;: &#34;tx-c807a3ce&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:13:00&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.143,
+      &#34;size&#34;: 54.47,
+      &#34;notional_usdc&#34;: 7.79,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-db975c60&#34;,
+      &#34;tx_hash&#34;: &#34;tx-197272e7&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:14:03&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.145,
+      &#34;size&#34;: 40.0,
+      &#34;notional_usdc&#34;: 5.8,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-c658fe2a&#34;,
+      &#34;tx_hash&#34;: &#34;tx-7633179e&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:14:33&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.136,
+      &#34;size&#34;: 117.0,
+      &#34;notional_usdc&#34;: 15.91,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-3c06e2f3&#34;,
+      &#34;tx_hash&#34;: &#34;tx-4954b472&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:14:48&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.13,
+      &#34;size&#34;: 67.0,
+      &#34;notional_usdc&#34;: 8.71,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-a075362a&#34;,
+      &#34;tx_hash&#34;: &#34;tx-558e1404&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:21:15&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.129,
+      &#34;size&#34;: 69.0,
+      &#34;notional_usdc&#34;: 8.9,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-12055613&#34;,
+      &#34;tx_hash&#34;: &#34;tx-50731c25&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:22:33&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.124,
+      &#34;size&#34;: 11.0,
+      &#34;notional_usdc&#34;: 1.36,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-ac051be3&#34;,
+      &#34;tx_hash&#34;: &#34;tx-f2b69a58&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:22:48&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.136,
+      &#34;size&#34;: 8.0,
+      &#34;notional_usdc&#34;: 1.09,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-580818fe&#34;,
+      &#34;tx_hash&#34;: &#34;tx-d8186a1d&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:23:18&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.135,
+      &#34;size&#34;: 60.0,
+      &#34;notional_usdc&#34;: 8.1,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-0ec02e8d&#34;,
+      &#34;tx_hash&#34;: &#34;tx-5a863b10&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:26:33&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.139,
+      &#34;size&#34;: 15.0,
+      &#34;notional_usdc&#34;: 2.08,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-6b3ddb78&#34;,
+      &#34;tx_hash&#34;: &#34;tx-f5683e39&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:27:48&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.14,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.26,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-be4d2251&#34;,
+      &#34;tx_hash&#34;: &#34;tx-d5f098d4&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:28:33&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.118,
+      &#34;size&#34;: 10.0,
+      &#34;notional_usdc&#34;: 1.18,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-819aac7f&#34;,
+      &#34;tx_hash&#34;: &#34;tx-7cd59083&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:28:48&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.118,
+      &#34;size&#34;: 17.0,
+      &#34;notional_usdc&#34;: 2.01,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-225bee42&#34;,
+      &#34;tx_hash&#34;: &#34;tx-b93edd15&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:30:33&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.116,
+      &#34;size&#34;: 40.0,
+      &#34;notional_usdc&#34;: 4.64,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-ff4239b1&#34;,
+      &#34;tx_hash&#34;: &#34;tx-1696d751&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:30:48&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.103,
+      &#34;size&#34;: 11.0,
+      &#34;notional_usdc&#34;: 1.13,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-68ff98e0&#34;,
+      &#34;tx_hash&#34;: &#34;tx-137d7d39&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:31:18&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.114,
+      &#34;size&#34;: 11.0,
+      &#34;notional_usdc&#34;: 1.25,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-3aa25925&#34;,
+      &#34;tx_hash&#34;: &#34;tx-c33b4645&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:31:33&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.1149984615,
+      &#34;size&#34;: 13.0,
+      &#34;notional_usdc&#34;: 1.49,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-1b45f923&#34;,
+      &#34;tx_hash&#34;: &#34;tx-80f37210&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:31:48&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.113,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.02,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-192867ff&#34;,
+      &#34;tx_hash&#34;: &#34;tx-ecb29c42&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:34:33&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.113,
+      &#34;size&#34;: 30.0,
+      &#34;notional_usdc&#34;: 3.39,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-66631cfb&#34;,
+      &#34;tx_hash&#34;: &#34;tx-877588a8&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:34:48&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.112,
+      &#34;size&#34;: 9.0,
+      &#34;notional_usdc&#34;: 1.01,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-26c4e027&#34;,
+      &#34;tx_hash&#34;: &#34;tx-83c7b470&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:35:18&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.101,
+      &#34;size&#34;: 69.0,
+      &#34;notional_usdc&#34;: 6.97,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-82609f8c&#34;,
+      &#34;tx_hash&#34;: &#34;tx-0916ce13&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:35:33&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.1019980159,
+      &#34;size&#34;: 126.0,
+      &#34;notional_usdc&#34;: 12.85,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-7952c2e0&#34;,
+      &#34;tx_hash&#34;: &#34;tx-3752220d&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:35:51&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.149,
+      &#34;size&#34;: 176.0,
+      &#34;notional_usdc&#34;: 26.22,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-15d27d4e&#34;,
+      &#34;tx_hash&#34;: &#34;tx-e029da03&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:38:57&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.199,
+      &#34;size&#34;: 99.0,
+      &#34;notional_usdc&#34;: 19.7,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-3b6d83cb&#34;,
+      &#34;tx_hash&#34;: &#34;tx-19f070e9&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:38:57&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.199,
+      &#34;size&#34;: 50.0,
+      &#34;notional_usdc&#34;: 9.95,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-0eb56a80&#34;,
+      &#34;tx_hash&#34;: &#34;tx-938dc95c&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:43:33&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.179,
+      &#34;size&#34;: 28.0,
+      &#34;notional_usdc&#34;: 5.01,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-85a2c8c4&#34;,
+      &#34;tx_hash&#34;: &#34;tx-78d4044e&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:44:03&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.167,
+      &#34;size&#34;: 37.0,
+      &#34;notional_usdc&#34;: 6.18,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-535f9862&#34;,
+      &#34;tx_hash&#34;: &#34;tx-df14a852&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:44:18&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.164,
+      &#34;size&#34;: 8.0,
+      &#34;notional_usdc&#34;: 1.31,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-5c942224&#34;,
+      &#34;tx_hash&#34;: &#34;tx-0560f0f7&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:46:18&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.152,
+      &#34;size&#34;: 11.0,
+      &#34;notional_usdc&#34;: 1.67,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-9086925c&#34;,
+      &#34;tx_hash&#34;: &#34;tx-42bcffbe&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:48:03&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.134,
+      &#34;size&#34;: 37.0,
+      &#34;notional_usdc&#34;: 4.96,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-106b72db&#34;,
+      &#34;tx_hash&#34;: &#34;tx-e422725b&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:49:03&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.128,
+      &#34;size&#34;: 100.0,
+      &#34;notional_usdc&#34;: 12.8,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-f4cb98e9&#34;,
+      &#34;tx_hash&#34;: &#34;tx-351f406f&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:49:18&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.131,
+      &#34;size&#34;: 100.0,
+      &#34;notional_usdc&#34;: 13.1,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-e0a1fafc&#34;,
+      &#34;tx_hash&#34;: &#34;tx-2034c1b0&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:49:33&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.133,
+      &#34;size&#34;: 30.0,
+      &#34;notional_usdc&#34;: 3.99,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-361e0afc&#34;,
+      &#34;tx_hash&#34;: &#34;tx-9cc22e2a&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 08:54:48&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.119,
+      &#34;size&#34;: 21.0,
+      &#34;notional_usdc&#34;: 2.5,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-d0a090f8&#34;,
+      &#34;tx_hash&#34;: &#34;tx-2ef160a2&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 11:12:03&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.086,
+      &#34;size&#34;: 14.0,
+      &#34;notional_usdc&#34;: 1.2,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-2ab77d5d&#34;,
+      &#34;tx_hash&#34;: &#34;tx-601a2a35&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 12:32:49&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.086,
+      &#34;size&#34;: 12.0,
+      &#34;notional_usdc&#34;: 1.03,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-3c2d2b7c&#34;,
+      &#34;tx_hash&#34;: &#34;tx-9724fc4d&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 12:44:34&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.137,
+      &#34;size&#34;: 16.0,
+      &#34;notional_usdc&#34;: 2.19,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-056b2d24&#34;,
+      &#34;tx_hash&#34;: &#34;tx-9e6f5ad1&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 12:45:04&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.131,
+      &#34;size&#34;: 8.0,
+      &#34;notional_usdc&#34;: 1.05,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-ce87aa49&#34;,
+      &#34;tx_hash&#34;: &#34;tx-7cf76559&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 12:45:19&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.129,
+      &#34;size&#34;: 10.0,
+      &#34;notional_usdc&#34;: 1.29,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-d1c75d79&#34;,
+      &#34;tx_hash&#34;: &#34;tx-67a05f21&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 12:47:49&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.123,
+      &#34;size&#34;: 12.0,
+      &#34;notional_usdc&#34;: 1.48,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-7252d821&#34;,
+      &#34;tx_hash&#34;: &#34;tx-12fab0c2&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 13:06:19&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.179,
+      &#34;size&#34;: 5.0,
+      &#34;notional_usdc&#34;: 0.9,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-90f0e058&#34;,
+      &#34;tx_hash&#34;: &#34;tx-6c3cc291&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 13:06:19&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.175,
+      &#34;size&#34;: 5.0,
+      &#34;notional_usdc&#34;: 0.88,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-237988c5&#34;,
+      &#34;tx_hash&#34;: &#34;tx-c61cd69d&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 13:06:21&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.181,
+      &#34;size&#34;: 11.0,
+      &#34;notional_usdc&#34;: 1.99,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    },
+    {
+      &#34;trade_id&#34;: &#34;t-7a541843&#34;,
+      &#34;tx_hash&#34;: &#34;tx-f9b52ed9&#34;,
+      &#34;timestamp&#34;: &#34;2026-12-11 13:06:49&#34;,
+      &#34;side&#34;: &#34;BUY&#34;,
+      &#34;outcome&#34;: &#34;Yes&#34;,
+      &#34;token_id&#34;: &#34;46909180403723022742675599377745219257797993164506782388977343921595797477055&#34;,
+      &#34;price&#34;: 0.179,
+      &#34;size&#34;: 24.0,
+      &#34;notional_usdc&#34;: 4.3,
+      &#34;role&#34;: &#34;taker&#34;,
+      &#34;source&#34;: &#34;data_api&#34;
+    }
+  ],
+  &#34;run_id&#34;: &#34;d53e3630716469cf&#34;,
+  &#34;config_hash&#34;: &#34;c7472b282d257f65&#34;,
+  &#34;anomaly_score&#34;: 0.2658,
+  &#34;market_risk&#34;: {
+    &#34;score&#34;: 0.6,
+    &#34;source&#34;: &#34;category&#34;,
+    &#34;category&#34;: &#34;speaker_mentions&#34;,
+    &#34;pattern&#34;: &#34;\\b(tweet|tweets|post on x|truth social post)&#34;,
+    &#34;field&#34;: &#34;question&#34;,
+    &#34;matched_text&#34;: &#34;tweet&#34;,
+    &#34;version&#34;: &#34;1.1&#34;
+  }
+}</pre>
+  <p class="muted">Re-derive this alert from the stored trades with the config stored for run d53e3630716469cf (table <code>rule_runs</code>, config hash c7472b282d257f65).</p></details>
+
+</main>
+</body>
+</html>

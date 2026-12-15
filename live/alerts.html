@@ -57,7 +57,7 @@
 <div class="card intro">
   <h2>A static demo of Oddly</h2>
   
-  <p class="muted">The 0 highest-scoring alerts.
+  <p class="muted">The 2 highest-scoring alerts.
     Each alert page shows the rule, its thresholds, the trades and the price around them.
     <b>Wallet addresses and transaction / trade ids are replaced by stable pseudonyms</b>
     (<code>w-…</code>, <code>tx-…</code>, <code>t-…</code>): the demo shows how the tool works, not who traded.</p>
@@ -66,7 +66,7 @@
 <form class="filters" id="filters" onsubmit="return false">
   <label>Rule
     <select name="rule_id"><option value="">all rules</option>
-      </select></label>
+      <option value="pre_resolution_concentration">pre_resolution_concentration</option></select></label>
   
   <label>Min score <input type="number" name="min_score" step="0.05" min="0" max="1" value="0"></label>
   <label>Market <input type="search" name="q" placeholder="question or condition id"></label>
@@ -78,6 +78,30 @@
     <th class="num">Score</th><th>Rule</th><th>Market</th><th>Wallets</th><th>Market risk</th><th>Summary</th>
   </tr></thead>
   <tbody>
+  
+    <tr data-rule="pre_resolution_concentration" data-sample="live" data-score="0.1781"
+        data-text="will elon musk post 380-399 tweets from december 1 to december 8, 2026? 0x8f07ad410d967e06d662dc9208a756909ba50009e93940dda2ae6526bb2958e9" data-wallets="w-c2fbc04f">
+      <td class="num"><a href="alerts/7be92e508eb8b3afc0b3.html"><b>0.178</b></a>
+        <div class="muted">0.30 × 0.60</div></td>
+      <td><span class="pill">pre_resolution_concentration</span><div class="muted">v1.4</div></td>
+      <td><a href="markets/0x8f07ad410d967e06d662dc9208a756909ba50009e93940dda2ae6526bb2958e9.html">Will Elon Musk post 380-399 tweets from December 1 to December 8, 2026?</a></td>
+      <td class="mono"><a href="alerts.html?wallet=w-c2fbc04f">w-c2fbc04f</a><br>
+        </td>
+      <td>speaker_mentions</td>
+      <td class="muted">Bought 538 USDC of &#39;Yes&#39; at an average 0.099 (implied 9.9%) between 47.7h and 22.7h before the deciding time (price: winner traded &gt;= 0.9 from here until resolution); that outcome won (payout 5,445 USDC). The wallet…</td>
+    </tr>
+  
+    <tr data-rule="pre_resolution_concentration" data-sample="live" data-score="0.1595"
+        data-text="will elon musk post 380-399 tweets from december 4 to december 11, 2026? 0x105ccac0fac2e56f3ec455ef19e6ee42aa2d8a8edd07a18038b89555385463ca" data-wallets="w-c2fbc04f">
+      <td class="num"><a href="alerts/c1cc3717326c4f698639.html"><b>0.160</b></a>
+        <div class="muted">0.27 × 0.60</div></td>
+      <td><span class="pill">pre_resolution_concentration</span><div class="muted">v1.4</div></td>
+      <td><a href="markets/0x105ccac0fac2e56f3ec455ef19e6ee42aa2d8a8edd07a18038b89555385463ca.html">Will Elon Musk post 380-399 tweets from December 4 to December 11, 2026?</a></td>
+      <td class="mono"><a href="alerts.html?wallet=w-c2fbc04f">w-c2fbc04f</a><br>
+        </td>
+      <td>speaker_mentions</td>
+      <td class="muted">Bought 702 USDC of &#39;Yes&#39; at an average 0.130 (implied 13.0%) between 37.7h and 2.7h before the deciding time (price: winner traded &gt;= 0.9 from here until resolution); that outcome won (payout 5,424 USDC). The wallet…</td>
+    </tr>
   
   </tbody>
 </table>
