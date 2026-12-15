@@ -17,18 +17,44 @@ Oddly is an independent project, not affiliated with Polymarket.
 **Status:** v0.1.0, the first public release. All four rules, the market
 outcome-risk score, the backtest tools and a read-only dashboard work. What
 the backtests found, and how every threshold was chosen, is in
-[`docs/methodology.md`](docs/methodology.md); the short version is under
+[`docs/methodology.md`](https://github.com/skraptt/oddly/blob/main/docs/methodology.md); the short version is under
 [What the backtests found](#what-the-backtests-found).
 
 **[Live demo](https://skraptt.github.io/oddly/)**: the
 150 highest-scoring alerts from the backtest sample, as static pages, with
-wallet addresses masked. **[Write-up](docs/writeup.md)**: what I built, how I
+wallet addresses masked. **[Write-up](https://github.com/skraptt/oddly/blob/main/docs/writeup.md)**: what I built, how I
 tested it, and which signals did not survive the test.
 
 ## Quick start
 
-Requires Python 3.12 and [uv](https://docs.astral.sh/uv/). No API keys: both
-Polymarket APIs are public.
+No API keys: both Polymarket APIs are public.
+
+**From PyPI** (Python 3.12+). Data and config overrides go in the working
+directory:
+
+```bash
+pip install oddly        # or: uv tool install oddly
+oddly init               # optional: copies the default config to ./config for editing
+oddly live --days 3      # screen the last 3 days' resolved markets and run the rules
+oddly serve              # browse the alerts at http://127.0.0.1:8000
+```
+
+**With Docker.** Everything is kept in the mounted directory, written as
+your own user:
+
+```bash
+mkdir -p oddly-work
+```
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/oddly-work:/work" ghcr.io/skraptt/oddly live --days 3
+```
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -p 8000:8000 -v "$PWD/oddly-work:/work" ghcr.io/skraptt/oddly serve --host 0.0.0.0
+```
+
+**From source**, for development (needs [uv](https://docs.astral.sh/uv/)):
 
 ```bash
 git clone https://github.com/skraptt/oddly
@@ -54,7 +80,9 @@ uv run oddly serve
 Data goes to `data/` (gitignored): `data/raw/` holds every raw API response,
 gzipped with the request that produced it, so nothing is fetched twice;
 `data/oddly.duckdb` holds the normalized tables. Settings live in
-`config/sources.yaml`, thresholds in `config/rules.yaml`.
+`config/sources.yaml`, thresholds in `config/rules.yaml`. An installed
+package reads `./config/<file>` when it exists and its bundled defaults
+otherwise; the rules config hash in every report says which thresholds ran.
 
 ### More ways to load data
 
@@ -157,7 +185,7 @@ database is kept as an artifact for 30 days.
 
 ## Rules
 
-All thresholds live in [`config/rules.yaml`](config/rules.yaml); a copy of the
+All thresholds live in [`config/rules.yaml`](https://github.com/skraptt/oddly/blob/main/config/rules.yaml); a copy of the
 file is stored with every run (`rule_runs` table), and every alert's evidence
 names the rule, its version, the thresholds, the measured values, the score
 factors and each trade involved.
@@ -188,7 +216,7 @@ of precision.
 
 From a stratified sample of 6,000 markets (264 surprise markets and 1,500
 controls, weighted to the 33,976 markets in the frame), detailed in
-[`docs/methodology.md`](docs/methodology.md):
+[`docs/methodology.md`](https://github.com/skraptt/oddly/blob/main/docs/methodology.md):
 
 - **Late long shots are priced about right.** Buys below 0.20 in the 48 hours
   before the outcome became known won 12.3% of the time against 12.1%
@@ -228,7 +256,7 @@ controls, weighted to the 33,976 markets in the frame), detailed in
 **Known cases.** On five publicly reported cases (market level, no wallets
 named), the rules alerted on the reported outcome in four; both misses were
 bought above rule 2's 0.20 price ceiling. In the flagged markets many other
-wallets were flagged too. Details: [`docs/known-cases.md`](docs/known-cases.md).
+wallets were flagged too. Details: [`docs/known-cases.md`](https://github.com/skraptt/oddly/blob/main/docs/known-cases.md).
 
 So the tool is a way to find and explain activity worth a look, ranked
 mostly by how plausible it is that a few people knew the outcome early. It
@@ -243,7 +271,7 @@ does not detect wrongdoing, and its alerts should be read that way.
 - The market outcome-risk score is a keyword heuristic and will misfire on
   some questions (17 of 80 in a fresh hand-read sample); every alert shows
   what matched, and markets can be overridden in the config. Its validation
-  is in [`docs/methodology.md`](docs/methodology.md#validation).
+  is in [`docs/methodology.md`](https://github.com/skraptt/oddly/blob/main/docs/methodology.md#validation).
 - The Data API serves about three years of trades; older activity needs the
   backfill dataset.
 
@@ -305,12 +333,12 @@ This note is not legal advice.
 ## Contributing
 
 Issues, new rules and better controls are welcome. See
-[`CONTRIBUTING.md`](CONTRIBUTING.md) for the set-up, the ground rules and good
+[`CONTRIBUTING.md`](https://github.com/skraptt/oddly/blob/main/CONTRIBUTING.md) for the set-up, the ground rules and good
 places to start.
 
 ## Licence
 
-The code is released under the [MIT licence](LICENSE).
+The code is released under the [MIT licence](https://github.com/skraptt/oddly/blob/main/LICENSE).
 
 - Data you download with it keeps its own terms: the historical backfill
   dataset is CC-BY-4.0 (see "Backfill dataset and licence" above), and the
