@@ -48,6 +48,7 @@ from oddly.backtest.runner import run_rules
 from oddly.backtest.stats import MarketBootstrap, holm, lift_interval, min_detectable_lift, ratio_test, subtract
 from oddly.backtest.stats import by_market as per_market
 from oddly.rules import LoadedRules, RunWindow
+from oddly.scoring.market_risk import assess_markets
 
 R2 = "pre_resolution_concentration"
 
@@ -150,6 +151,12 @@ def wallet_history(p: dict[str, Any], new_days: float = 7) -> str:
     return f"new (<= {new_days:g}d)" if age <= new_days else "established"
 
 
+def risk_tier(score: float | None) -> str:
+    if score is None:
+        return "not scored"
+    return "high (>= 0.7)" if score >= 0.7 else "low (< 0.3)" if score < 0.3 else "middle (0.3-0.7)"
+
+
 FEATURES: dict[str, tuple[str, Callable[[dict[str, Any]], str], list[str]]] = {
     "size": (
         "position size (USDC)",
@@ -175,6 +182,11 @@ FEATURES: dict[str, tuple[str, Callable[[dict[str, Any]], str], list[str]]] = {
         "wallet history (complete histories only)",
         wallet_history,
         ["new (<= 7d)", "established", "history not loaded"],
+    ),
+    "market_risk": (
+        "market outcome-risk score (config/rules.yaml)",
+        lambda p: risk_tier(p.get("market_risk")),
+        ["high (>= 0.7)", "middle (0.3-0.7)", "low (< 0.3)", "not scored"],
     ),
     "repeat": (
         "wallet's late long shots in other sampled markets",
@@ -321,6 +333,11 @@ def build_strata_report(strata: list[Stratum], loaded: LoadedRules, reps: int = 
             r.rule_id: calibration_for_rule(s.con, loaded, r.rule_id, result, with_markets=True) for r in loaded.rules
         }
         s.positions = late_longshot_positions(s.con, loaded) if any(r.rule_id == R2 for r in loaded.rules) else []
+        if loaded.market_risk is not None and s.positions:
+            risk = assess_markets(s.con, loaded.market_risk, [p["condition_id"] for p in s.positions])
+            for p in s.positions:
+                p["market_risk"] = risk[p["condition_id"]]["score"]
+                p["market_risk_category"] = risk[p["condition_id"]].get("category") or risk[p["condition_id"]]["source"]
     boot = bootstrap_for(strata, reps, seed)
     return {
         "config_hash": loaded.config_hash,

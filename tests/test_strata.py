@@ -119,3 +119,16 @@ def test_report_tests_buckets_and_rules(strata, loaded):
 
     md = render_strata_markdown(r)
     assert "p (Holm)" in md and "Detectable" in md and "by construction" in md
+
+
+def test_positions_carry_market_risk_tier(strata, loaded):
+    from oddly.backtest.strata import risk_tier
+
+    assert [risk_tier(x) for x in (None, 0.1, 0.3, 0.5, 0.7, 0.9)] == [
+        "not scored", "low (< 0.3)", "middle (0.3-0.7)", "middle (0.3-0.7)", "high (>= 0.7)", "high (>= 0.7)",
+    ]  # fmt: skip
+    r = build_strata_report(strata, loaded, reps=50, seed=1)
+    assert all(p["market_risk"] is not None for s in strata for p in s.positions)
+    buckets = r["late_longshots"]["features"]["market_risk"]["buckets"]
+    assert sum(b["positions"] for b in buckets) == r["late_longshots"]["overall"]["positions"]
+    assert "not scored" not in {b["bucket"] for b in buckets}
