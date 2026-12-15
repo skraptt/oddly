@@ -113,6 +113,11 @@ def main(argv: list[str] | None = None) -> None:
         "--stratum", nargs=3, action="append", required=True, metavar=("NAME", "DB", "SHARE"),
         help="a sample: name, DuckDB path, share of the scanned population it stands for (e.g. 91/3000)",
     )  # fmt: skip
+    cs.add_argument(
+        "--markets", nargs=2, action="append", default=[], metavar=("NAME", "FILE"),
+        help="restrict stratum NAME to the condition ids in FILE (one per line), e.g. a random subset "
+             "whose wallet histories were loaded; its weight per market follows",
+    )  # fmt: skip
     cs.add_argument("--rules", default=None, help="rules.yaml (default config/rules.yaml)")
     cs.add_argument("--out", required=True, help="report directory")
     cs.add_argument("--reps", type=int, default=1000, help="bootstrap repetitions")
@@ -399,6 +404,11 @@ def _compare_strata(args, parser) -> None:
     if abs(sum(shares) - 1) > 0.01:
         print(f"note: stratum shares add up to {sum(shares):.3f}, not 1")
     strata = [Stratum(name, db.connect(path), share) for (name, path, _), share in zip(args.stratum, shares, strict=True)]
+    names = {s.name: s for s in strata}
+    for name, file in args.markets:
+        if name not in names:
+            parser.error(f"--markets: no stratum named {name}")
+        names[name].only_markets = [ln.strip() for ln in Path(file).read_text().splitlines() if ln.strip()]
     loaded = load_rules(args.rules) if args.rules else load_rules()
     report = build_strata_report(strata, loaded, args.reps, args.seed)
     path = write_strata_report(Path(args.out), report)

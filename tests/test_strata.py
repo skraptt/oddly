@@ -132,3 +132,12 @@ def test_positions_carry_market_risk_tier(strata, loaded):
     buckets = r["late_longshots"]["features"]["market_risk"]["buckets"]
     assert sum(b["positions"] for b in buckets) == r["late_longshots"]["overall"]["positions"]
     assert "not scored" not in {b["bucket"] for b in buckets}
+
+
+def test_stratum_restricted_to_market_subset(strata, loaded):
+    strata[1].only_markets = [C2.upper()]  # case-insensitive; C1 (with the late long shot) left out
+    r = build_strata_report(strata, loaded, reps=50, seed=1)
+    control = r["strata"][1]
+    assert (control["resolved_markets"], control["late_longshot_positions"], control["market_subset"]) == (1, 0, True)
+    assert strata[1].weight == pytest.approx(0.9 / 1)
+    assert r["late_longshots"]["overall"]["positions"] == 2  # the surprise stratum's two

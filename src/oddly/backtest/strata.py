@@ -68,6 +68,8 @@ class Stratum:
     share: float
     markets: int = 0
     market_ids: list[str] = field(default_factory=list)
+    # Restrict the stratum to these markets (a random subset of its sample); None = all.
+    only_markets: list[str] | None = None
     calibration: dict[str, Any] = field(default_factory=dict)
     positions: list[dict[str, Any]] = field(default_factory=list)
     run_id: str | None = None
@@ -326,13 +328,21 @@ def combine_calibration(
 def build_strata_report(strata: list[Stratum], loaded: LoadedRules, reps: int = 1000, seed: int = 0) -> dict[str, Any]:
     for s in strata:
         s.market_ids = resolved_markets(s.con)
+        window = RunWindow()
+        if s.only_markets is not None:
+            keep = {m.lower() for m in s.only_markets}
+            s.market_ids = [m for m in s.market_ids if m in keep]
+            window = RunWindow(condition_ids=tuple(s.market_ids))
         s.markets = len(s.market_ids)
-        result = run_rules(s.con, loaded, RunWindow())
+        result = run_rules(s.con, loaded, window)
         s.run_id = result.run_id
         s.calibration = {
             r.rule_id: calibration_for_rule(s.con, loaded, r.rule_id, result, with_markets=True) for r in loaded.rules
         }
         s.positions = late_longshot_positions(s.con, loaded) if any(r.rule_id == R2 for r in loaded.rules) else []
+        if s.only_markets is not None:
+            ids = set(s.market_ids)
+            s.positions = [p for p in s.positions if p["condition_id"] in ids]
         if loaded.market_risk is not None and s.positions:
             risk = assess_markets(s.con, loaded.market_risk, [p["condition_id"] for p in s.positions])
             for p in s.positions:
@@ -343,7 +353,7 @@ def build_strata_report(strata: list[Stratum], loaded: LoadedRules, reps: int = 
         "config_hash": loaded.config_hash,
         "strata": [
             {"name": s.name, "share": s.share, "resolved_markets": s.markets, "run_id": s.run_id,
-             "late_longshot_positions": len(s.positions)}
+             "late_longshot_positions": len(s.positions), "market_subset": s.only_markets is not None}
             for s in strata
         ],  # fmt: skip
         "calibration": combine_calibration(strata, boot=boot),

@@ -133,6 +133,9 @@ def calibration_for_rule(
         baseline_label = f"all resolved-market positions >= {c.min_trade_usdc:,.0f} USDC"
     elif rule_id == "improbable_accuracy":  # all long-shot positions vs those of flagged wallets
         ps = [p for p in rule.positions(con) if p["history_complete"] or not c.require_complete_history]
+        if result.window.condition_ids:
+            ids = {m.lower() for m in result.window.condition_ids}
+            ps = [p for p in ps if p["condition_id"] in ids]
         flagged_wallets = {a.wallets[0] for a in alerts}
 
         def calib(rows: list[dict]) -> Calibration:
