@@ -186,6 +186,11 @@ controls, weighted to the 33,976 markets in the frame), detailed in
   once their full histories were loaded (lift 0.66–1.25).
 - **Coordinated groups exist, but win as priced.** Rule 4 finds wallets that
   act together; on average they do not know more.
+- **The market risk score points the right way, but on thin evidence.** Late
+  long shots win more than priced in high-scored markets (lift 1.43) and far
+  less in low-scored ones (0.26). The high tier's lift rests on one market,
+  and the top-scored category (speaker mentions) has lift 0.53. In a
+  hand-read sample of 80 markets, about one in six got a clearly wrong tier.
 
 **Known cases.** On five publicly reported cases (market level, no wallets
 named), the rules alerted on the reported outcome in four; both misses were
@@ -203,8 +208,9 @@ does not detect wrongdoing, and its alerts should be read that way.
   traded. Very active wallets take many requests; a history cut short with
   `--max-wallet-pages` stays marked incomplete and the wallet is not tested.
 - The market outcome-risk score is a keyword heuristic and will misfire on
-  some questions; every alert shows what matched, and markets can be
-  overridden in the config.
+  some questions (about one in six in a hand-read sample); every alert shows
+  what matched, and markets can be overridden in the config. Its validation
+  is in [`docs/methodology.md`](docs/methodology.md#validation).
 - The Data API serves about three years of trades; older activity needs the
   backfill dataset.
 

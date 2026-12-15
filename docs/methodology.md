@@ -91,7 +91,8 @@ review carry most of the weight in ranking alerts.
 
 ### Significance and sample size
 
-Sixteen bucket comparisons were made above, and at a 90% level one or two
+Sixteen bucket comparisons were made above (nineteen once the market-risk
+tiers below are added), and at a 90% level one or two
 would clear their interval by chance alone. `oddly compare-strata` therefore
 tests each bucket against the rest of the positions on the same bootstrap
 draws (the ratio of the two lifts, resampling markets within each stratum,
@@ -101,7 +102,7 @@ second decimal because all statistics now share one set of draws.
 
 | Bucket | Lift | vs rest (90%) | p | p (Holm) | Verdict |
 |---|---:|---|---:|---:|---|
-| Last buy < 1h before the deciding time | 0.27 | 0.22 (0.05–0.55) | 0.001 | **0.016** | Holds: last-hour long shots lose |
+| Last buy < 1h before the deciding time | 0.27 | 0.22 (0.05–0.55) | 0.001 | **0.016** (0.019 of 19) | Holds: last-hour long shots lose |
 | Entry price < 0.05 | 6.96 | 8.11 (1.50–12.04) | 0.042 | 0.63 | Does not survive correction |
 | Entry price 0.10–0.20 | 0.75 | 0.32 (0.20–0.86) | 0.046 | 0.64 | Does not survive correction |
 | Wallet won a late long shot elsewhere | 1.21 | 1.23 (0.79–2.07) | 0.42 | 1.00 | No difference |
@@ -228,6 +229,48 @@ On the 264 surprise markets of the backtest sample, 10% fell to the default.
 The patterns will misfire on some questions; every alert names the category,
 the field and the text that matched, and any market can be overridden by
 condition id or slug with a stated reason.
+
+### Validation
+
+The score makes a testable claim: where a few people know the outcome early,
+late long shots on the eventual winner should win more often than their
+prices imply. The stratified backtest groups rule 2's baseline positions
+(959 late long shots, either outcome) by their market's score:
+
+| Tier | Positions | Won | Lift | 90% interval | vs rest | p (Holm, of 19) |
+|---|---:|---:|---:|---|---|---:|
+| high (≥ 0.7) | 588 | 222 | 1.43 | 0.62–2.57 | 2.72 (0.99–6.11) | 1.00 |
+| middle (0.3–0.7) | 248 | 53 | 0.70 | 0.36–1.20 | 0.62 (0.26–1.64) | 1.00 |
+| low (< 0.3) | 123 | 12 | 0.26 | 0.10–0.58 | 0.22 (0.08–0.63) | 0.25 |
+
+- **The order is right.** Lift falls from high to middle to low, as the
+  score predicts. High against low, the comparison the score itself implies:
+  ratio 5.5 (90%: 1.6–16.1), p = 0.019 as a single test. Counted among all
+  nineteen bucket comparisons it does not hold.
+- **The high tier rests on one market.** "US x Iran ceasefire by April 7?"
+  carries 44% of the high tier's weighted wins. Without it the tier's lift is
+  0.85; without the top three, 0.61. What the score reliably separates is the
+  low tier, where late long shots lose (sports, prices, published data: the
+  favourite–longshot bias), not a high tier where they win.
+- **Speaker mentions do not behave as scored.** The highest-scored category
+  (0.90; mostly tweet counts and "will X say Y") has lift 0.53 (90%:
+  0.25–0.94) over 55 markets. Its score is a candidate for lowering.
+- **Classifier accuracy.** In a random sample of 80 resolved control markets,
+  read by hand (one reader, so a judgement, not ground truth), 61 got a
+  sensible tier, 13 a clearly wrong one and 6 were debatable. Most errors are
+  markets that fell to the default (12 of 80; 10 of them have an obvious
+  tier: "Wimbledon", "crude oil", "traded to", "NFL Draft" first pick,
+  published case counts) or keywords that match the wrong sense (a PM "after
+  the 2025 election" scored as an appointment, a conviction "before the
+  election" as an election; voted sports awards such as MVP scored as sports).
+- **Known cases.** Of the six case markets, two scored high (Nobel 0.85;
+  both Iran strike markets 0.70), two fell to the default (0.50: Maduro out,
+  Axiom accused) and one scored low (0.30: Google Year in Search).
+
+Verdict: the score's direction is supported, its size is not measured, and
+the evidence for the high tier is one market deep. Until a larger sample
+says more, treat it as a ranking aid that mainly pushes public-event markets
+down, and read the category behind every alert's score.
 
 ## Rule 4: coordinated wallets
 
