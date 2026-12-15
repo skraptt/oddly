@@ -105,6 +105,7 @@
   [data-mode="simple"] .card { flex:none; width:100%; }
   [data-mode="simple"] .q { min-height:0; }
   .plain { color:var(--muted); font-size:15px; margin:0; }
+  .odds { color:var(--muted); font-size:13px; margin:0; }
   .simple-note { color:var(--muted); font-size:13px; text-align:center; max-width:520px; margin:16px auto 0; }
   footer { color:var(--muted); font-size:13px; padding:24px 0 48px; border-top:1px solid var(--line); }
 </style>
@@ -131,7 +132,7 @@
 
 <section id="cards">
   <h2>Flagged for review</h2>
-  <p class="lede">The highest-scoring alerts, one per market. Tap a card to see every trade, threshold and score factor.</p>
+  <p class="lede">The highest-scoring alerts, one per market. These bets won, but most like them lose: late long shots won 12.3% of the time, about what their prices said. A flag means worth a look, not proof. Tap a card for every trade and threshold.</p>
   <div class="railhead"><div class="legend"><span><i class="line"></i>price of the outcome bought</span><span><i></i>the flagged trades</span>
     <span><i class="dash"></i>outcome became clear</span><span>top line = 100¢</span></div>
     <div class="arrows"><button type="button" aria-label="Previous cards" data-dir="-1">←</button><button type="button" aria-label="Next cards" data-dir="1">→</button></div></div>
@@ -147,6 +148,7 @@
           It paid out 324.8k.</p>
         <div class="facts"><span><b>17.8k</b>USDC in</span><span><b>324.8k</b>paid out</span>
           <span><b>3.4 h</b>before it was clear</span></div>
+        <p class="odds">Priced as about 1 in 20. Most bets like this lose.</p>
       
       <div class="more"><span>score 0.52 · needs review</span><span>Why flagged →</span></div>
     </a>
@@ -161,6 +163,7 @@
           It paid out 10.3k.</p>
         <div class="facts"><span><b>766</b>USDC in</span><span><b>10.3k</b>paid out</span>
           <span><b>24.4 h</b>before it was clear</span></div>
+        <p class="odds">Priced as about 1 in 14. Most bets like this lose.</p>
       
       <div class="more"><span>score 0.45 · needs review</span><span>Why flagged →</span></div>
     </a>
@@ -175,6 +178,7 @@
           It paid out 13.2k.</p>
         <div class="facts"><span><b>1.4k</b>USDC in</span><span><b>13.2k</b>paid out</span>
           <span><b>19 min</b>before it was clear</span></div>
+        <p class="odds">Priced as about 1 in 9. Most bets like this lose.</p>
       
       <div class="more"><span>score 0.45 · needs review</span><span>Why flagged →</span></div>
     </a>
@@ -202,6 +206,7 @@
           It paid out 12.2k.</p>
         <div class="facts"><span><b>769</b>USDC in</span><span><b>12.2k</b>paid out</span>
           <span><b>17.8 h</b>before it was clear</span></div>
+        <p class="odds">Priced as about 1 in 17. Most bets like this lose.</p>
       
       <div class="more"><span>score 0.41 · needs review</span><span>Why flagged →</span></div>
     </a>
@@ -216,6 +221,7 @@
           It paid out 49.4k.</p>
         <div class="facts"><span><b>1.2k</b>USDC in</span><span><b>49.4k</b>paid out</span>
           <span><b>8 min</b>before it was clear</span></div>
+        <p class="odds">Priced as about 1 in 50. Most bets like this lose.</p>
       
       <div class="more"><span>score 0.37 · needs review</span><span>Why flagged →</span></div>
     </a>
@@ -230,6 +236,7 @@
           It paid out 9.3k.</p>
         <div class="facts"><span><b>1.5k</b>USDC in</span><span><b>9.3k</b>paid out</span>
           <span><b>22.8 h</b>before it was clear</span></div>
+        <p class="odds">Priced as about 1 in 6. Most bets like this lose.</p>
       
       <div class="more"><span>score 0.36 · needs review</span><span>Why flagged →</span></div>
     </a>
@@ -257,6 +264,7 @@
           It paid out 422.1k.</p>
         <div class="facts"><span><b>31.2k</b>USDC in</span><span><b>422.1k</b>paid out</span>
           <span><b>6.4 h</b>before it was clear</span></div>
+        <p class="odds">Priced as about 1 in 14. Most bets like this lose.</p>
       
       <div class="more"><span>score 0.33 · needs review</span><span>Why flagged →</span></div>
     </a>
@@ -271,6 +279,7 @@
           It paid out 17.4k.</p>
         <div class="facts"><span><b>1.1k</b>USDC in</span><span><b>17.4k</b>paid out</span>
           <span><b>2.6 h</b>before it was clear</span></div>
+        <p class="odds">Priced as about 1 in 17. Most bets like this lose.</p>
       
       <div class="more"><span>score 0.32 · needs review</span><span>Why flagged →</span></div>
     </a>
@@ -285,6 +294,7 @@
           It paid out 4.2k.</p>
         <div class="facts"><span><b>590</b>USDC in</span><span><b>4.2k</b>paid out</span>
           <span><b>19.6 h</b>before it was clear</span></div>
+        <p class="odds">Priced as about 1 in 7. Most bets like this lose.</p>
       
       <div class="more"><span>score 0.30 · needs review</span><span>Why flagged →</span></div>
     </a>
@@ -303,7 +313,7 @@
     </a>
   
   </div>
-  <p class="simple-note">Flagged ≠ proof. It could be luck or someone reading the news fast. Tap a card for the details.</p>
+  <p class="simple-note">These bets won, but most bets like them lose. Flagged ≠ proof: it could be luck or someone reading the news fast. Tap a card for the details.</p>
   <p class="note">A flag is a pattern that needs human review, not proof of anything. Luck, reading public news fast and hedging
     elsewhere all look the same. Wallets are shown as pseudonyms (w-…); the tool never tries to find out who is behind them.</p>
 </section>
