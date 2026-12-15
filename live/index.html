@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oddly · Live review queue</title>
+<meta name="description" content="Every day Oddly screens newly resolved Polymarket markets and runs the same rules as the backtest. Updated 2026-12-15 20:11 UTC.">
+<meta property="og:title" content="Just resolved, worth a look">
+<meta property="og:description" content="Every day Oddly screens newly resolved Polymarket markets and runs the same rules as the backtest. Updated 2026-12-15 20:11 UTC.">
+<script>
+  (function () {
+    const q = new URLSearchParams(location.search).get("simple");
+    if (q !== null) localStorage.setItem("oddly-simple", q === "0" ? "0" : "1");
+    if (localStorage.getItem("oddly-simple") === "1") document.documentElement.dataset.mode = "simple";
+  })();
+</script>
+<style>
+  :root { --bg:#0f1012; --card:#191a1d; --line:#2a2c31; --fg:#efefef; --muted:#9c9c9c;
+          --accent:#338ced; --dot:#e76624; --brand:#fbf86f; --on-brand:#0f1012; --good:#0aac23; --warn:#f1d7b6; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color:inherit; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  nav { display:flex; flex-wrap:wrap; gap:6px 20px; align-items:center; padding:18px 0; font-size:14px; }
+  nav a { white-space:nowrap; }
+  ::selection { background:var(--brand); color:var(--on-brand); }
+  nav .brand { color:var(--brand); font-weight:800; font-size:20px; letter-spacing:-.02em; text-decoration:none; margin-right:auto; }
+  nav .toggle { order:9; }
+  nav a:not(.brand) { color:var(--muted); text-decoration:none; } nav a:hover { color:var(--fg); }
+  .hero { padding:56px 0 32px; }
+  .hero h1 { font-size:clamp(40px, 8vw, 84px); line-height:1.02; letter-spacing:-.03em; margin:0 0 20px; max-width:14ch; }
+  .hero p { font-size:clamp(18px, 2.4vw, 22px); color:var(--muted); max-width:44ch; margin:0 0 28px; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:999px; font-weight:600; text-decoration:none; margin:0 8px 8px 0; }
+  .btn.primary { background:var(--brand); color:var(--on-brand); }
+  .btn:focus-visible, .card:focus-visible, .toggle:focus-visible { outline:2px solid var(--brand); outline-offset:3px; } .btn.ghost { border:1px solid var(--line); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(200px, 42vw), 1fr)); gap:10px; margin:24px 0 56px; }
+  .stat { background:var(--card); border-radius:16px; padding:20px; }
+  .stat b { display:block; font-size:clamp(32px, 5vw, 44px); letter-spacing:-.02em; line-height:1.1; }
+  .stat span { color:var(--muted); font-size:14px; }
+  h2 { font-size:clamp(26px, 4vw, 36px); letter-spacing:-.02em; margin:0 0 6px; }
+  .lede { color:var(--muted); margin:0 0 20px; }
+  .railhead { display:flex; justify-content:space-between; align-items:end; gap:12px; }
+  .arrows { display:flex; gap:8px; margin-bottom:14px; }
+  .arrows button { width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--fg); font-size:18px; cursor:pointer; }
+  .arrows button:hover { border-color:var(--brand); color:var(--brand); }
+  .rail { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 20px 18px;
+          margin:0 -20px; scrollbar-width:thin; }
+  .card { flex:0 0 min(84vw, 330px); scroll-snap-align:start; background:var(--card); border:1px solid var(--line);
+          border-radius:20px; padding:18px; display:flex; flex-direction:column; gap:10px; text-decoration:none; }
+  .card:hover { border-color:var(--brand); }
+  .chip { align-self:flex-start; font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 10px; }
+  .q { font-weight:600; line-height:1.3; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; min-height:3.9em; }
+  .big { font-size:30px; font-weight:700; letter-spacing:-.02em; line-height:1.1; }
+  .big small { font-size:15px; font-weight:500; color:var(--muted); letter-spacing:0; }
+  .won { color:var(--good); }
+  .facts { display:flex; gap:16px; font-size:13px; color:var(--muted); flex-wrap:wrap; }
+  .facts b { color:var(--fg); font-size:15px; display:block; }
+  .more { margin-top:auto; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; }
+  .more span:last-child { color:var(--brand); }
+  svg.spark { width:100%; height:auto; display:block; }
+  .spark-top { stroke:var(--line); stroke-dasharray:3 4; }
+  .spark-line { fill:none; stroke:var(--accent); stroke-width:2; stroke-linejoin:round; }
+  .spark-vline { stroke:var(--muted); stroke-dasharray:3 3; }
+  .spark-dot { fill:var(--dot); stroke:var(--card); stroke-width:2; }
+  .legend { font-size:13px; color:var(--muted); display:flex; gap:16px; flex-wrap:wrap; margin:-8px 0 14px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--dot); margin-right:6px; vertical-align:-1px; }
+  .legend i.line { width:16px; height:2px; border-radius:1px; background:var(--accent); vertical-align:3px; }
+  .legend i.dash { width:0; height:12px; border-left:1.5px dashed var(--muted); border-radius:0; background:none; vertical-align:-2px; }
+  section { margin:0 0 64px; }
+  .findings { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; }
+  .finding { background:var(--card); border-radius:16px; padding:20px; }
+  .finding b { font-size:34px; letter-spacing:-.02em; display:block; line-height:1.1; margin-bottom:8px; }
+  .finding h3 { margin:0 0 6px; font-size:17px; } .finding p { margin:0; color:var(--muted); font-size:15px; }
+  figure { margin:16px 0 0; } figure img { width:100%; border-radius:16px; background:#fff; display:block; }
+  figcaption { color:var(--muted); font-size:13px; margin-top:8px; }
+  .note { border:1px solid #5a4630; background:#1f1912; color:var(--warn); border-radius:14px; padding:14px 16px; font-size:14px; }
+  @media (max-width:600px) {
+    nav .brand { flex-basis:100%; }
+    .hero { padding:24px 0 8px; }
+    .stat { padding:14px; } .stat span { font-size:13px; }
+    section { margin-bottom:48px; }
+    .arrows { display:none; } .legend { font-size:12px; gap:4px 12px; }
+  }
+  .toggle { display:inline-flex; align-items:center; gap:8px; background:none; border:1px solid var(--line); color:var(--fg);
+            border-radius:999px; padding:6px 12px 6px 8px; font:inherit; font-size:14px; cursor:pointer; }
+  .toggle .knob { width:30px; height:18px; border-radius:999px; background:var(--line); position:relative; transition:background .2s; }
+  .toggle .knob::after { content:""; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:var(--fg); transition:left .2s; }
+  .plain, .simple-note { display:none; }
+  /* Simple view: headline and cards only, stacked; one plain sentence per card. */
+  [data-mode="simple"] .toggle .knob { background:var(--brand); }
+  [data-mode="simple"] .toggle .knob::after { background:var(--on-brand); }
+  [data-mode="simple"] .toggle .knob::after { left:14px; }
+  [data-mode="simple"] .hero p, [data-mode="simple"] .hero .btn, [data-mode="simple"] .stats,
+  [data-mode="simple"] #findings, [data-mode="simple"] .lede, [data-mode="simple"] .railhead,
+  [data-mode="simple"] .chip, [data-mode="simple"] .facts, [data-mode="simple"] .more span:first-child,
+  [data-mode="simple"] #cards > .note, [data-mode="simple"] footer p:first-of-type,
+  [data-mode="simple"] nav a:not(.brand) { display:none; }
+  [data-mode="simple"] .plain, [data-mode="simple"] .simple-note { display:block; }
+  [data-mode="simple"] .hero { padding:24px 0 8px; }
+  [data-mode="simple"] .hero h1 { font-size:clamp(36px, 7vw, 64px); margin:0 auto; }
+  [data-mode="simple"] .hero, [data-mode="simple"] #cards h2 { text-align:center; }
+  [data-mode="simple"] #cards h2 { margin-bottom:16px; }
+  [data-mode="simple"] .rail { flex-direction:column; overflow:visible; margin:0 auto; padding:0; max-width:520px; gap:16px; }
+  [data-mode="simple"] .card { flex:none; width:100%; }
+  [data-mode="simple"] .q { min-height:0; }
+  .plain { color:var(--muted); font-size:15px; margin:0; }
+  .odds { color:var(--muted); font-size:13px; margin:0; }
+  .simple-note { color:var(--muted); font-size:13px; text-align:center; max-width:520px; margin:16px auto 0; }
+  footer { color:var(--muted); font-size:13px; padding:24px 0 48px; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="index.html">Oddly</a>
+  <button class="toggle" type="button" aria-pressed="false" title="Show only the essentials"><span class="knob"></span>Simple view</button>
+  <a href="alerts.html">All 0 alerts</a>
+  <a href="../">Backtest</a><a href="https://github.com/skraptt/oddly">GitHub</a>
+</nav>
+
+<header class="hero">
+  <h1>Just resolved, worth a look</h1>
+  <p>Every day Oddly screens newly resolved Polymarket markets and runs the same rules as the backtest. Updated 2026-12-15 20:11 UTC.</p>
+  <a class="btn primary" href="#cards">See flagged trades</a>
+  <a class="btn ghost" href="#findings">How to read this</a>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>33</b><span>markets screened so far</span></div><div class="stat"><b>6</b><span>where the winner was a long shot shortly before</span></div><div class="stat"><b>0</b><span>flagged positions, in 0 markets</span></div>
+</div>
+
+<section id="cards">
+  <h2>Flagged for review</h2>
+  <p class="lede">Highest-scoring alert per market. Most bets like these lose; in the backtest, late long shots won about as often as their prices said. A flag means worth a look, not proof, and never says who is behind a wallet.</p>
+  <div class="railhead"><div class="legend"><span><i class="line"></i>price of the outcome bought</span><span><i></i>the flagged trades</span>
+    <span><i class="dash"></i>outcome became clear</span><span>top line = 100¢</span></div>
+    <div class="arrows"><button type="button" aria-label="Previous cards" data-dir="-1">←</button><button type="button" aria-label="Next cards" data-dir="1">→</button></div></div>
+  <div class="rail">
+  
+  </div>
+  <p class="simple-note">These bets won, but most bets like them lose. Flagged ≠ proof: it could be luck or someone reading the news fast. Tap a card for the details.</p>
+  <p class="note">A flag is a pattern that needs human review, not proof of anything. Luck, reading public news fast and hedging
+    elsewhere all look the same. Wallets are shown as pseudonyms (w-…); the tool never tries to find out who is behind them.</p>
+</section>
+
+<section id="findings">
+  <h2>How to read this</h2>
+  <p class="lede">What the queue covers, and what the backtest says about it.</p>
+  <div class="findings">
+  <div class="finding"><b>3 days</b><h3>Recently resolved only</h3><p>Markets whose end date is in the last 3 days, with enough volume, and not sports games or recurring price and weather series: the same markets the backtest covered.</p></div><div class="finding"><b>&lt; 0.20</b><h3>Only surprises are loaded</h3><p>Rule 2 can only fire where the winner traded below 0.20 shortly before the outcome became known, so only those markets&#39; trades are loaded.</p></div><div class="finding"><b>1 of 19</b><h3>Most signals do not hold</h3><p>In the backtest only one feature survived correction for the number of tests: last-hour long shots lose. Read every alert&#39;s evidence, not just its score.</p></div>
+  </div>
+  
+</section>
+
+<footer>
+  Rules config c7472b282d257f65. Every alert links to its trades, thresholds and the rule that fired. Wallets are pseudonymised.
+  <p>Flagged activity is a pattern that requires human review, not a finding of wrongdoing. Luck, fast reading of public news and hedging elsewhere produce the same patterns. Wallets are pseudonymous addresses; no attempt is made to identify who controls them.</p>
+  <p>Oddly is an independent open-source project, not affiliated with Polymarket.</p>
+  <p><a href="alerts.html">All alerts</a> · <a href="../">Backtest</a> · <a href="https://github.com/skraptt/oddly">GitHub</a></p>
+</footer>
+</div>
+<script>
+  const root = document.documentElement, toggle = document.querySelector(".toggle");
+  const sync = () => toggle.setAttribute("aria-pressed", root.dataset.mode === "simple");
+  toggle.addEventListener("click", () => {
+    if (root.dataset.mode === "simple") delete root.dataset.mode; else root.dataset.mode = "simple";
+    localStorage.setItem("oddly-simple", root.dataset.mode === "simple" ? "1" : "0"); sync();
+  });
+  sync();
+  const rail = document.querySelector(".rail");
+  document.querySelectorAll(".arrows button").forEach(b => b.addEventListener("click", () =>
+    rail.scrollBy({ left: b.dataset.dir * (rail.querySelector(".card").offsetWidth + 14), behavior: "smooth" })));
+</script>
+</body>
+</html>
