@@ -184,6 +184,10 @@ controls, weighted to the 33,976 markets in the frame), detailed in
 - **Wallets that looked improbably accurate were not.** Seven wallets that
   rule 3 would have flagged on the surprise markets alone looked ordinary
   once their full histories were loaded (lift 0.66–1.25).
+- **New wallets are not informed wallets.** With wallet histories loaded
+  for 564 markets, rule 1's 1,220 flags were mostly large bets on
+  favourites, which won as priced; new wallets' large long-shot positions
+  won about a quarter as often as priced (lift 0.28, 90%: 0.06–0.80).
 - **Coordinated groups exist, but win as priced.** Rule 4 finds wallets that
   act together; on average they do not know more.
 - **The market risk score points the right way, but on thin evidence.** Late

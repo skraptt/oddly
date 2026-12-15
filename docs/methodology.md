@@ -157,7 +157,8 @@ closed inside the backfilled months.
 ### Limitations
 
 - Wallet histories were not loaded for this run, so Rule 1 and wallet-age
-  features could not be measured.
+  features could not be measured here; see "Rule 1" below for the run that
+  loaded them.
 - The repeat factor depends on which markets are loaded: the same position
   can score differently in a small and a large database. The evidence lists
   what was counted, so the score can always be re-derived.
@@ -166,6 +167,50 @@ closed inside the backfilled months.
 
 A check against five publicly reported cases, with what it does and does not
 show, is in [known-cases.md](known-cases.md).
+
+## Rule 1: fresh wallet, single market
+
+Rule 1 needs each candidate wallet's complete history: a wallet looks new
+and focused when only the sampled markets are loaded. Candidates are
+narrowed first from what is stored (stored history can only make a wallet
+look newer and more focused than it is, so nobody the rule could flag is
+skipped), and wallets seen in three or more sampled markets are dropped.
+
+Loaded: all 264 surprise markets, and a random 300 of the 1,500 control
+markets (seed 3), weighted as 300 markets standing for the control share
+(`compare-strata --markets`). 6,264 wallet histories, one page of up to
+1,000 trades each; the 232 wallets with more trades stay marked incomplete
+and are not tested. Rules config `7c2bdbbe884a666c`.
+
+| Group | Positions | Won | Implied | Lift | 90% interval |
+|---|---:|---:|---:|---:|---|
+| Rule 1 flagged | 1,220 | 1,086 | 95.0% | 0.99 | 0.82–1.00 |
+| Baseline (positions ≥ 1,000 USDC) | 17,231 | 12,645 | 83.8% | 1.01 | 1.00–1.02 |
+| Flagged, entry < 0.35 | 83 | 18 | | **0.28** | 0.06–0.80 |
+| Flagged, entry 0.35–0.80 | 69 | 23 | | 0.44 | 0.20–0.78 |
+| Flagged, entry ≥ 0.80 | 1,068 | 1,045 | | 1.00 | 1.00–1.04 |
+
+- **Rule 1 finds new wallets, not informed ones.** Flagged against baseline:
+  ratio 0.98 (90%: 0.82–0.99), p = 0.002, i.e. flagged positions win
+  slightly *less* often than ordinary large positions.
+- **Most flags are favourites.** 88% of flagged positions were bought at
+  0.80 or more and won exactly as priced. A new wallet putting a large sum
+  on a near-certain outcome is common and ordinary.
+- **New wallets' long shots lose.** The pattern in the reported Nobel case,
+  a new wallet taking a large long-shot position, won about a quarter as
+  often as priced across the sample. Among late long shots (rule 2's
+  baseline), the 34 bought by wallets at most 7 days old had lift 0.72
+  (90%: 0.06–2.00), no different from established wallets.
+- **Volume.** About 3.6 flags per market, against 0.05 for rule 2: rule 1
+  as configured would dominate a reviewer's queue with ordinary activity.
+- **Known case.** The Nobel case's best rule-1 alert (score 0.85) ranks at
+  the 29th percentile of the 1,220 rule-1 alerts in this sample: the score
+  does not single it out.
+
+Consequence: rule 1 is a description ("this wallet is new and focused"),
+not a signal. It is a candidate for a much lower weight or for a role as a
+factor inside other rules rather than an alert of its own; that change has
+not been made.
 
 ## Rule 3: improbable accuracy
 

@@ -61,11 +61,14 @@ found while reviewing misclassified markets, these two among them. The
 patterns are general, but they were not written blind to these cases, so the
 rise is expected and does not show that the score works.
 
-Rule 1 has no reference: the backtest sample was loaded without wallet
-histories, so rule 1 could not fire there. Its nine alerts in the Nobel market
-are wallets whose first trade was days before a large position, which matches
-the reports of newly opened accounts, but they cannot be ranked. Wallet
-histories were loaded for the Nobel market only.
+Rule 1 has no reference in this table: the backtest sample above was loaded
+without wallet histories, so rule 1 could not fire there. Its nine alerts in
+the Nobel market are wallets whose first trade was days before a large
+position, which matches the reports of newly opened accounts. A later run
+that loaded wallet histories for the surprise markets and 300 control
+markets ([methodology](methodology.md#rule-1-fresh-wallet-single-market))
+gives rule 1 a reference of 1,220 alerts: the best Nobel alert (0.85) ranks
+at the 29th percentile, so rule 1's score does not single it out.
 
 ## What it shows
 
