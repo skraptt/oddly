@@ -1,0 +1,72 @@
+# Publicly reported cases of suspicious trading on Polymarket, used to check
+# whether the rules flag them (`oddly eval-cases`).
+#
+# Market level only. Each case names the market(s) and the outcome that the
+# reports found suspicious, the date it was reported and the public sources.
+# It never names a person, account or wallet: Oddly does not link wallets to
+# people, and a report is not a finding of wrongdoing. Some cases led to
+# charges; none of them had been decided in court when this file was written.
+#
+# Criteria for inclusion: the reporting names a specific market (or one that
+# can be identified without doubt), the suspicious side won, and the market is
+# binary and resolved.
+
+version: "1.0"
+cases:
+  - id: nobel-peace-2025
+    summary: >-
+      Bets on the eventual laureate surged in the hours before the 2025 Nobel
+      Peace Prize was announced; Norwegian officials opened an inquiry into a
+      possible leak.
+    reported: 2025-10-10
+    markets:
+      - {condition_id: "0x14a3dfeba8b22a32feb0f10763db68bc4d2abeb5bff90e9ae20de53793b35a1d", outcome: "Yes"}
+    sources:
+      - https://www.bloomberg.com/news/articles/2025-10-10/unusual-bets-on-nobel-peace-prize-winner-prompt-probe-into-leaks
+      - https://www.theblock.co/post/374199/officials-probe-polymarket-over-suspicious-trades-predicting-nobel-peace-prize-winner-reports
+
+  - id: maduro-2026
+    summary: >-
+      Bets on Maduro leaving office ahead of the January 2026 US operation in
+      Venezuela; federal charges over the use of classified information
+      followed in April 2026.
+    reported: 2026-04-23
+    markets:
+      - {condition_id: "0x580adc1327de9bf7c179ef5aaffa3377bb5cb252b7d6390b027172d43fd6f993", outcome: "Yes"}
+    sources:
+      - https://www.cnbc.com/2026/04/23/doj-soldier-polymarket-bets-venezuela-maduro.html
+      - https://www.debevoise.com/insights/publications/2026/04/polymarket-insider-trading-charges-illustrate-doj
+
+  - id: us-strikes-iran-2025
+    summary: >-
+      Large bets on US military action against Iran placed shortly before the
+      strikes of 21-22 June 2025.
+    reported: 2025-06-22
+    markets:
+      - {condition_id: "0x6c6cff89b135f5684f5a25a98fd0335814d1bc411d08bfcf0be400db76ce511a", outcome: "Yes"}
+      - {condition_id: "0x6a67b9d828d53862160e470329ffea5246f338ecfffdf2cab45211ec578b0347", outcome: "Yes"}
+    sources:
+      - https://qz.com/polymarket-iran-strike-insider-bet-prediction-markets
+
+  - id: google-year-in-search-2025
+    summary: >-
+      A run of correct bets on Google's 2025 Year in Search markets, placed
+      just before the results were first published; the CFTC later brought
+      insider-trading charges.
+    reported: 2025-12-04
+    markets:
+      - {condition_id: "0xeaf59fcbf65e45abac0383dad483239d849e6d48d9eb2a6b3bf5cc1c7e9cf2ad", outcome: "Yes"}
+    sources:
+      - https://gizmodo.com/polymarket-user-accused-of-1-million-insider-trade-on-google-search-markets-2000696258
+      - https://www.financemagnates.com/forex/google-employees-near-perfect-polymarket-bets-end-in-insider-trading-charges/
+
+  - id: zachxbt-axiom-2026
+    summary: >-
+      Concentrated bets on which company an on-chain investigator would name,
+      placed in the hours before the report was published.
+    reported: 2026-02-26
+    markets:
+      - {condition_id: "0x804bc34275d7d610dea3293c06105e925ebfcd6e454813aa27d59a882d50e86d", outcome: "Yes"}
+    sources:
+      - https://cointelegraph.com/news/suspected-insider-1-2m-zachxbt-axiom-expose
+      - https://cointelegraph.com/news/polymarket-bets-zachxbt-investigation-axiom

@@ -118,6 +118,12 @@ def main(argv: list[str] | None = None) -> None:
     cs.add_argument("--reps", type=int, default=1000, help="bootstrap repetitions")
     cs.add_argument("--seed", type=int, default=0, help="bootstrap seed")
 
+    ec = sub.add_parser("eval-cases", help="check whether the rules flag publicly reported cases (market level)")
+    ec.add_argument("--cases", default=str(PROJECT_ROOT / "config" / "known_cases.yaml"))
+    ec.add_argument("--reference", action="append", default=[], metavar="NAME=DB",
+                    help="database whose latest run's alerts the case scores are ranked against (repeatable)")
+    ec.add_argument("--out", default=str(PROJECT_ROOT / "data" / "reports" / "cases"))
+    ec.add_argument("--rules", default=None)
     sv = sub.add_parser("serve", help="read-only dashboard: alert list, alert detail, market view")
     sv.add_argument("--rules", default=None, help="rules.yaml for the market view's risk score (default config/rules.yaml)")
     sv.add_argument("--host", default="127.0.0.1")
@@ -182,6 +188,10 @@ def main(argv: list[str] | None = None) -> None:
 
     if args.cmd == "backtest":
         _backtest(con, args)
+        return
+
+    if args.cmd == "eval-cases":
+        _eval_cases(con, args, p)
         return
 
     cache = RawCache(_resolve(cfg.cache.raw_dir))
@@ -354,6 +364,26 @@ def _backtest(con, args) -> None:
     for rule_id, n in result.per_rule.items():
         print(f"{rule_id}: {n} alerts")
     print(f"run {result.run_id} (rules config {result.config_hash}); report: {path}")
+
+
+def _eval_cases(con, args, parser) -> None:
+    from oddly.backtest.cases import evaluate, latest_run, load_cases, write_cases_report
+    from oddly.backtest.report import DISCLAIMER
+    from oddly.rules import load_rules
+
+    refs = []
+    for v in args.reference:
+        if "=" not in v:
+            parser.error(f"--reference must look like NAME=DB, got {v!r}")
+        name, path = v.split("=", 1)
+        refs.append((name, db.connect(path)))
+    run_id = latest_run(con)
+    if run_id is None:
+        parser.error("no rule run in this database: run `oddly backtest` first")
+    loaded = load_rules(args.rules) if args.rules else load_rules()
+    report = evaluate(con, loaded, load_cases(args.cases), run_id, refs)
+    path = write_cases_report(Path(args.out), report, DISCLAIMER)
+    print(f"{report['cases_flagged']} of {len(report['cases'])} cases flagged on the reported outcome; report: {path}")
 
 
 def _compare_strata(args, parser) -> None:
