@@ -208,9 +208,10 @@ and are not tested. Rules config `7c2bdbbe884a666c`.
   does not single it out.
 
 Consequence: rule 1 is a description ("this wallet is new and focused"),
-not a signal. It is a candidate for a much lower weight or for a role as a
-factor inside other rules rather than an alert of its own; that change has
-not been made.
+not a signal. Since version 1.2 its score is multiplied by `rule_weight`
+(0.25 in the shipped config), so its alerts stay visible and explain
+themselves but rank below the other rules'; every alert records the weight.
+Folding it into other rules as a factor instead remains an option.
 
 ## Rule 3: improbable accuracy
 

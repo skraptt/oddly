@@ -140,7 +140,7 @@ factors and each trade involved.
 
 | Rule | Flags |
 |---|---|
-| `fresh_wallet_single_market` | a wallet's first trade was days before a large position, it trades only one or two markets, and the position is many times the market's median trade |
+| `fresh_wallet_single_market` | a wallet's first trade was days before a large position, it trades only one or two markets, and the position is many times the market's median trade. Weighted 0.25: in the backtest these positions won as priced or worse |
 | `pre_resolution_concentration` | large buys of a low-priced outcome shortly before the outcome became known, where that outcome won. "Became known" is read from the price (the start of the winner's final unbroken run at >= 0.90), because formal resolution often comes days later; it can be overridden per market. Wallets whose late long shots elsewhere won more often than priced score higher |
 | `improbable_accuracy` | a wallet whose long-shot positions won far more often than their prices imply (exact Poisson-binomial p-value; only wallets whose full history and markets are loaded) |
 | `coordinated_wallets` | wallets that keep buying the same outcome within seconds of each other, in markets that are most of what they trade. Shared funding is not checked: it needs chain data the public APIs do not serve |

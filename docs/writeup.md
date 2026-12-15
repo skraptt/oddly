@@ -53,7 +53,7 @@ constraints from the start:
 
 | Rule | Flags | Key design choice |
 |---|---|---|
-| 1. Fresh wallet, single market | A new wallet that trades one or a few markets with a position large for that market | Needs the wallet's complete history, or it does not fire |
+| 1. Fresh wallet, single market | A new wallet that trades one or a few markets with a position large for that market | Needs the wallet's complete history, or it does not fire. Weighted 0.25 since the backtest found no edge |
 | 2. Pre-resolution concentration | Large buys of a long shot (< 0.20) in the 48h before the outcome became known, where that side won | "Known" is measured from the price (the winner trading ≥ 0.9 from then on), not the formal resolution, which can come days later |
 | 3. Improbable accuracy | A wallet that wins long shots far more often than its entry prices imply | Exact Poisson-binomial tail; only wallets whose full history is loaded are tested |
 | 4. Coordinated wallets | Wallets that buy the same outcome within 60s of each other across several markets | The shared markets must be most of what *both* wallets trade, so high-frequency wallets do not match everyone |
