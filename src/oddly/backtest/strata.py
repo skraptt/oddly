@@ -80,10 +80,33 @@ class Stratum:
         return self.share / self.markets if self.markets else 0.0
 
 
-def late_longshot_positions(con: duckdb.DuckDBPyConnection, loaded: LoadedRules) -> list[dict[str, Any]]:
+def price_band(loaded: LoadedRules, band: tuple[float, float] | None) -> tuple[float, float]:
+    """The entry-price band compared: rule 2's (0, max_entry_price) unless another is given."""
+    if band is not None:
+        lo, hi = band
+        if not 0 <= lo < hi <= 1:
+            raise ValueError(f"price band must satisfy 0 <= low < high <= 1, got {band}")
+        return lo, hi
+    return 0.0, next(r for r in loaded.rules if r.rule_id == R2).config.max_entry_price
+
+
+def price_buckets(band: tuple[float, float]) -> tuple[list[float], list[str]]:
+    """Bucket edges and labels for the entry price: the historical buckets for rule 2's
+    band below 0.20, thirds of the band otherwise."""
+    lo, hi = band
+    if lo == 0 and abs(hi - 0.20) < 1e-9:
+        return [0.05, 0.10], ["< 0.05", "0.05-0.10", "0.10-0.20"]
+    a, b = lo + (hi - lo) / 3, lo + 2 * (hi - lo) / 3
+    return [a, b], [f"{lo:.2f}-{a:.2f}", f"{a:.2f}-{b:.2f}", f"{b:.2f}-{hi:.2f}"]
+
+
+def late_longshot_positions(
+    con: duckdb.DuckDBPyConnection, loaded: LoadedRules, band: tuple[float, float] | None = None
+) -> list[dict[str, Any]]:
     """Rule 2's baseline positions, with the features compared below.
 
-    One row per (wallet, market, token) of buys below max_entry_price within
+    One row per (wallet, market, token) of buys in the price band (default: below
+    rule 2's max_entry_price) within
     window_hours before the deciding time, at least min_position_usdc in total,
     either outcome. Wallet history features are only known for wallets whose
     complete history was loaded (ingest_coverage scope 'wallet').
@@ -98,7 +121,7 @@ def late_longshot_positions(con: duckdb.DuckDBPyConnection, loaded: LoadedRules)
                    t.token_id = m.token_ids[m.winning_outcome_index + 1] AS won
             FROM trades t JOIN markets m USING (condition_id) JOIN {table} d USING (condition_id)
             WHERE t.side = 'BUY' AND m.winning_outcome_index IS NOT NULL AND d.deciding_time IS NOT NULL
-              AND t.price < ? AND t.timestamp < d.deciding_time
+              AND t.price >= ? AND t.price < ? AND t.timestamp < d.deciding_time
               AND t.timestamp >= d.deciding_time - to_seconds(CAST(? * 3600 AS BIGINT))
         ),
         flow AS (SELECT condition_id, token_id, sum(size * price) AS flow_usdc FROM buys GROUP BY ALL),
@@ -111,6 +134,8 @@ def late_longshot_positions(con: duckdb.DuckDBPyConnection, loaded: LoadedRules)
             HAVING sum(size * price) >= ?
         )
         SELECT p.*, p.usdc / f.flow_usdc AS flow_share,
+               coalesce((SELECT m.event_slug FROM markets m WHERE m.condition_id = p.condition_id),
+                        p.condition_id) AS event_key,
                date_diff('second', p.last_buy, p.deciding_time) / 3600.0 AS hours_before,
                cov.key IS NOT NULL AS history_complete,
                (SELECT min(h.timestamp) FROM trades h WHERE h.wallet = p.wallet) AS wallet_first_trade,
@@ -120,7 +145,7 @@ def late_longshot_positions(con: duckdb.DuckDBPyConnection, loaded: LoadedRules)
         LEFT JOIN (SELECT DISTINCT key FROM ingest_coverage WHERE scope = 'wallet') cov ON cov.key = p.wallet
         ORDER BY p.condition_id, p.wallet, p.token_id
         """,
-        [c.max_entry_price, c.window_hours, c.min_position_usdc],
+        [*price_band(loaded, band), c.window_hours, c.min_position_usdc],
     ).fetchall()
     cols = [d[0] for d in con.description]
     return [dict(zip(cols, r, strict=True)) for r in rows]
@@ -167,8 +192,8 @@ FEATURES: dict[str, tuple[str, Callable[[dict[str, Any]], str], list[str]]] = {
     ),
     "price": (
         "average entry price",
-        lambda p: _bucket([0.05, 0.10], ["< 0.05", "0.05-0.10", "0.10-0.20"])(p["avg_price"]),
-        ["< 0.05", "0.05-0.10", "0.10-0.20"],
+        lambda p: p["price_bucket"],
+        [],  # set from the band in compare_late_longshots
     ),
     "timing": (
         "last buy, hours before the deciding time",
@@ -191,7 +216,7 @@ FEATURES: dict[str, tuple[str, Callable[[dict[str, Any]], str], list[str]]] = {
         ["high (>= 0.7)", "middle (0.3-0.7)", "low (< 0.3)", "not scored"],
     ),
     "repeat": (
-        "wallet's late long shots in other sampled markets",
+        "wallet's late long shots in other sampled events",
         lambda p: p["repeat"],
         ["none", "elsewhere, none won", "elsewhere, one won"],
     ),
@@ -199,14 +224,17 @@ FEATURES: dict[str, tuple[str, Callable[[dict[str, Any]], str], list[str]]] = {
 
 
 def tag_repeats(strata: list[Stratum]) -> None:
-    """Leave-one-out: does the wallet hold such positions in other sampled markets, and did any win?"""
+    """Leave-one-event-out: does the wallet hold such positions in markets of other sampled
+    events, and did any win? Sibling markets of one event ("by June" / "by July") resolve
+    together, so counting them would make the bucket predict its own outcome."""
     by_wallet: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for s in strata:
         for p in s.positions:
             by_wallet[p["wallet"]].append(p)
     for ps in by_wallet.values():
         for p in ps:
-            others = [q for q in ps if q["condition_id"] != p["condition_id"]]
+            event = p.get("event_key", p["condition_id"])
+            others = [q for q in ps if q.get("event_key", q["condition_id"]) != event]
             p["repeat"] = (
                 "none" if not others else "elsewhere, one won" if any(q["won"] for q in others) else "elsewhere, none won"
             )
@@ -246,9 +274,17 @@ def _test_dict(test: dict[str, Any] | None, point: float | None) -> dict[str, An
 
 
 def compare_late_longshots(
-    strata: list[Stratum], reps: int = 1000, seed: int = 0, boot: MarketBootstrap | None = None
+    strata: list[Stratum],
+    reps: int = 1000,
+    seed: int = 0,
+    boot: MarketBootstrap | None = None,
+    band: tuple[float, float] = (0.0, 0.20),
 ) -> dict[str, Any]:
     tag_repeats(strata)
+    edges, labels = price_buckets(band)
+    for s in strata:
+        for p in s.positions:
+            p["price_bucket"] = _bucket(edges, labels)(p["avg_price"])
     boot = boot or bootstrap_for(strata, reps, seed)
     weighted = [(s.weight, p) for s in strata for p in s.positions]
     overall = _group_totals(boot, strata, lambda p: True)
@@ -259,6 +295,8 @@ def compare_late_longshots(
     }
     tested: list[dict[str, Any]] = []
     for key, (label, fn, order) in FEATURES.items():
+        if key == "price":
+            order = labels
         buckets = []
         for value in order:
             rows = [(w, p) for w, p in weighted if fn(p) == value]
@@ -325,7 +363,15 @@ def combine_calibration(
     return out
 
 
-def build_strata_report(strata: list[Stratum], loaded: LoadedRules, reps: int = 1000, seed: int = 0) -> dict[str, Any]:
+def build_strata_report(
+    strata: list[Stratum],
+    loaded: LoadedRules,
+    reps: int = 1000,
+    seed: int = 0,
+    band: tuple[float, float] | None = None,
+) -> dict[str, Any]:
+    has_r2 = any(r.rule_id == R2 for r in loaded.rules)
+    lo_hi = price_band(loaded, band) if has_r2 else (0.0, 0.20)
     for s in strata:
         s.market_ids = resolved_markets(s.con)
         window = RunWindow()
@@ -339,7 +385,7 @@ def build_strata_report(strata: list[Stratum], loaded: LoadedRules, reps: int = 
         s.calibration = {
             r.rule_id: calibration_for_rule(s.con, loaded, r.rule_id, result, with_markets=True) for r in loaded.rules
         }
-        s.positions = late_longshot_positions(s.con, loaded) if any(r.rule_id == R2 for r in loaded.rules) else []
+        s.positions = late_longshot_positions(s.con, loaded, lo_hi) if has_r2 else []
         if s.only_markets is not None:
             ids = set(s.market_ids)
             s.positions = [p for p in s.positions if p["condition_id"] in ids]
@@ -357,7 +403,8 @@ def build_strata_report(strata: list[Stratum], loaded: LoadedRules, reps: int = 
             for s in strata
         ],  # fmt: skip
         "calibration": combine_calibration(strata, boot=boot),
-        "late_longshots": compare_late_longshots(strata, boot=boot) if any(s.positions for s in strata) else None,
+        "late_longshots": compare_late_longshots(strata, boot=boot, band=lo_hi) if any(s.positions for s in strata) else None,
+        "price_band": list(lo_hi),
         "bootstrap": {"reps": reps, "seed": seed, "unit": "market, within each stratum", "level": 0.90},
         "disclaimer": DISCLAIMER,
     }
@@ -422,8 +469,11 @@ def render_strata_markdown(r: dict[str, Any]) -> str:
     ll = r.get("late_longshots")
     if ll:
         o = ll["overall"]
-        out += ["## Rule 2: winning vs losing late long-shot positions", "",
-                "All positions rule 2's baseline covers (either outcome). Lift = wins / price-implied wins. "
+        lo, hi = r.get("price_band") or (0.0, 0.20)
+        band_text = f"below {hi:.2f}" if lo == 0 else f"{lo:.2f}-{hi:.2f}"
+        out += [f"## Rule 2: winning vs losing late positions, entry price {band_text}", "",
+                "All late, large positions in this entry-price band (either outcome); rule 2 alerts on the "
+                "winning ones below its max_entry_price. Lift = wins / price-implied wins. "
                 "Each bucket is compared with the rest of the positions (*vs rest*).", "",
                 f"Overall: {o['positions']} positions, {o['wins']} won; weighted win rate {_pct(o['win_rate'])} "
                 f"vs implied {_pct(o['implied_win_rate'])}, lift {_num(o['lift'])} "

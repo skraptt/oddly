@@ -131,6 +131,11 @@ def main(argv: list[str] | None = None) -> None:
     cs.add_argument("--out", required=True, help="report directory")
     cs.add_argument("--reps", type=int, default=1000, help="bootstrap repetitions")
     cs.add_argument("--seed", type=int, default=0, help="bootstrap seed")
+    cs.add_argument(
+        "--entry-price", nargs=2, type=float, default=None, metavar=("LOW", "HIGH"),
+        help="compare late positions with average entry price in [LOW, HIGH) instead of rule 2's band "
+             "(below max_entry_price); rule 2's alerts and calibration are unchanged",
+    )  # fmt: skip
 
     ec = sub.add_parser("eval-cases", help="check whether the rules flag publicly reported cases (market level)")
     ec.add_argument("--cases", default=str(PROJECT_ROOT / "config" / "known_cases.yaml"))
@@ -458,7 +463,10 @@ def _compare_strata(args, parser) -> None:
             parser.error(f"--markets: no stratum named {name}")
         names[name].only_markets = [ln.strip() for ln in Path(file).read_text().splitlines() if ln.strip()]
     loaded = load_rules(args.rules) if args.rules else load_rules()
-    report = build_strata_report(strata, loaded, args.reps, args.seed)
+    band = tuple(args.entry_price) if args.entry_price else None
+    if band and not 0 <= band[0] < band[1] <= 1:
+        parser.error("--entry-price: need 0 <= LOW < HIGH <= 1")
+    report = build_strata_report(strata, loaded, args.reps, args.seed, band=band)
     path = write_strata_report(Path(args.out), report)
     for s in report["strata"]:
         print(f"{s['name']}: {s['resolved_markets']} markets, run {s['run_id']}, "

@@ -148,3 +148,37 @@ def test_bootstrap_rejects_positions_outside_the_stratum():
 
     with pytest.raises(ValueError):
         MarketBootstrap([([S1], 1.0)], reps=5).totals([{C1: (1.0, 0.1)}])
+
+
+def test_entry_price_band_selects_other_positions(strata, loaded):
+    # The C2 favourite (0.60) sits outside both bands; a 0.40 buy enters the 0.20-0.50 band only.
+    trade(strata[1].con, C1, wallet("w5"), h(4), usdc=3000, price=0.40)
+    default = {p["wallet"] for p in late_longshot_positions(strata[1].con, loaded)}
+    banded = {p["wallet"] for p in late_longshot_positions(strata[1].con, loaded, (0.20, 0.50))}
+    assert default == {wallet("w2")} and banded == {wallet("w5")}
+
+    r = build_strata_report(strata, loaded, reps=100, seed=1, band=(0.20, 0.50))
+    assert r["price_band"] == [0.20, 0.50]
+    price = r["late_longshots"]["features"]["price"]["buckets"]
+    assert [b["bucket"] for b in price] == ["0.40-0.50"]
+    # Rule 2's own calibration does not move with the band.
+    assert r["calibration"]["pre_resolution_concentration"]["flagged"]["positions"] == 1
+    assert "entry price 0.20-0.50" in render_strata_markdown(r)
+
+
+def test_entry_price_band_is_validated(loaded):
+    from oddly.backtest.strata import price_band
+
+    assert price_band(loaded, None) == (0.0, 0.20)
+    with pytest.raises(ValueError):
+        price_band(loaded, (0.5, 0.2))
+
+
+def test_repeat_ignores_sibling_markets_of_the_same_event(strata, loaded):
+    # w2 holds late long shots in S1 (surprise) and C1 (control). Put both in one event:
+    # the other position no longer counts as "elsewhere".
+    for s in strata:
+        s.con.execute("UPDATE markets SET event_slug = 'same-event' WHERE condition_id IN (?, ?)", [S1, C1])
+    r = build_strata_report(strata, loaded, reps=100, seed=1)
+    repeat = {b["bucket"]: b["positions"] for b in r["late_longshots"]["features"]["repeat"]["buckets"]}
+    assert repeat == {"none": 3}
