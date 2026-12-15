@@ -121,6 +121,9 @@ def calibration_for_rule(
             (w, e["condition_id"], e["token_id"])
             for a in alerts for e in a.evidence["entries"] for w in (e["wallet_a"], e["wallet_b"])
         })  # fmt: skip
+        if result.window.condition_ids:  # a group's shared entries can lie outside the window; the baseline does not
+            ids = {m.lower() for m in result.window.condition_ids}
+            keys = [k for k in keys if k[1].lower() in ids]
         flagged_sql = (
             f"SELECT p.* FROM ({_POSITIONS.format(extra='', join='')}) p "
             "JOIN (SELECT unnest(?::STRUCT(w VARCHAR, c VARCHAR, t VARCHAR)[], recursive := true)) k "

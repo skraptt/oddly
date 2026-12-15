@@ -141,3 +141,10 @@ def test_stratum_restricted_to_market_subset(strata, loaded):
     assert (control["resolved_markets"], control["late_longshot_positions"], control["market_subset"]) == (1, 0, True)
     assert strata[1].weight == pytest.approx(0.9 / 1)
     assert r["late_longshots"]["overall"]["positions"] == 2  # the surprise stratum's two
+
+
+def test_bootstrap_rejects_positions_outside_the_stratum():
+    from oddly.backtest.stats import MarketBootstrap
+
+    with pytest.raises(ValueError):
+        MarketBootstrap([([S1], 1.0)], reps=5).totals([{C1: (1.0, 0.1)}])
