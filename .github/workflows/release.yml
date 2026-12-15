@@ -1,0 +1,69 @@
+name: Release
+
+# Push a tag vX.Y.Z (matching the version in pyproject.toml) to publish:
+#   - the wheel and sdist to PyPI, by trusted publishing (no API token stored);
+#   - the Docker image to ghcr.io/<owner>/oddly:X.Y.Z and :latest.
+# PyPI needs a one-time trusted publisher for this repository and workflow
+# (environment "pypi"), set up on pypi.org by the project owner.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Tag matches the package version
+        run: |
+          version=$(uv run python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME != v$version"; exit 1; }
+      - run: uv sync --locked
+      - run: uv run pytest
+      - run: uv build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  image:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push
+        run: |
+          image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/oddly
+          version=${GITHUB_REF_NAME#v}
+          docker build -t "$image:$version" -t "$image:latest" .
+          docker run --rm "$image:$version" --help
+          docker push "$image:$version"
+          docker push "$image:latest"

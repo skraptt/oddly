@@ -19,3 +19,38 @@ jobs:
       - run: uv sync --locked
       - run: uvx ruff check src tests
       - run: uv run pytest
+
+  # The installed package must work outside the checkout: bundled config, same rules hash.
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv build
+      - name: Install the wheel in a clean directory and run it offline
+        run: |
+          expected=$(uv run python -c "from oddly.rules import load_rules; print(load_rules().config_hash)")
+          work=$(mktemp -d)
+          uv venv "$work/venv"
+          uv pip install --python "$work/venv/bin/python" dist/*.whl
+          cd "$work"
+          got=$(venv/bin/python -c "from oddly.rules import load_rules; print(load_rules().config_hash)")
+          test "$got" = "$expected" || { echo "rules hash $got != $expected"; exit 1; }
+          venv/bin/oddly init
+          test -f config/rules.yaml
+          venv/bin/oddly backtest
+          test -f data/oddly.duckdb
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t oddly:ci .
+      - name: Smoke test
+        run: |
+          mkdir work
+          docker run --rm oddly:ci --help
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/work:/work" oddly:ci backtest
+          test -f work/data/oddly.duckdb
