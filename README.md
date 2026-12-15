@@ -33,7 +33,8 @@ No API keys: both Polymarket APIs are public.
 directory:
 
 ```bash
-pip install oddly        # or: uv tool install oddly
+pip install oddly-detector   # or: uv tool install oddly-detector
+                             # the command is still `oddly`
 oddly init               # optional: copies the default config to ./config for editing
 oddly live --days 3      # screen the last 3 days' resolved markets and run the rules
 oddly serve              # browse the alerts at http://127.0.0.1:8000
