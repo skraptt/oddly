@@ -1,0 +1,80 @@
+name: Live review queue
+
+# Once a day: screen markets resolved in the last few days, load the surprises,
+# run the rules, and publish the queue at <pages>/live/ (wallets pseudonymised).
+# The live database and the raw-response cache are carried between runs in the
+# Actions cache, so nothing already fetched is fetched again; each run's
+# database is also kept as an artifact so its alerts can be re-derived.
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Markets whose end date is in the last N days"
+        default: "3"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DAYS: ${{ github.event.inputs.days || '3' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+
+      - name: Restore live database and raw cache
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: live-${{ github.run_id }}
+          restore-keys: live-
+
+      - name: Screen, load and run the rules
+        run: >-
+          uv run oddly --db data/live.duckdb live --days "$DAYS"
+          --story-template docs/demo/live.yaml --story-out data/live_story.yaml
+
+      - name: Export the queue
+        run: >-
+          uv run oddly export-site --sample live=data/live.duckdb --out live-site --top 150
+          --story data/live_story.yaml --link "Backtest=../"
+          --link "GitHub=https://github.com/${{ github.repository }}"
+
+      - name: Refuse to publish unmasked wallet addresses
+        run: |
+          if grep -rqP '0x[0-9a-fA-F]{40}(?![0-9a-fA-F])' live-site; then
+            echo "an unmasked 40-hex address is in the export"; exit 1
+          fi
+
+      - name: Keep this run's database
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-db-${{ github.run_id }}
+          path: data/live.duckdb
+          retention-days: 30
+
+      - name: Publish to gh-pages/live
+        run: |
+          git fetch origin gh-pages
+          git worktree add pages origin/gh-pages
+          rm -rf pages/live && cp -r live-site pages/live
+          cd pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A live
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Live queue: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin HEAD:gh-pages

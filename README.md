@@ -131,6 +131,30 @@ the story file, and swipeable cards for the most striking alerts (one per
 market, with a sparkline of the price around the flagged trades). The full,
 filterable list is `alerts.html`.
 
+## Live review queue
+
+```bash
+uv run oddly --db data/live.duckdb live --days 3 \
+  --story-template docs/demo/live.yaml --story-out data/live_story.yaml
+uv run oddly export-site --sample live=data/live.duckdb --out live-site \
+  --story data/live_story.yaml
+```
+
+`oddly live` lists markets whose end date falls in the last few days, keeps
+those in the backtest frame (`config/frame.yaml`: resolved, binary, enough
+volume, no sports games or recurring price and weather series), screens each
+once for a surprise (the winner traded below 0.20 shortly before the outcome
+became known), loads the surprises' trades and runs the rules over the whole
+live database. "Live" means *just resolved*: rule 2 needs a known winner.
+Coverage matches the backtest, so its findings and limits apply to the queue.
+A first run over 7 days listed 6,149 markets with enough volume, 175 in the
+frame, 16 surprises and 2 alerts.
+
+The workflow in `.github/workflows/live.yml` runs this daily and publishes the
+queue, with wallets pseudonymised, at `/live/` of the GitHub Pages site. The
+database and the raw-response cache are carried between runs, and each run's
+database is kept as an artifact for 30 days.
+
 ## Rules
 
 All thresholds live in [`config/rules.yaml`](config/rules.yaml); a copy of the
