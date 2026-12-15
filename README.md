@@ -206,8 +206,8 @@ does not detect wrongdoing, and its alerts should be read that way.
 
 | Source | Used for | Terms |
 |---|---|---|
-| [Polymarket Data API v2](https://data-api.polymarket.com/v2/openapi.json) | trades per market / wallet, resolution times | public, no key |
-| [Polymarket Gamma API](https://gamma-api.polymarket.com/openapi.json) | market metadata, outcomes, final prices | public, no key |
+| [Polymarket Data API v2](https://data-api.polymarket.com/v2/openapi.json) | trades per market / wallet, resolution times | public, no key; [Polymarket Terms of Use](https://polymarket.com/tos) |
+| [Polymarket Gamma API](https://gamma-api.polymarket.com/openapi.json) | market metadata, outcomes, final prices | public, no key; [Polymarket Terms of Use](https://polymarket.com/tos) |
 | [Polymarket On-Chain: Complete v1 Dataset](https://huggingface.co/datasets/moose-code/polymarket-onchain-v1) (Hugging Face `moose-code/polymarket-onchain-v1`) | historical backfill for backtests | CC-BY-4.0 |
 
 ### Backfill dataset and licence
@@ -236,6 +236,26 @@ How fills become trade rows is documented in `src/oddly/ingest/backfill.py`.
 Reading straight from `hf://` needs DuckDB's `httpfs` extension (downloaded from
 `extensions.duckdb.org` on first use). For large backfills, mirror the files you
 need locally and pass `--source`.
+
+### Polymarket terms of use
+
+Using the Polymarket APIs means accepting the
+[Polymarket Terms of Use](https://polymarket.com/tos). Points that matter for
+this project (version effective 11 August 2026; check the current text):
+
+- The terms restrict access to Polymarket data, including derived and
+  aggregated data, by professional capital-markets firms (for example
+  exchanges and financial technology companies) and market data distributors,
+  unless Polymarket agrees in writing. Alerts produced by `oddly` are derived
+  data, so sharing or selling them to such firms needs that agreement.
+- They prohibit automated scraping and say rate limits may change. `oddly`
+  uses the official public APIs, respects their limits and caches every raw
+  response so nothing is fetched twice.
+- Access from some jurisdictions is restricted; see
+  [Polymarket's geoblock list](https://docs.polymarket.com/api-reference/geoblock).
+
+The MIT licence covers this code only. It grants no rights to Polymarket data.
+This note is not legal advice.
 
 ## Contributing
 
