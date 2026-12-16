@@ -57,7 +57,7 @@
 <div class="card intro">
   <h2>A static demo of Oddly</h2>
   
-  <p class="muted">The 2 highest-scoring alerts.
+  <p class="muted">The 3 highest-scoring alerts.
     Each alert page shows the rule, its thresholds, the trades and the price around them.
     <b>Wallet addresses and transaction / trade ids are replaced by stable pseudonyms</b>
     (<code>w-…</code>, <code>tx-…</code>, <code>t-…</code>): the demo shows how the tool works, not who traded.</p>
@@ -66,7 +66,7 @@
 <form class="filters" id="filters" onsubmit="return false">
   <label>Rule
     <select name="rule_id"><option value="">all rules</option>
-      <option value="pre_resolution_concentration">pre_resolution_concentration</option></select></label>
+      <option value="coordinated_wallets">coordinated_wallets</option><option value="pre_resolution_concentration">pre_resolution_concentration</option></select></label>
   
   <label>Min score <input type="number" name="min_score" step="0.05" min="0" max="1" value="0"></label>
   <label>Market <input type="search" name="q" placeholder="question or condition id"></label>
@@ -78,6 +78,18 @@
     <th class="num">Score</th><th>Rule</th><th>Market</th><th>Wallets</th><th>Market risk</th><th>Summary</th>
   </tr></thead>
   <tbody>
+  
+    <tr data-rule="coordinated_wallets" data-sample="live" data-score="0.2417"
+        data-text="will elon musk post 280-299 tweets from december 8 to december 15, 2026? 0x02fe78d67baa3ba0288f333ab8e0efaba6001e00000000000000000000000e00" data-wallets="w-64e17dec w-4a41bf20 w-c2fbc04f">
+      <td class="num"><a href="alerts/f6c3a09f44ffbfca945e.html"><b>0.242</b></a>
+        <div class="muted">0.40 × 0.60</div></td>
+      <td><span class="pill">coordinated_wallets</span><div class="muted">v1.0</div></td>
+      <td><a href="markets/0x02fe78d67baa3ba0288f333ab8e0efaba6001e00000000000000000000000e00.html">Will Elon Musk post 280-299 tweets from December 8 to December 15, 2026?</a></td>
+      <td class="mono"><a href="alerts.html?wallet=w-64e17dec">w-64e17dec</a><br><a href="alerts.html?wallet=w-4a41bf20">w-4a41bf20</a><br><a href="alerts.html?wallet=w-c2fbc04f">w-c2fbc04f</a><br>
+        </td>
+      <td>speaker_mentions</td>
+      <td class="muted">3 wallets bought the same outcome within 60s of each other in 3 market(s); the closest pair did so in 3 markets, 50% of the loaded markets the more active of the two bought in (median gap 14s, 3,976 USDC in these…</td>
+    </tr>
   
     <tr data-rule="pre_resolution_concentration" data-sample="live" data-score="0.1781"
         data-text="will elon musk post 380-399 tweets from december 1 to december 8, 2026? 0x8f07ad410d967e06d662dc9208a756909ba50009e93940dda2ae6526bb2958e9" data-wallets="w-c2fbc04f">
