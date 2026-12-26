@@ -16,7 +16,7 @@ IN_CHECKOUT = (_CHECKOUT / "pyproject.toml").is_file() and (_CHECKOUT / "config"
 # directory for an installed package (in Docker: the mounted /work).
 PROJECT_ROOT = _CHECKOUT if IN_CHECKOUT else Path.cwd()
 
-CONFIG_FILES = ("sources.yaml", "rules.yaml", "frame.yaml", "known_cases.yaml")
+CONFIG_FILES = ("sources.yaml", "rules.yaml", "frame.yaml", "known_cases.yaml", "watch.yaml")
 
 
 def config_file(name: str) -> Path:

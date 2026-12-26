@@ -84,6 +84,35 @@ CREATE TABLE IF NOT EXISTS rule_runs (
     n_alerts     BIGINT NOT NULL
 );
 
+-- Open-market watch list (oddly watch). An entry is written once, the first time a
+-- position qualifies, and never updated: its outcome is joined from markets after
+-- the market resolves, so the track record cannot be edited after the fact.
+CREATE TABLE IF NOT EXISTS watch_entries (
+    entry_id      VARCHAR PRIMARY KEY,
+    wallet        VARCHAR NOT NULL,
+    condition_id  VARCHAR NOT NULL,
+    token_id      VARCHAR NOT NULL,
+    outcome       VARCHAR,
+    first_seen    TIMESTAMP NOT NULL,
+    first_buy     TIMESTAMP NOT NULL,
+    last_buy      TIMESTAMP NOT NULL,
+    usdc          DOUBLE NOT NULL,
+    shares        DOUBLE NOT NULL,
+    avg_price     DOUBLE NOT NULL,
+    n_trades      INTEGER NOT NULL,
+    tx_hashes     VARCHAR[] NOT NULL,
+    market_end    TIMESTAMP,
+    watch_version VARCHAR NOT NULL,
+    config_hash   VARCHAR NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS watch_runs (
+    run_at       TIMESTAMP PRIMARY KEY,
+    config_hash  VARCHAR NOT NULL,
+    config_yaml  VARCHAR NOT NULL,
+    stats        JSON NOT NULL
+);
+
 -- Derived. realized_pnl is left NULL in v1: it needs positions and redemptions,
 -- which are not ingested yet. first_seen is only as complete as the trades loaded
 -- for that wallet (load its full history with `oddly ingest-wallet`).

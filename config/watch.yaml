@@ -1,0 +1,24 @@
+# Open-market watch list (oddly watch). Each run lists open markets that end
+# within `ends_within_days`, keeps the backtest frame's market types
+# (config/frame.yaml: binary, enough volume, no sports games or recurring
+# price/weather series), and records every wallet whose buys of one outcome
+# below `max_entry_price` in the last `window_hours` add up to at least
+# `min_position_usdc`. An entry is frozen the first time it qualifies: its
+# outcome is only looked up after the market resolves, so the watch list keeps
+# a track record nobody can edit after the fact. Entries mean "requires
+# review", nothing more. Change `version` whenever a threshold changes.
+version: "1.0"
+
+ends_within_days: 7
+window_hours: 48
+max_entry_price: 0.20
+min_position_usdc: 500
+
+# Fills below this many USDC are not fetched (the API filters them out), which
+# keeps a busy market to a few pages. A position built from many smaller fills
+# can be missed.
+min_trade_usdc: 50
+
+# Safety limit per batch of up to 20 markets; a batch that hits it is counted
+# as truncated in the run record.
+max_pages_per_batch: 20

@@ -60,13 +60,15 @@ class DataApiClient:
         taker_only: bool | None = None,
         start: int | None = None,
         end: int | None = None,
+        min_cash: float | None = None,
         refresh: bool = False,
         max_pages: int | None = None,
     ) -> Iterator[dict[str, Any]]:
         """Trades for a market (condition), event, or wallet (user).
 
         For a wallet's full history pass `start=1`. `start`/`end` are only
-        honoured by the API on the `user` shape.
+        honoured by the API on the `user` shape. `min_cash` keeps fills of at
+        least that many USDC (`filter_type=CASH`); rows come newest first.
         """
         if sum(x is not None for x in (condition, event_id, user)) != 1:
             raise ValueError("pass exactly one of condition, event_id, user")
@@ -77,6 +79,8 @@ class DataApiClient:
             "side": side,
             "taker_only": _bool(taker_only),
         }
+        if min_cash is not None:
+            params.update(filter_type="CASH", filter_amount=f"{min_cash:g}")
         if user is not None:
             params.update(start=start, end=end)
         elif start is not None or end is not None:

@@ -52,6 +52,7 @@ packages = ["src/oddly"]
 "config/rules.yaml" = "oddly/defaults/rules.yaml"
 "config/frame.yaml" = "oddly/defaults/frame.yaml"
 "config/known_cases.yaml" = "oddly/defaults/known_cases.yaml"
+"config/watch.yaml" = "oddly/defaults/watch.yaml"
 
 [tool.hatch.build.targets.sdist]
 include = ["src/oddly", "config", "tests", "docs/*.md", "README.md", "LICENSE", "CONTRIBUTING.md"]

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oddly watch list</title>
+<meta name="description" content="Large cheap buys in open Polymarket markets, recorded before the outcome and scored after it.">
+<style>
+  :root { --bg:#0f1012; --card:#191a1d; --line:#2a2c31; --fg:#efefef; --muted:#9c9c9c; --brand:#fbf86f; --on-brand:#0f1012; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color:inherit; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px 56px; }
+  nav { display:flex; gap:20px; align-items:center; padding:18px 0; font-size:14px; }
+  nav .brand { color:var(--brand); font-weight:800; font-size:20px; text-decoration:none; margin-right:auto; }
+  nav a:not(.brand) { color:var(--muted); text-decoration:none; } nav a:hover { color:var(--fg); }
+  h1 { font-size:clamp(32px, 6vw, 56px); line-height:1.05; letter-spacing:-.02em; margin:32px 0 14px; max-width:20ch; }
+  .lead { color:var(--muted); font-size:18px; max-width:62ch; margin:0 0 28px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(190px, 42vw), 1fr)); gap:10px; margin:0 0 14px; }
+  .stat { background:var(--card); border-radius:16px; padding:18px 20px; }
+  .stat b { display:block; font-size:clamp(28px, 4.5vw, 40px); line-height:1.1; letter-spacing:-.02em; }
+  .stat span { color:var(--muted); font-size:14px; }
+  .note { color:var(--muted); font-size:14px; margin:0 0 40px; max-width:80ch; }
+  h2 { font-size:22px; margin:40px 0 12px; }
+  .tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; white-space:nowrap; }
+  td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  tr:last-child td { border-bottom:0; }
+  .won { color:var(--brand); font-weight:600; }
+  .disclaimer { border:1px solid var(--line); border-radius:14px; padding:14px 18px; color:var(--muted); font-size:14px; margin:28px 0 0; }
+  footer { color:var(--muted); font-size:13px; margin-top:40px; }
+  code { font-size:13px; }
+</style>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="../../">Oddly</a><a href="../">Live queue</a><a href="https://github.com/skraptt/oddly/blob/main/docs/methodology.md#open-market-watch-list">Method</a><a href="https://github.com/skraptt/oddly">Code</a></nav>
+
+<h1>Watch list: recorded before the outcome, scored after it</h1>
+<p class="lead">Every day Oddly scans open Polymarket markets that end within {{ cfg.ends_within_days|round|int }} days and records wallets
+whose buys of one outcome below {{ "%.2f"|format(cfg.max_entry_price) }} in the last {{ cfg.window_hours|round|int }} hours add up to
+{{ "{:,.0f}".format(cfg.min_position_usdc) }} USDC or more. An entry is frozen when it is first recorded; once the market resolves,
+it is checked against how often its entry price said it would win.</p>
+
+<div class="stats">
+  <div class="stat"><b>{{ "{:,}".format(t.entries) }}</b><span>positions recorded</span></div>
+  <div class="stat"><b>{{ "{:,}".format(t.open) }}</b><span>still open</span></div>
+  <div class="stat"><b>{{ t.wins }} / {{ "%.1f"|format(t.implied_wins) }}</b><span>won vs price-implied, of {{ t.resolved }} resolved</span></div>
+  <div class="stat"><b>{{ "%.2f"|format(t.lift) if t.lift is not none else "—" }}</b><span>lift{% if t.lift_90 %} (90%: {{ "%.2f"|format(t.lift_90[0]) }}–{{ "%.2f"|format(t.lift_90[1]) }}){% endif %}</span></div>
+</div>
+<p class="note">Lift = wins ÷ wins implied by the entry prices; 1 means priced right. {% if t.markets_resolved < 30 %}<b>Too early to read:</b>
+{{ "no market has" if t.markets_resolved == 0 else (t.markets_resolved ~ (" market has" if t.markets_resolved == 1 else " markets have")) }} resolved so far, and positions in one market share its outcome.
+{% endif %}The backtest found late long shots priced about right on average; this record tests that on markets nobody could look up afterwards.</p>
+
+<h2>Open markets</h2>
+{% if open_markets %}<div class="tablewrap"><table>
+  <thead><tr><th>Market</th><th>Ends (UTC)</th><th class="num">Positions</th><th class="num">USDC</th><th class="num">Avg. entry</th><th>Outcome bought</th><th>First recorded</th></tr></thead>
+  <tbody>{% for m in open_markets %}<tr>
+    <td>{{ m.question }}</td><td>{{ m.market_end }}</td><td class="num">{{ m.positions }}</td>
+    <td class="num">{{ "{:,.0f}".format(m.usdc) }}</td><td class="num">{{ "%.3f"|format(m.avg_price) }}</td>
+    <td>{{ m.outcomes }}</td><td>{{ m.first_seen }}</td></tr>{% endfor %}</tbody>
+</table></div>{% else %}<p class="note">None right now.</p>{% endif %}
+
+<h2>Resolved markets</h2>
+{% if resolved_markets %}<div class="tablewrap"><table>
+  <thead><tr><th>Market</th><th>Resolved (UTC)</th><th class="num">Positions</th><th class="num">Won</th><th class="num">Implied</th><th class="num">Avg. entry</th><th>Outcome bought</th></tr></thead>
+  <tbody>{% for m in resolved_markets %}<tr>
+    <td>{{ m.question }}</td><td>{{ m.resolved_at }}</td><td class="num">{{ m.positions }}</td>
+    <td class="num {{ 'won' if m.wins else '' }}">{{ m.wins }}</td><td class="num">{{ "%.2f"|format(m.implied) }}</td>
+    <td class="num">{{ "%.3f"|format(m.avg_price) }}</td><td>{{ m.outcomes }}</td></tr>{% endfor %}</tbody>
+</table></div>{% else %}<p class="note">No watched market has resolved yet.</p>{% endif %}
+
+<p class="disclaimer">Shown per market, without wallets. An entry is flagged activity that requires review: large buys at long odds
+happen for many reasons (a view, a hedge, public news read quickly), and the backtest found most such signals do not separate
+informed trading from luck. Nothing here claims wrongdoing.</p>
+<footer>Updated {{ updated }} UTC · watch config v{{ cfg.version }} (<code>{{ config_hash }}</code>) · data: Polymarket public APIs ·
+every entry stores the transactions it was built from, so it can be re-derived.</footer>
+</div></body></html>

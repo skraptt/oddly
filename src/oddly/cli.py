@@ -105,6 +105,13 @@ def main(argv: list[str] | None = None) -> None:
     lv.add_argument("--story-template", default=None, help="live story with {placeholders} (docs/demo/live.yaml)")
     lv.add_argument("--story-out", default=None, help="write the filled story here, for export-site --story")
 
+    wt = sub.add_parser("watch", help="watch list: large cheap buys in open markets, scored once they resolve")
+    wt.add_argument("--now", default=None, help="ISO date-time to use as 'now' (default: current UTC time)")
+    wt.add_argument("--max-markets", type=int, default=None, help="watch at most this many markets (for tests)")
+    wt.add_argument("--watch-config", default=None, help="watch.yaml (default config/watch.yaml)")
+    wt.add_argument("--frame-config", default=None, help="frame.yaml (default config/frame.yaml)")
+    wt.add_argument("--site-out", default=None, help="also write the public watch page (market level) here")
+
     bf = sub.add_parser("build-frame", help="list the markets a backtest speaks for and draw a seeded sample")
     bf.add_argument("--end-from", required=True, help="market end date from, YYYY-MM-DD")
     bf.add_argument("--end-to", required=True, help="market end date to, YYYY-MM-DD (inclusive)")
@@ -237,6 +244,10 @@ def main(argv: list[str] | None = None) -> None:
             return
         if args.cmd == "build-frame":
             _build_frame(args, cfg, cache, stack)
+            return
+        if args.cmd == "watch":
+            _watch(args, cfg, cache, stack, con, data_api)
+            print(f"HTTP requests sent: {data_http.requests_sent} (data api)")
             return
         if args.cmd == "live":
             _live(args, cfg, cache, stack, con, data_api)
@@ -381,6 +392,38 @@ def _live(args, cfg, cache, stack, con, data_api) -> None:
         Path(args.story_out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.story_out).write_text(yaml.safe_dump(story, sort_keys=False, allow_unicode=True))
         print(f"story: {args.story_out}")
+
+
+def _watch(args, cfg, cache, stack, con, data_api) -> None:
+    from datetime import UTC, datetime
+
+    from oddly.backtest.frame import load_frame_config
+    from oddly.ingest.gamma import GammaClient
+    from oddly.watch import load_watch_config, run_watch, track_record, watch_entries
+
+    gamma_http = stack.enter_context(CachedJsonClient(
+        cfg.gamma_api.base_url, cache,
+        min_interval_seconds=cfg.gamma_api.min_interval_seconds, max_retries=cfg.gamma_api.max_retries,
+    ))  # fmt: skip
+    gamma = GammaClient(gamma_http, cfg.gamma_api.page_size, cfg.gamma_api.condition_ids_per_request)
+    watch = load_watch_config(args.watch_config) if args.watch_config else load_watch_config()
+    frame_cfg, _ = load_frame_config(args.frame_config) if args.frame_config else load_frame_config()
+    now = datetime.fromisoformat(args.now) if args.now else datetime.now(UTC).replace(tzinfo=None)
+    r = run_watch(con, gamma, data_api, watch, frame_cfg, now=now, max_markets=args.max_markets)
+    print(f"listed {r.listed}, in scope {r.in_scope}; {r.batches} batches ({r.truncated_batches} truncated), "
+          f"{r.fills} buys in the window, {r.qualifying} qualifying positions, {r.new_entries} new entries")
+    for k, v in sorted(r.skipped.items()):
+        print(f"  out of scope: {k}: {v}")
+    t = track_record(watch_entries(con))
+    lift = "n/a" if t["lift"] is None else f"{t['lift']:.2f}"
+    ci = "" if not t["lift_90"] else f" (90%: {t['lift_90'][0]:.2f}-{t['lift_90'][1]:.2f})"
+    print(f"watch list: {t['entries']} entries, {t['open']} open, {t['resolved']} resolved in "
+          f"{t['markets_resolved']} markets: {t['wins']} won vs {t['implied_wins']:.1f} implied, lift {lift}{ci}"
+          f" (watch config {watch.config_hash})")
+    if args.site_out:
+        from oddly.watch import export_watch_page
+
+        print(f"page: {export_watch_page(con, args.site_out, watch, now=now)}")
 
 
 def _build_frame(args, cfg, cache, stack) -> None:
