@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oddly watch list</title>
+<meta name="description" content="Large cheap buys in open Polymarket markets, recorded before the outcome and scored after it.">
+<style>
+  :root { --bg:#0f1012; --card:#191a1d; --line:#2a2c31; --fg:#efefef; --muted:#9c9c9c; --brand:#fbf86f; --on-brand:#0f1012; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color:inherit; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px 56px; }
+  nav { display:flex; gap:20px; align-items:center; padding:18px 0; font-size:14px; }
+  nav .brand { color:var(--brand); font-weight:800; font-size:20px; text-decoration:none; margin-right:auto; }
+  nav a:not(.brand) { color:var(--muted); text-decoration:none; } nav a:hover { color:var(--fg); }
+  h1 { font-size:clamp(32px, 6vw, 56px); line-height:1.05; letter-spacing:-.02em; margin:32px 0 14px; max-width:20ch; }
+  .lead { color:var(--muted); font-size:18px; max-width:62ch; margin:0 0 28px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(190px, 42vw), 1fr)); gap:10px; margin:0 0 14px; }
+  .stat { background:var(--card); border-radius:16px; padding:18px 20px; }
+  .stat b { display:block; font-size:clamp(28px, 4.5vw, 40px); line-height:1.1; letter-spacing:-.02em; }
+  .stat span { color:var(--muted); font-size:14px; }
+  .note { color:var(--muted); font-size:14px; margin:0 0 40px; max-width:80ch; }
+  h2 { font-size:22px; margin:40px 0 12px; }
+  .tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; white-space:nowrap; }
+  td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  tr:last-child td { border-bottom:0; }
+  .won { color:var(--brand); font-weight:600; }
+  .disclaimer { border:1px solid var(--line); border-radius:14px; padding:14px 18px; color:var(--muted); font-size:14px; margin:28px 0 0; }
+  footer { color:var(--muted); font-size:13px; margin-top:40px; }
+  code { font-size:13px; }
+</style>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="../../">Oddly</a><a href="../">Live queue</a><a href="https://github.com/skraptt/oddly/blob/main/docs/methodology.md#open-market-watch-list">Method</a><a href="https://github.com/skraptt/oddly">Code</a></nav>
+
+<h1>Watch list: recorded before the outcome, scored after it</h1>
+<p class="lead">Every day Oddly scans open Polymarket markets that end within 7 days and records wallets
+whose buys of one outcome below 0.20 in the last 48 hours add up to
+500 USDC or more. An entry is frozen when it is first recorded; once the market resolves,
+it is checked against how often its entry price said it would win.</p>
+
+<div class="stats">
+  <div class="stat"><b>46</b><span>positions recorded</span></div>
+  <div class="stat"><b>46</b><span>still open</span></div>
+  <div class="stat"><b>0 / 0.0</b><span>won vs price-implied, of 0 resolved</span></div>
+  <div class="stat"><b>—</b><span>lift</span></div>
+</div>
+<p class="note">Lift = wins ÷ wins implied by the entry prices; 1 means priced right. <b>Too early to read:</b>
+no market has resolved so far, and positions in one market share its outcome.
+The backtest found late long shots priced about right on average; this record tests that on markets nobody could look up afterwards.</p>
+
+<h2>Open markets</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>Market</th><th>Ends (UTC)</th><th class="num">Positions</th><th class="num">USDC</th><th class="num">Avg. entry</th><th>Outcome bought</th><th>First recorded</th></tr></thead>
+  <tbody><tr>
+    <td>Will voter turnout in the first round of the 2026 Serbia presidential election be 30-35%?</td><td>2026-12-28 04:59</td><td class="num">1</td>
+    <td class="num">898</td><td class="num">0.099</td>
+    <td>Yes</td><td>2026-12-26</td></tr><tr>
+    <td>Israel x Iran ceasefire continues through December 28?</td><td>2026-12-29 04:59</td><td class="num">1</td>
+    <td class="num">583</td><td class="num">0.036</td>
+    <td>No</td><td>2026-12-26</td></tr><tr>
+    <td>US strike on Cuba by December 31?</td><td>2027-01-01 04:59</td><td class="num">18</td>
+    <td class="num">26,386</td><td class="num">0.151</td>
+    <td>Yes</td><td>2026-12-26</td></tr><tr>
+    <td>Will the U.S. invade Cuba in 2026?</td><td>2027-01-01 04:59</td><td class="num">14</td>
+    <td class="num">22,816</td><td class="num">0.094</td>
+    <td>Yes</td><td>2026-12-26</td></tr><tr>
+    <td>US x Iran effective ceasefire continues through December 31, 2026?</td><td>2027-01-01 04:59</td><td class="num">3</td>
+    <td class="num">2,452</td><td class="num">0.146</td>
+    <td>No</td><td>2026-12-26</td></tr><tr>
+    <td>Miguel Díaz-Canel out as leader of Cuba by December 31?</td><td>2027-01-01 04:59</td><td class="num">3</td>
+    <td class="num">2,232</td><td class="num">0.084</td>
+    <td>Yes</td><td>2026-12-26</td></tr><tr>
+    <td>Will Satoshi move any Bitcoin in 2026?</td><td>2027-01-01 04:59</td><td class="num">1</td>
+    <td class="num">1,331</td><td class="num">0.019</td>
+    <td>Yes</td><td>2026-12-26</td></tr><tr>
+    <td>Will the U.S. invade Iran before 2027?</td><td>2027-01-01 04:59</td><td class="num">1</td>
+    <td class="num">898</td><td class="num">0.006</td>
+    <td>Yes</td><td>2026-12-26</td></tr><tr>
+    <td>NATO x Russia military clash by December 31, 2026?</td><td>2027-01-01 04:59</td><td class="num">1</td>
+    <td class="num">878</td><td class="num">0.045</td>
+    <td>Yes</td><td>2026-12-26</td></tr><tr>
+    <td>Cuban regime falls by December 31, 2026?</td><td>2027-01-01 04:59</td><td class="num">1</td>
+    <td class="num">637</td><td class="num">0.030</td>
+    <td>Yes</td><td>2026-12-26</td></tr><tr>
+    <td>Miguel Díaz-Canel out as President of Cuba by December 31?</td><td>2027-01-01 04:59</td><td class="num">1</td>
+    <td class="num">600</td><td class="num">0.079</td>
+    <td>Yes</td><td>2026-12-26</td></tr><tr>
+    <td>Cuba leader Miguel Diaz-Canel in US custody by December 31?</td><td>2027-01-01 04:59</td><td class="num">1</td>
+    <td class="num">550</td><td class="num">0.036</td>
+    <td>Yes</td><td>2026-12-26</td></tr></tbody>
+</table></div>
+
+<h2>Resolved markets</h2>
+<p class="note">No watched market has resolved yet.</p>
+
+<p class="disclaimer">Shown per market, without wallets. An entry is flagged activity that requires review: large buys at long odds
+happen for many reasons (a view, a hedge, public news read quickly), and the backtest found most such signals do not separate
+informed trading from luck. Nothing here claims wrongdoing.</p>
+<footer>Updated 2026-12-26 13:10 UTC · watch config v1.0 (<code>2d60c5498cfa3523</code>) · data: Polymarket public APIs ·
+every entry stores the transactions it was built from, so it can be re-derived.</footer>
+</div></body></html>
