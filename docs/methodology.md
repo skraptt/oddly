@@ -420,3 +420,41 @@ the two bought in. Qualifying pairs are joined into groups.
 
 On the 264 surprise markets (577,000 trades) the rule raised 7 group alerts
 in about a second.
+
+## Open-market watch list
+
+The backtest can only look at markets whose outcome is already known, and the
+frame was chosen after the fact. The watch list is the out-of-sample check.
+Every day `oddly watch` lists open markets ending within `ends_within_days`
+(7), keeps the frame's market types (binary, at least 20,000 shares of volume,
+no sports games or recurring price and weather series), and reads the last
+`window_hours` (48) of buys of at least `min_trade_usdc` (50 USDC) in those
+markets from the Data API, 20 markets per request, newest first. A wallet's
+buys of one outcome below `max_entry_price` (0.20) are summed; at least
+`min_position_usdc` (500) makes an entry.
+
+Design choices:
+
+- **Frozen at first sight.** `watch_entries` is insert-only, keyed by wallet,
+  market and outcome. Later buys do not change the entry, so its size and
+  entry price are what was known when it was recorded.
+- **Scored after resolution.** Outcomes are joined from `markets`, refreshed
+  each run for every watched market that has not resolved. The track record is
+  wins against the sum of entry prices (lift), with a 90% interval from a
+  market-level bootstrap, since positions in one market share its outcome.
+- **Pre-registered.** Thresholds are the ones the backtest tested (rule 2's
+  price and size, its 48-hour window), fixed in `config/watch.yaml` with a
+  version and hash stored on every entry and run. Changing them starts a new
+  version, not a rewrite of old entries.
+- **Market level in public.** The page groups entries by market and shows no
+  wallets; the database keeps the transactions each entry was built from, so
+  it can be re-derived.
+
+Limits: fills below `min_trade_usdc` are not read, so a position built from
+many small fills is missed; the window is measured from the run, not from the
+outcome becoming known, so this is "late" only in the sense of "close to the
+end date"; and a market that resolves early, before its end date, can be
+missed if it leaves the listing before a run sees it. The backtest predicts a
+lift near 1 (late long shots at 0.20 or below were priced about right); a
+lift clearly above 1 over a few hundred resolved markets would contradict it.
+

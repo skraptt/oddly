@@ -5,6 +5,7 @@ name: Live review queue
 # The live database and the raw-response cache are carried between runs in the
 # Actions cache, so nothing already fetched is fetched again; each run's
 # database is also kept as an artifact so its alerts can be re-derived.
+# The same run updates the open-market watch list (<pages>/live/watch/).
 
 on:
   schedule:
@@ -53,6 +54,13 @@ jobs:
           --story data/live_story.yaml --link "Backtest=../"
           --link "GitHub=https://github.com/${{ github.repository }}"
 
+      # Watch list: large cheap buys in open markets, frozen when first seen and
+      # scored after the market resolves. Its own database, so a failure here
+      # never touches the review queue.
+      - name: Update the open-market watch list
+        continue-on-error: true
+        run: uv run oddly --db data/watch.duckdb watch --site-out live-site/watch
+
       - name: Refuse to publish unmasked wallet addresses
         run: |
           if grep -rqP '0x[0-9a-fA-F]{40}(?![0-9a-fA-F])' live-site; then
@@ -63,7 +71,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: live-db-${{ github.run_id }}
-          path: data/live.duckdb
+          path: |
+            data/live.duckdb
+            data/watch.duckdb
           retention-days: 30
 
       - name: Publish to gh-pages/live

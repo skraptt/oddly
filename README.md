@@ -185,6 +185,25 @@ queue, with wallets pseudonymised, at `/live/` of the GitHub Pages site. The
 database and the raw-response cache are carried between runs, and each run's
 database is kept as an artifact for 30 days.
 
+### Open-market watch list
+
+```bash
+uv run oddly --db data/watch.duckdb watch --site-out site/watch
+```
+
+The live queue looks at markets after they resolve; the watch list looks
+before. Each run lists open markets that end within 7 days (same market types
+as the frame) and records every wallet whose buys of one outcome below 0.20 in
+the last 48 hours add up to at least 500 USDC
+([`config/watch.yaml`](https://github.com/skraptt/oddly/blob/main/config/watch.yaml)).
+An entry is written once, when it first qualifies, and never changed; its
+outcome is joined only after the market resolves. That gives a forward track
+record (wins against the wins its entry prices implied) that nobody can edit
+after the fact. The public page, at `/live/watch/`, is market level: no
+wallets. The first run watched 1,514 open markets and recorded 45 positions in
+12 markets. The backtest found such buys priced about right on average, so
+expect a lift near 1; the point is to test that out of sample.
+
 ## Rules
 
 All thresholds live in [`config/rules.yaml`](https://github.com/skraptt/oddly/blob/main/config/rules.yaml); a copy of the
